@@ -1,0 +1,89 @@
+# Arquitetura do MVP
+
+## Visão geral
+
+```
+┌──────────────────────────────┐
+│ Celular / notebook do aluno  │
+│ index.html · js/ · css/      │
+│ data/questoes.json           │
+│ fila de registros (storage)  │
+└──────┬──────────────┬────────┘
+       │ POST         │ POST
+       ▼              ▼
+ /api/feedback    /api/registro          (Vercel Functions, Node)
+       │              │
+       ▼              ▼
+   Groq API      Apps Script (doPost) ──► Google Sheets
+                                          abas: inicio · resposta · avaliacao · painel
+```
+
+## Decisões
+
+| Decisão | Alternativas descartadas | Motivo |
+|---|---|---|
+| HTML/CSS/JS puros, ES modules | React, Vue, bundler | Escopo de 1 página; qualquer integrante edita; zero build |
+| Vercel (estático + `api/`) | Só GitHub Pages; Apps Script servindo a página; Cloudflare Worker | Um repo e um deploy; a chave fica no servidor; Apps Script mostra o aviso "criado por outro usuário" e roda em iframe |
+| Google Sheets via Apps Script | Firebase, Supabase, banco próprio | A Ana já usa planilha; o painel sai de fórmulas; sem conta nova |
+| Questões fixas em JSON | Questões geradas por IA | Corretude matemática revisada pela especialista |
+| IA só explica, guiada pela reserva | IA livre | Menos alucinação; explicações consistentes com o que a Ana aprovou |
+
+## Groq: limites
+
+Limites do plano gratuito (valores de referência; os reais aparecem em console.groq.com → Settings → Limits):
+
+| Modelo | Req/min | Req/dia | Tokens/min |
+|---|---|---|---|
+| `openai/gpt-oss-120b` (padrão) | ver console | ver console | ver console |
+| `openai/gpt-oss-20b` (alternativa) | ver console | ver console | ver console |
+
+Em 29/11/2026 os modelos Llama não estavam mais disponíveis na conta; a lista atual sai de `GET https://api.groq.com/openai/v1/models`. Nos testes, o `gpt-oss-120b` respondeu em ~0,8 s e o `gpt-oss-20b` em ~0,5 s, ambos com ~75 tokens de saída.
+
+Os modelos `gpt-oss` raciocinam antes de responder: `api/feedback.js` envia `reasoning_effort: "low"` e `include_reasoning: false` e usa `max_completion_tokens: 600`, para o raciocínio não consumir o espaço da resposta.
+
+Os limites valem **por organização e por modelo**, não por usuário. A resposta do Groq traz cabeçalhos `x-ratelimit-*` e, no 429, `retry-after`.
+
+**Carga esperada:** 10 alunos × no máximo 8 erros = 80 chamadas em ~40 min, com picos de talvez 10 chamadas no mesmo minuto. Cada chamada usa ~400 tokens, o que dá menos de 4.000 tokens/min no pior pico.
+
+Para esse volume, basta:
+
+1. `api/feedback.js` faz 1 nova tentativa após 429, esperando o `retry-after` (no máximo 2 s);
+2. o cliente desiste em 10 s (`js/api.js`);
+3. qualquer falha mostra a `explicacao_reserva`, e o evento registra `feedback_fonte: "reserva"`.
+
+Se a latência do 120B incomodar na sessão, troque `GROQ_MODEL` para `openai/gpt-oss-20b`, sem mudar código.
+
+## Prompt
+
+O prompt de sistema fica em `api/feedback.js`. Entrada: enunciado, resposta do aluno, resposta correta, raciocínio escolhido, certeza e explicação de referência. Saída: até 3 frases, sem markdown. Só entram textos do JSON, nunca texto livre do aluno; isso elimina injeção de prompt e vazamento de dado pessoal.
+
+## Fila de registros
+
+- Cada evento recebe `id` (UUID) e `registrado_em` no navegador e vai para `localStorage` (`mathquest:fila`).
+- `flushQueue()` envia lotes de até 50 em cada novo evento, no carregamento da página e no evento `online`.
+- Só remove da fila o que a planilha confirmou (`{ ok: true }`).
+- Em caso de reenvio, a planilha pode receber linhas repetidas; use `UNIQUE` pela coluna `id` no painel.
+
+## Planilha e Apps Script
+
+1. Crie uma planilha "MathQuest — MVP".
+2. Extensões → Apps Script → cole `apps-script/Code.gs`.
+3. Configurações do projeto → Propriedades do script → `SHEETS_SECRET` = um valor aleatório.
+4. Implantar → Nova implantação → App da Web → Executar como **você**, acesso **qualquer pessoa**. Copie a URL para `SHEETS_WEBHOOK_URL`.
+5. Coloque o mesmo segredo em `SHEETS_SECRET` na Vercel.
+
+O endpoint é público, mas sem o segredo ele não grava nada. O segredo só existe na Vercel e nas propriedades do script.
+
+## Painel da professora (aba `painel`)
+
+Feito com fórmulas sobre a aba `resposta`, sem código. Por aluno:
+- acertos por habilidade (`COUNTIFS`);
+- erros mais frequentes e raciocínio escolhido;
+- frase-resumo: "A03 errou 3 de 4 em decimais, quase sempre por tratar decimal como inteiro";
+- comparação cálculo direto × cotidiano (H3).
+
+## Deploy
+
+1. Importar o repositório na Vercel (framework: "Other", sem build command, output = raiz).
+2. Configurar as variáveis de `.env.example`.
+3. Cada push na `main` publica. PRs ganham URL de preview para testar no celular.

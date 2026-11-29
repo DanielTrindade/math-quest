@@ -1,0 +1,90 @@
+# Escopo do MVP — Missão Relâmpago
+
+## Contexto
+
+- **Problema:** defasagem em matemática de base na rede pública do Amazonas. No Saeb, 42,1% dos alunos do 5º ano e 13,7% do 9º ano da rede estadual atingiram o aprendizado adequado (dados reunidos no pré-projeto).
+- **O que a especialista apontou (Atividade 3):** os apps dizem só "certo" ou "errado". Dois alunos erram a mesma questão por motivos diferentes (ex.: em 1/2 + 3/4, somar numerador com numerador e denominador com denominador). Falta diagnosticar o raciocínio por trás do erro e devolver uma explicação específica. Também sugeriu cobrar o mesmo conteúdo em contextos diferentes: cálculo direto, problema do cotidiano e reconhecer qual operação usar.
+- **Atividade 4:** construir e aplicar um MVP enxuto, medir o que acontece e decidir se o grupo persevera ou pivota.
+
+## Hipótese central
+
+> Ao errar, o aluno consegue dizer como pensou, e isso permite identificar tipos de erro diferentes e devolver uma explicação que faz sentido para ele.
+
+## Por que um protótipo em código, e não uma simulação manual
+
+O enunciado sugere, para projetos de software, simular o sistema sem código. Optamos por um protótipo web mínimo porque:
+
+1. a simulação manual com 10 alunos ao mesmo tempo exigiria um integrante por aluno para devolver explicações em tempo real;
+2. o protótipo registra cada resposta automaticamente, o que dá métricas mais confiáveis para o pitch;
+3. o roteiro manual continua existindo: são as **explicações de reserva** revisadas pela Ana, usadas sempre que a IA falha. O protótipo automatiza a simulação, não a substitui;
+4. o esforço é de 2 a 3 dias, com custo zero (planos gratuitos de Vercel, Groq e Google Sheets).
+
+Esta justificativa deve ser apresentada à professora da disciplina.
+
+## O que o MVP é
+
+- 1 missão com 8 questões fixas de múltipla escolha, 4 habilidades da BNCC × 2 contextos ([questoes.md](questoes.md)).
+- Grau de certeza (3 opções) em **toda** resposta, perguntado antes de revelar o resultado, para não enviesar.
+- Acerto com dúvida = **acerto inseguro** (possível chute): mostra por que a resposta está certa, com os mesmos pontos.
+- Fluxo do erro: "Como você pensou?" (3 ou 4 opções, sempre com "Chutei") → explicação curta.
+- Explicação gerada pelo Groq, guiada pela explicação de reserva; se a IA falhar em 10 s, mostra a reserva.
+- Pontos por acerto e barra de progresso.
+- Avaliação final: carinhas de 1 a 5, "quer fazer outra missão?" e comentário opcional.
+- Registro de tudo numa planilha Google; o painel da professora é uma aba dessa planilha.
+
+## O que o MVP não é
+
+| Fora do MVP | Por quê |
+|---|---|
+| Login, contas, perfis | Código `Axx` basta para 10 alunos e evita dados pessoais |
+| Trilhas, níveis, streak, ranking, loja, mascote | Gamificação estilo Duolingo é do produto final; aqui só validamos o diagnóstico |
+| Pré-teste e pós-teste | Exigem duas sessões; a Atividade 4 tem uma |
+| Banco de questões e cadastro pelo professor | Questões fixas no JSON são suficientes para testar a hipótese |
+| Questões geradas por IA | Risco de erro matemático sem revisão; a IA só explica |
+| Chat livre com a IA | Menores, risco de conteúdo impróprio, difícil de medir |
+| Painel do professor em código | Planilha com fórmulas entrega o mesmo valor para a H5 |
+| Funcionamento totalmente offline / PWA | Basta degradar: reserva local e fila de registros |
+| App nativo, WhatsApp | Muitos alunos não têm celular próprio; contato direto com menores é delicado |
+
+## Hipóteses e critérios de decisão
+
+Definidos **antes** da aplicação. O pitch compara o esperado com o real.
+
+| Hipótese | Métrica (de onde sai) | Seguir em frente se |
+|---|---|---|
+| H1. Ao errar, o aluno identifica o próprio raciocínio | % de erros com `como_pensou` ≠ `chute` (aba `resposta`) | ≥ 70% |
+| H2. As opções separam erros diferentes na mesma questão | nº de valores distintos de `como_pensou` por `questao_id`, nos itens mais errados | ≥ 2 tipos |
+| H3. Acertar o cálculo não garante o domínio | % de alunos que acertam o `calculo_direto` e erram o `cotidiano` da mesma habilidade | qualquer valor relevante confirma a Ana |
+| H4. A missão engaja | % que chegam à `avaliacao`; % com `outra_missao = true` | ≥ 80% concluem |
+| H5. O painel é útil para a professora | nota da Ana (1 a 5) e se ela define uma ação concreta | nota ≥ 4 e 1 ação definida |
+| H6. Acertar não garante saber | % de acertos com `acerto_inseguro = true` | qualquer valor relevante justifica medir certeza também nos acertos |
+
+Métricas extras, sem critério de decisão:
+- concordância entre `erro_alternativa` e `como_pensou`, que indica se o aluno sabe dizer o que fez;
+- distribuição de `certeza` entre erros e acertos;
+- erro com "muita certeza" (equívoco consolidado) × erro com dúvida (lacuna);
+- % de explicações vindas da IA × reserva e a nota média.
+
+**Se H1 ou H2 falharem: pivotar** a forma de diagnosticar, por exemplo para uma conversa guiada pelo professor ou deixando o diagnóstico fora do app.
+
+## Aplicação
+
+- 5 a 10 alunos do projeto social da Ana, com ela presente, numa sessão de 40 a 50 minutos, até 01/12 ou 02/12.
+- Celulares dos alunos; notebooks do projeto como plano B. Levar 1 hotspot.
+- Antes: autorização dos responsáveis, cartões com os códigos `A01…A10` e a Ana revisando as questões e explicações.
+- Depois: conversa de 10 minutos com a Ana sobre o painel (H5).
+- Os três integrantes participam.
+
+## Depois do MVP
+
+Ideias registradas para não inflar o escopo agora:
+- personalização por interesse (ex.: anime), sugerida pela Ana;
+- teoria de gamificação indicada pela Ana;
+- sugestão de atividades pela IA com revisão do professor;
+- pré-teste e pós-teste.
+
+## Registro de uso de IA
+
+| Data | Ferramenta | Tarefa | Revisado por |
+|---|---|---|---|
+| 29/11/2026 | Claude | Rascunho do escopo, arquitetura, questões, explicações de reserva e estrutura inicial do código | equipe (pendente: Ana revisar questões e explicações) |

@@ -1,0 +1,453 @@
+{
+  "missao": {
+    "id": "missao-relampago-01",
+    "titulo": "Missão Relâmpago",
+    "pontos_por_acerto": 10,
+    "certeza": [
+      {
+        "id": "muita_certeza",
+        "texto": "Tenho muita certeza"
+      },
+      {
+        "id": "duvida",
+        "texto": "Tenho dúvida"
+      },
+      {
+        "id": "sem_certeza",
+        "texto": "Não tenho certeza"
+      }
+    ]
+  },
+  "questoes": [
+    {
+      "id": "q1",
+      "habilidade": "EF06MA10",
+      "tema": "Adição de frações com denominadores diferentes",
+      "contexto": "calculo_direto",
+      "enunciado": "Quanto é 1/2 + 3/4?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "5/4",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "4/6",
+          "erro": "soma_numerador_denominador"
+        },
+        {
+          "id": "c",
+          "texto": "4/4",
+          "erro": "denominador_mantido"
+        },
+        {
+          "id": "d",
+          "texto": "3/8",
+          "erro": "multiplicou_fracoes"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei os números de cima e somei os de baixo",
+          "erro": "soma_numerador_denominador"
+        },
+        {
+          "texto": "Somei os de cima e repeti o número de baixo maior",
+          "erro": "denominador_mantido"
+        },
+        {
+          "texto": "Multipliquei as frações",
+          "erro": "multiplicou_fracoes"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "soma_numerador_denominador": "Na fração, o número de baixo diz em quantas partes o inteiro foi dividido. Não dá para somar partes de tamanhos diferentes. Primeiro transforme 1/2 em 2/4. Agora as partes têm o mesmo tamanho: 2/4 + 3/4 = 5/4.",
+        "denominador_mantido": "Você usou o 4 como base, boa ideia! Mas o 1/2 também precisa virar quartos: 1/2 = 2/4. Então 2/4 + 3/4 = 5/4.",
+        "multiplicou_fracoes": "A conta pede para juntar (+), não multiplicar. Para somar, deixe as partes do mesmo tamanho: 1/2 = 2/4, e 2/4 + 3/4 = 5/4.",
+        "chute": "Tudo bem não saber! Pense numa pizza cortada em 4 pedaços: metade dela são 2 pedaços (2/4). Somando mais 3 pedaços, ficam 5/4."
+      },
+      "explicacao_acerto": "Para somar frações, as partes precisam ter o mesmo tamanho. 1/2 é o mesmo que 2/4, então 2/4 + 3/4 = 5/4.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q2",
+      "habilidade": "EF06MA10",
+      "tema": "Adição de frações com denominadores diferentes",
+      "contexto": "cotidiano",
+      "enunciado": "Você comeu 1/2 de uma tapioca no café da manhã e mais 1/4 da mesma tapioca à tarde. Que parte da tapioca você comeu?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "3/4",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "2/6",
+          "erro": "soma_numerador_denominador"
+        },
+        {
+          "id": "c",
+          "texto": "2/4",
+          "erro": "denominador_mantido"
+        },
+        {
+          "id": "d",
+          "texto": "1/8",
+          "erro": "multiplicou_fracoes"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei os números de cima e somei os de baixo",
+          "erro": "soma_numerador_denominador"
+        },
+        {
+          "texto": "Somei os de cima e repeti o número de baixo maior",
+          "erro": "denominador_mantido"
+        },
+        {
+          "texto": "Multipliquei as frações",
+          "erro": "multiplicou_fracoes"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "soma_numerador_denominador": "Se a tapioca for cortada em 4 pedaços, metade dela são 2 pedaços (2/4). Mais 1 pedaço à tarde dá 3 pedaços de 4: 3/4.",
+        "denominador_mantido": "Você pensou em quartos, ótimo! Só faltou transformar a metade: 1/2 da tapioca = 2/4. Com mais 1/4, ficam 3/4.",
+        "multiplicou_fracoes": "Você comeu um pedaço e depois mais outro, então a conta é de juntar (+). Metade = 2/4, e 2/4 + 1/4 = 3/4.",
+        "chute": "Imagine a tapioca cortada em 4 pedaços. Metade são 2 pedaços. Comendo mais 1, você comeu 3 dos 4 pedaços: 3/4."
+      },
+      "explicacao_acerto": "Metade da tapioca é igual a 2 pedaços de 4 (2/4). Com mais 1 pedaço, você comeu 3 de 4 pedaços: 3/4.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q3",
+      "habilidade": "EF05MA05",
+      "tema": "Comparação de números decimais",
+      "contexto": "calculo_direto",
+      "enunciado": "Qual destes números é o maior?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "0,5",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "0,45",
+          "erro": "decimal_como_inteiro"
+        },
+        {
+          "id": "c",
+          "texto": "0,405",
+          "erro": "mais_algarismos_maior"
+        },
+        {
+          "id": "d",
+          "texto": "0,09",
+          "erro": "maior_algarismo"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "45 é maior que 5",
+          "erro": "decimal_como_inteiro"
+        },
+        {
+          "texto": "O número com mais algarismos depois da vírgula é maior",
+          "erro": "mais_algarismos_maior"
+        },
+        {
+          "texto": "Escolhi o que tem o maior algarismo",
+          "erro": "maior_algarismo"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "decimal_como_inteiro": "Depois da vírgula, cada casa vale menos que a anterior. Compare casa por casa: 0,5 tem 5 décimos e 0,45 tem só 4 décimos. Por isso 0,5 é maior. Dica: 0,5 = 0,50, e 50 centésimos é mais que 45.",
+        "mais_algarismos_maior": "Mais algarismos não significa número maior. Compare a primeira casa depois da vírgula: 0,5 tem 5 décimos; 0,405 tem 4 décimos. Então 0,5 é maior.",
+        "maior_algarismo": "O 9 de 0,09 está na casa dos centésimos, que vale pouco. Olhe primeiro os décimos: 0,09 tem 0 décimos e 0,5 tem 5. Então 0,5 é maior.",
+        "chute": "Pense em dinheiro: 0,5 é como 50 centavos, e 0,45 é como 45 centavos. 50 centavos é mais, então 0,5 é o maior."
+      },
+      "explicacao_acerto": "Compare casa por casa depois da vírgula. 0,5 tem 5 décimos, e os outros têm 4 ou 0 décimos. Por isso 0,5 é o maior.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q4",
+      "habilidade": "EF05MA05",
+      "tema": "Comparação de números decimais",
+      "contexto": "cotidiano",
+      "enunciado": "Léo tem 1,5 m de altura e Davi tem 1,45 m. Quem é mais alto?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "Léo",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "Davi",
+          "erro": "decimal_como_inteiro"
+        },
+        {
+          "id": "c",
+          "texto": "Os dois têm a mesma altura",
+          "erro": "so_parte_inteira"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "45 é maior que 5, então Davi é mais alto",
+          "erro": "decimal_como_inteiro"
+        },
+        {
+          "texto": "Os dois têm 1 metro, então são iguais",
+          "erro": "so_parte_inteira"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "decimal_como_inteiro": "Escreva as duas alturas com o mesmo número de casas: 1,5 m = 1,50 m. Agora compare 1,50 com 1,45: 50 centímetros é mais que 45. Léo é mais alto.",
+        "so_parte_inteira": "Os dois passam de 1 metro, mas o que vem depois da vírgula também conta! 1,50 m e 1,45 m: Léo tem 5 centímetros a mais.",
+        "chute": "1,5 m é 1 metro e 50 centímetros. 1,45 m é 1 metro e 45 centímetros. Léo é mais alto por 5 centímetros."
+      },
+      "explicacao_acerto": "1,5 m é o mesmo que 1,50 m. Comparando 1,50 com 1,45, os 50 centímetros de Léo ganham dos 45 de Davi.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q5",
+      "habilidade": "EF05MA07",
+      "tema": "Adição de números decimais",
+      "contexto": "calculo_direto",
+      "enunciado": "Quanto é 2,5 + 1,25?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "3,75",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "1,50",
+          "erro": "virgula_desalinhada"
+        },
+        {
+          "id": "c",
+          "texto": "3,30",
+          "erro": "partes_separadas"
+        },
+        {
+          "id": "d",
+          "texto": "37,5",
+          "erro": "virgula_fora_do_lugar"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Armei a conta alinhando os números pela direita",
+          "erro": "virgula_desalinhada"
+        },
+        {
+          "texto": "Somei o antes da vírgula e o depois da vírgula separados (5 + 25)",
+          "erro": "partes_separadas"
+        },
+        {
+          "texto": "Somei sem vírgula e coloquei a vírgula no final",
+          "erro": "virgula_fora_do_lugar"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "virgula_desalinhada": "Na soma de decimais, a regra é vírgula embaixo de vírgula. Escreva 2,50 em cima de 1,25 e some casa por casa: 3,75.",
+        "partes_separadas": "O 5 de 2,5 vale 5 décimos (50 centésimos), não 5 centésimos. Escreva 2,50 + 1,25, vírgula embaixo de vírgula: 3,75.",
+        "virgula_fora_do_lugar": "A vírgula do resultado fica alinhada com as vírgulas da conta. Com 2,50 + 1,25 armado certinho, o resultado é 3,75.",
+        "chute": "Pense em dinheiro: R$ 2,50 + R$ 1,25. Junte os reais (2 + 1 = 3) e os centavos (50 + 25 = 75): R$ 3,75."
+      },
+      "explicacao_acerto": "Vírgula embaixo de vírgula: 2,50 + 1,25. Somando casa por casa, dá 3,75.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q6",
+      "habilidade": "EF05MA07",
+      "tema": "Adição de números decimais",
+      "contexto": "cotidiano",
+      "enunciado": "Na feira, você comprou 1,5 kg de farinha e 0,75 kg de feijão. Quantos quilos você vai carregar?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "2,25 kg",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "0,90 kg",
+          "erro": "virgula_desalinhada"
+        },
+        {
+          "id": "c",
+          "texto": "1,80 kg",
+          "erro": "partes_separadas"
+        },
+        {
+          "id": "d",
+          "texto": "22,5 kg",
+          "erro": "virgula_fora_do_lugar"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Armei a conta alinhando os números pela direita",
+          "erro": "virgula_desalinhada"
+        },
+        {
+          "texto": "Somei o antes da vírgula e o depois da vírgula separados (5 + 75)",
+          "erro": "partes_separadas"
+        },
+        {
+          "texto": "Somei sem vírgula e coloquei a vírgula no final",
+          "erro": "virgula_fora_do_lugar"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "virgula_desalinhada": "Vírgula embaixo de vírgula! Escreva 1,50 em cima de 0,75 e some casa por casa: 2,25 kg.",
+        "partes_separadas": "O 5 de 1,5 vale 50 centésimos. 50 + 75 = 125 centésimos, que é 1 quilo e 25 centésimos. Somando o 1 kg da farinha: 2,25 kg.",
+        "virgula_fora_do_lugar": "22 quilos seria muito peso para uma sacola de feira! Armando 1,50 + 0,75 com vírgula embaixo de vírgula, dá 2,25 kg.",
+        "chute": "1,5 kg é um quilo e meio. 0,75 kg é três quartos de quilo. Juntando: 1,50 + 0,75 = 2,25 kg."
+      },
+      "explicacao_acerto": "Arme com vírgula embaixo de vírgula: 1,50 + 0,75. Somando casa por casa, dá 2,25 kg.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q7",
+      "habilidade": "EF05MA08",
+      "tema": "Multiplicação e divisão",
+      "contexto": "reconhecer_operacao",
+      "enunciado": "Uma professora tem 24 bombons e quer dividir igualmente em 6 sacolas. Qual conta resolve o problema?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "24 ÷ 6",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "24 × 6",
+          "erro": "escolheu_multiplicacao"
+        },
+        {
+          "id": "c",
+          "texto": "24 − 6",
+          "erro": "escolheu_subtracao"
+        },
+        {
+          "id": "d",
+          "texto": "24 + 6",
+          "erro": "escolheu_adicao"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Tem dois números, então multipliquei",
+          "erro": "escolheu_multiplicacao"
+        },
+        {
+          "texto": "Ela vai tirar bombons, então é de menos",
+          "erro": "escolheu_subtracao"
+        },
+        {
+          "texto": "Juntei os números do problema",
+          "erro": "escolheu_adicao"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "escolheu_multiplicacao": "Multiplicar deixaria os bombons aumentarem, mas eles continuam sendo 24! Repartir igualmente é dividir: 24 ÷ 6 = 4 bombons em cada sacola.",
+        "escolheu_subtracao": "Tirar 6 só uma vez deixaria 18 bombons sem sacola. Repartir igualmente em grupos é dividir: 24 ÷ 6 = 4.",
+        "escolheu_adicao": "Os bombons não aumentam, eles são repartidos. Quando a palavra é 'dividir igualmente', a conta é de divisão: 24 ÷ 6 = 4.",
+        "chute": "Imagine as 6 sacolas e coloque 1 bombom em cada, uma rodada de cada vez. Depois de 4 rodadas os 24 acabam. Essa é a divisão 24 ÷ 6 = 4."
+      },
+      "explicacao_acerto": "Repartir igualmente em grupos é dividir. 24 ÷ 6 = 4, então cada sacola fica com 4 bombons.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q8",
+      "habilidade": "EF05MA08",
+      "tema": "Multiplicação e divisão",
+      "contexto": "cotidiano",
+      "enunciado": "Você pega 2 ônibus por dia para ir e voltar da escola, de segunda a sexta. Cada passagem custa R$ 5. Quanto você gasta na semana?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "R$ 50",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "R$ 10",
+          "erro": "contou_so_um_dia"
+        },
+        {
+          "id": "c",
+          "texto": "R$ 25",
+          "erro": "esqueceu_um_fator"
+        },
+        {
+          "id": "d",
+          "texto": "R$ 12",
+          "erro": "somou_em_vez_de_multiplicar"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Calculei 2 × 5, o gasto de um dia",
+          "erro": "contou_so_um_dia"
+        },
+        {
+          "texto": "Calculei 5 dias × R$ 5",
+          "erro": "esqueceu_um_fator"
+        },
+        {
+          "texto": "Somei os números: 2 + 5 + 5",
+          "erro": "somou_em_vez_de_multiplicar"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "contou_so_um_dia": "R$ 10 é o gasto de um dia! A semana tem 5 dias de aula: 5 × R$ 10 = R$ 50.",
+        "esqueceu_um_fator": "Você contou 1 ônibus por dia, mas são 2 (ida e volta). Por dia: 2 × 5 = R$ 10. Na semana: 5 × 10 = R$ 50.",
+        "somou_em_vez_de_multiplicar": "Quando a mesma quantia se repete várias vezes, usamos multiplicação. 2 passagens × R$ 5 = R$ 10 por dia, e 5 dias × R$ 10 = R$ 50.",
+        "chute": "Vamos por partes: num dia são 2 passagens de R$ 5, que dão R$ 10. Em 5 dias: 10 + 10 + 10 + 10 + 10 = R$ 50."
+      },
+      "explicacao_acerto": "Por dia são 2 passagens de R$ 5, ou seja, 2 × 5 = R$ 10. Em 5 dias de aula: 5 × 10 = R$ 50.",
+      "revisado_pela_especialista": false
+    }
+  ]
+}

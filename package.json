@@ -1,0 +1,12 @@
+{
+  "name": "math-quest",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/dev-server.js",
+    "check:questoes": "node scripts/validar-questoes.js"
+  }
+}
