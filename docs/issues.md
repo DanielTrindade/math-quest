@@ -1,5 +1,7 @@
 # Backlog do MVP
 
+As issues estão no GitHub: https://github.com/DanielTrindade/math-quest/issues (a numeração é a mesma deste arquivo). Acompanhe e marque o progresso por lá; este arquivo é o rascunho original.
+
 Issues sem responsável: cada integrante pega a próxima livre, respeitando as dependências. Cada seção abaixo vira uma issue no GitHub com o mesmo título e as mesmas labels.
 
 **Linha do tempo:** 29–30/11 preparar · 01/12 ou 02/12 aplicar · 02–03/12 slides · 03/12 entrega · 04/12 pitch.
@@ -13,8 +15,9 @@ Labels: `infra`, `ia`, `conteudo`, `front`, `dados`, `sessao`, `pitch`, `bloquea
 
 Subir o repositório no GitHub e importar na Vercel para ter uma URL pública de teste.
 
-- [ ] Repositório no GitHub, com a `main` protegida (PR obrigatório)
-- [ ] Projeto na Vercel: framework "Other", sem build command, raiz como output
+- [x] Repositório no GitHub (https://github.com/DanielTrindade/math-quest)
+- [ ] Proteger a `main` (PR obrigatório)
+- [ ] Projeto na Vercel conectado ao repositório: framework "Other", sem build command, raiz como output (o CLI já criou `danieltrindades-projects/math-quest`; dá para reaproveitar)
 - [ ] Variáveis `GROQ_API_KEY`, `GROQ_MODEL`, `SHEETS_WEBHOOK_URL` e `SHEETS_SECRET` configuradas
 - [ ] URL de produção abre no celular e completa a missão (com reserva, se a IA ainda não estiver pronta)
 
@@ -35,7 +38,8 @@ Depende de: 1, para testar ponta a ponta.
 ## 3. Integração com o Groq e escolha do modelo
 `ia` `bloqueante`
 
-- [ ] Chave criada em console.groq.com e configurada **só** na Vercel ou no `.env` local
+- [x] Chave criada em console.groq.com e configurada no `.env` local
+- [ ] Gerar uma chave nova (a atual foi exposta numa conversa) e configurá-la na Vercel
 - [ ] Anotar os limites reais da conta (Settings → Limits) em [arquitetura.md](arquitetura.md)
 - [ ] Rodar o feedback para todos os pares questão × tipo de erro (~30 casos) com `openai/gpt-oss-120b` e `openai/gpt-oss-20b`; registrar latência e qualidade numa tabela
 - [ ] Ajustar o prompt de sistema se as respostas passarem de 3 frases, usarem markdown ou contradisserem a reserva
