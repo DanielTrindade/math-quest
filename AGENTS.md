@@ -71,7 +71,7 @@ api/registro.js         função Vercel → Apps Script
 apps-script/Code.gs     recebe eventos e grava na planilha
 scripts/validar-questoes.js   validação do JSON de questões
 scripts/dev-server.js   servidor local (npm start)
-docs/                   escopo, arquitetura, questões, design, issues
+docs/                   escopo, arquitetura, questões, habilidades BNCC, design, issues
 ```
 
 ## 5. Como rodar

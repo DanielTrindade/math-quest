@@ -91,3 +91,4 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Correção da geração de ids fora de HTTPS | equipe (pendente) |
 | 30/11/2026 | Claude | Código da retomada da missão (#7) | equipe (pendente) |
 | 30/11/2026 | Claude | Código do selo de envio das respostas (#23) | equipe (pendente) |
+| 30/11/2026 | Claude | Conferência das habilidades da missão no PDF oficial da BNCC e troca dos textos resumidos pela redação oficial em `docs/questoes.md` e `docs/habilidades.md` (#5) | equipe (pendente) |

@@ -22,11 +22,17 @@ Fonte da verdade: `data/questoes.json`. Este doc explica **por que** cada quest�
 | q7 | EF05MA08 | reconhecer operação | 24 bombons em 6 sacolas | 24 ÷ 6 |
 | q8 | EF05MA08 | cotidiano | 2 ônibus × 5 dias × R$ 5 | R$ 50 |
 
-Habilidades (texto resumido; confira no documento oficial da BNCC antes do pitch):
-- **EF05MA05:** comparar e ordenar números racionais positivos (representações fracionária e decimal).
-- **EF05MA07:** resolver e elaborar problemas de adição e subtração com naturais e racionais de representação decimal finita.
-- **EF05MA08:** resolver e elaborar problemas de multiplicação e divisão com naturais e racionais de representação decimal finita.
-- **EF06MA10:** resolver e elaborar problemas de adição ou subtração com racionais positivos na representação fracionária.
+Habilidades (texto oficial da BNCC, conferido em 30/11/2026):
+- **EF05MA05:** Comparar e ordenar números racionais positivos (representações fracionária e decimal), relacionando-os a pontos na reta numérica.
+- **EF05MA07:** Resolver e elaborar problemas de adição e subtração com números naturais e com números racionais, cuja representação decimal seja finita, utilizando estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos.
+- **EF05MA08:** Resolver e elaborar problemas de multiplicação e divisão com números naturais e com números racionais cuja representação decimal é finita (com multiplicador natural e divisor natural e diferente de zero), utilizando estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos.
+- **EF06MA10:** Resolver e elaborar problemas que envolvam adição ou subtração com números racionais positivos na representação fracionária.
+
+As oito questões cabem nessas habilidades: q3 e q4 comparam decimais (EF05MA05), q5 e q6 somam decimais finitos (EF05MA07), q7 e q8 usam só naturais (EF05MA08) e q1 e q2 somam frações positivas (EF06MA10). As três primeiras são do 5º ano e a última do 6º.
+
+Lista completa do 5º ao 7º ano: [habilidades.md](habilidades.md).
+
+Fonte para o slide: BRASIL. Ministério da Educação. *Base Nacional Comum Curricular*. Brasília: MEC, 2018. Matemática, 5º ano (p. 295) e 6º ano (p. 301). Disponível em: http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf
 
 ## Tipos de erro
 
