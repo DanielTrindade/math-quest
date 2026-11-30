@@ -60,7 +60,8 @@ O prompt de sistema fica em `api/feedback.js`. Entrada: enunciado, resposta do a
 ## Fila de registros
 
 - Cada evento recebe `id` (UUID) e `registrado_em` no navegador e vai para `localStorage` (`mathquest:fila`).
-- `flushQueue()` envia lotes de até 50 em cada novo evento, no carregamento da página e no evento `online`.
+- `flushQueue()` envia a fila em lotes de até 50 em cada novo evento, no carregamento da página e no evento `online`, e devolve quantos registros ainda faltam. Cada lote desiste em 20 s.
+- A tela final mostra "✓ Respostas enviadas" ou a quantidade pendente, com "Tentar de novo". A contagem é a fila do aparelho inteiro.
 - Só remove da fila o que a planilha confirmou (`{ ok: true }`).
 - Em caso de reenvio, a planilha pode receber linhas repetidas; use `UNIQUE` pela coluna `id` no painel.
 
