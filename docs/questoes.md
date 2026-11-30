@@ -32,6 +32,20 @@ Fonte da verdade: `data/questoes.json`. Este doc explica **por que** cada quest�
 | q16 | EF07MA04 | cotidiano | jogo: −3 pontos e ganhou 5 | 2 pontos |
 | q17 | EF07MA02 | cálculo direto | R$ 80 com 25% de desconto | R$ 60 |
 | q18 | EF07MA02 | cotidiano | tênis de R$ 120 com 10% de desconto | R$ 108 |
+| q19 | EF05MA04 | cálculo direto | fração igual a 1/2 | 3/6 |
+| q20 | EF05MA04 | cotidiano | 2/4 e 1/2 de tapioca | a mesma quantidade |
+| q21 | EF05MA06 | cálculo direto | 25% de 80 | 20 |
+| q22 | EF05MA06 | cotidiano | 10% de desconto num açaí de R$ 20 | R$ 2 |
+| q23 | EF05MA11 | cálculo direto | 7 + ___ = 15 | 8 |
+| q24 | EF05MA11 | cotidiano | figurinhas: ? + 12 = 30 | 18 |
+| q25 | EF05MA12 | cálculo direto | 2 pacotes R$ 6, 6 pacotes? | R$ 18 |
+| q26 | EF05MA12 | cotidiano | 2 jarras de suco usam 6 polpas, 5 jarras? | 15 |
+| q27 | EF05MA19 | cálculo direto | 3 m em centímetros | 300 |
+| q28 | EF05MA19 | cotidiano | filme de 2 h 30 min em minutos | 150 |
+| q29 | EF05MA17 | cálculo direto | nome do polígono de 6 lados (figura) | hexágono |
+| q30 | EF05MA17 | cotidiano | forma da placa de PARE (figura) | octógono |
+| q31 | EF05MA24 | cálculo direto | diferença entre colunas A e B (figura) | 3 |
+| q32 | EF05MA24 | cotidiano | litros de açaí: quarta − segunda (figura) | 5 litros |
 
 ### Missões por ano (`missao.missoes_por_ano`)
 
@@ -39,7 +53,7 @@ Dentro da missão, as questões de cálculo direto vêm primeiro e as do cotidia
 
 | Ano | Missão 1 | Missão 2 |
 |---|---|---|
-| 5º | q3, q5, q7, q4, q6, q8 (EF05MA05, EF05MA07, EF05MA08) | em preparação |
+| 5º | q3, q5, q7, q19, q21, q4, q6, q8, q20, q22 (EF05MA05, EF05MA07, EF05MA08, EF05MA04, EF05MA06) | q23, q25, q27, q29, q31, q24, q26, q28, q30, q32 (EF05MA11, EF05MA12, EF05MA19, EF05MA17, EF05MA24) |
 | 6º | q1, q9, q11, q2, q10, q12 (EF06MA10, EF06MA07, EF06MA11) | em preparação |
 | 7º | q13, q15, q17, q14, q16, q18 (EF07MA10, EF07MA04, EF07MA02) | em preparação |
 
@@ -49,6 +63,13 @@ Habilidades (texto oficial da BNCC, conferido em 30/11/2026):
 - **EF05MA05:** Comparar e ordenar números racionais positivos (representações fracionária e decimal), relacionando-os a pontos na reta numérica.
 - **EF05MA07:** Resolver e elaborar problemas de adição e subtração com números naturais e com números racionais, cuja representação decimal seja finita, utilizando estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos.
 - **EF05MA08:** Resolver e elaborar problemas de multiplicação e divisão com números naturais e com números racionais cuja representação decimal é finita (com multiplicador natural e divisor natural e diferente de zero), utilizando estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos.
+- **EF05MA04:** Identificar frações equivalentes.
+- **EF05MA06:** Associar as representações 10%, 25%, 50%, 75% e 100% respectivamente à décima parte, quarta parte, metade, três quartos e um inteiro, para calcular porcentagens, utilizando estratégias pessoais, cálculo mental e calculadora, em contextos de educação financeira, entre outros.
+- **EF05MA11:** Resolver e elaborar problemas cuja conversão em sentença matemática seja uma igualdade com uma operação em que um dos termos é desconhecido.
+- **EF05MA12:** Resolver problemas que envolvam variação de proporcionalidade direta entre duas grandezas, para associar a quantidade de um produto ao valor a pagar, alterar as quantidades de ingredientes de receitas, ampliar ou reduzir escala em mapas, entre outros.
+- **EF05MA17:** Reconhecer, nomear e comparar polígonos, considerando lados, vértices e ângulos, e desenhá-los, utilizando material de desenho ou tecnologias digitais.
+- **EF05MA19:** Resolver e elaborar problemas envolvendo medidas das grandezas comprimento, área, massa, tempo, temperatura e capacidade, recorrendo a transformações entre as unidades mais usuais em contextos socioculturais.
+- **EF05MA24:** Interpretar dados estatísticos apresentados em textos, tabelas e gráficos (colunas ou linhas), referentes a outras áreas do conhecimento ou a outros contextos, como saúde e trânsito, e produzir textos com o objetivo de sintetizar conclusões.
 - **EF06MA10:** Resolver e elaborar problemas que envolvam adição ou subtração com números racionais positivos na representação fracionária.
 - **EF06MA07:** Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros e resultado de divisão, identificando frações equivalentes.
 - **EF06MA11:** Resolver e elaborar problemas com números racionais positivos na representação decimal, envolvendo as quatro operações fundamentais e a potenciação, por meio de estratégias diversas, utilizando estimativas e arredondamentos para verificar a razoabilidade de respostas, com e sem uso de calculadora.
@@ -56,11 +77,11 @@ Habilidades (texto oficial da BNCC, conferido em 30/11/2026):
 - **EF07MA04:** Resolver e elaborar problemas que envolvam operações com números inteiros.
 - **EF07MA02:** Resolver e elaborar problemas que envolvam porcentagens, como os que lidam com acréscimos e decréscimos simples, utilizando estratégias pessoais, cálculo mental e calculadora, no contexto de educação financeira, entre outros.
 
-As questões cabem nessas habilidades: q3 e q4 comparam decimais (EF05MA05), q5 e q6 somam decimais finitos (EF05MA07), q7 e q8 usam só naturais (EF05MA08), q1 e q2 somam frações positivas (EF06MA10), q9 e q10 comparam frações (EF06MA07), q11 e q12 multiplicam decimais (EF06MA11), q13 e q14 comparam negativos (EF07MA10), q15 e q16 somam inteiros (EF07MA04) e q17 e q18 calculam desconto (EF07MA02).
+As questões cabem nessas habilidades: q3 e q4 comparam decimais (EF05MA05), q5 e q6 somam decimais finitos (EF05MA07), q7 e q8 usam só naturais (EF05MA08), q19 e q20 tratam de frações equivalentes (EF05MA04), q21 e q22 calculam 25% e 10% (EF05MA06), q23 e q24 têm um termo desconhecido numa adição (EF05MA11), q25 e q26 são proporcionalidade direta (EF05MA12), q27 e q28 convertem metros e horas (EF05MA19), q29 e q30 nomeiam polígonos (EF05MA17), q31 e q32 leem gráfico de colunas (EF05MA24), q1 e q2 somam frações positivas (EF06MA10), q9 e q10 comparam frações (EF06MA07), q11 e q12 multiplicam decimais (EF06MA11), q13 e q14 comparam negativos (EF07MA10), q15 e q16 somam inteiros (EF07MA04) e q17 e q18 calculam desconto (EF07MA02).
 
 Lista completa do 5º ao 7º ano: [habilidades.md](habilidades.md).
 
-Fonte para o slide: BRASIL. Ministério da Educação. *Base Nacional Comum Curricular*. Brasília: MEC, 2018. Matemática, 5º ano (p. 295), 6º ano (p. 301) e 7º ano (p. 307). Disponível em: http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf
+Fonte para o slide: BRASIL. Ministério da Educação. *Base Nacional Comum Curricular*. Brasília: MEC, 2018. Matemática, 5º ano (p. 295–297), 6º ano (p. 301) e 7º ano (p. 307). Disponível em: http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf
 
 ## Figuras
 
@@ -100,6 +121,28 @@ Cada alternativa errada corresponde a um tipo de erro, e o "Como você pensou?" 
 | `so_calculou_porcentagem` | calcula o desconto e responde com ele, não com o novo preço | q17, q18 |
 | `tirou_o_numero_da_porcentagem` | trata 25% como R$ 25 | q17, q18 |
 | `somou_em_vez_de_descontar` | soma o desconto ao preço | q17, q18 |
+| `somou_mesmo_numero` | soma o mesmo número em cima e embaixo para achar fração equivalente (1/2 → 2/3) | q19 |
+| `multiplicou_so_um_termo` | multiplica só o numerador ou só o denominador (1/2 → 1/4) | q19 |
+| `numeros_maiores_fracao_maior` | acha 2/4 maior que 1/2 porque os números são maiores | q20 |
+| `so_olhou_tamanho_pedaco` | acha 2/4 menor porque os pedaços de 1/4 são pequenos | q20 |
+| `porcentagem_como_valor` | trata 25% como 25 e 10% como R$ 10 | q21, q22 |
+| `confundiu_com_metade` | acha que 25% é metade | q21 |
+| `subtraiu_a_porcentagem` | faz 80 − 25 para calcular 25% de 80 | q21 |
+| `respondeu_preco_final` | responde o preço com desconto quando a pergunta é o desconto | q22 |
+| `multiplicou_em_vez_de_dividir` | multiplica por 10 para calcular 10% | q22 |
+| `somou_os_numeros` | soma os números do enunciado | q23, q24, q25, q26, q28 |
+| `repetiu_o_resultado` | responde o número que está depois do sinal de igual | q23, q24 |
+| `somou_a_diferenca` | raciocínio aditivo na proporção: de 2 para 6 é "mais 4", então soma 4 no preço | q25, q26 |
+| `multiplicou_tudo` | multiplica os dois números sem achar o valor de 1 unidade | q25, q26 |
+| `multiplicou_por_10` | usa 1 m = 10 cm | q27 |
+| `multiplicou_por_1000` | usa 1 m = 1000 cm | q27 |
+| `hora_com_100_minutos` | lê 2 h 30 min como 230 minutos | q28 |
+| `contou_uma_hora_so` | conta só 1 hora | q28 |
+| `contou_lados_errado` | conta os lados do polígono errado | q29, q30 |
+| `trocou_nome_do_poligono` | conta certo, mas troca os nomes (hexágono, octógono) | q29 |
+| `achou_que_e_redondo` | acha que a placa de PARE é um círculo | q30 |
+| `somou_os_valores` | soma as colunas quando a pergunta pede a diferença | q31, q32 |
+| `leu_so_uma_coluna` | responde o valor de uma coluna só | q31, q32 |
 | `chute` | o aluno não sabe dizer como pensou | todas |
 
 ## Revisão da especialista

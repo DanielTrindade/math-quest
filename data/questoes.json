@@ -12,15 +12,30 @@
             "q3",
             "q5",
             "q7",
+            "q19",
+            "q21",
             "q4",
             "q6",
-            "q8"
+            "q8",
+            "q20",
+            "q22"
           ]
         },
         {
           "id": "5-2",
           "titulo": "Missão 2",
-          "questoes": []
+          "questoes": [
+            "q23",
+            "q25",
+            "q27",
+            "q29",
+            "q31",
+            "q24",
+            "q26",
+            "q28",
+            "q30",
+            "q32"
+          ]
         }
       ],
       "6": [
@@ -1021,6 +1036,699 @@
         "chute": "10% é dividir o preço por 10: 120 ÷ 10 = 12. Esse é o desconto. Você paga 120 − 12 = R$ 108."
       },
       "explicacao_acerto": "10% é a décima parte: 120 ÷ 10 = 12. Tirando o desconto, você paga 120 − 12 = R$ 108.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q19",
+      "habilidade": "EF05MA04",
+      "tema": "Frações equivalentes",
+      "contexto": "calculo_direto",
+      "enunciado": "Qual fração é igual a 1/2?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "3/6",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "2/3",
+          "erro": "somou_mesmo_numero"
+        },
+        {
+          "id": "c",
+          "texto": "1/4",
+          "erro": "multiplicou_so_um_termo"
+        },
+        {
+          "id": "d",
+          "texto": "2/2",
+          "erro": "multiplicou_so_um_termo"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei 1 no número de cima e no de baixo",
+          "erro": "somou_mesmo_numero"
+        },
+        {
+          "texto": "Multipliquei só um dos números da fração",
+          "erro": "multiplicou_so_um_termo"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_mesmo_numero": "Somar o mesmo número em cima e embaixo muda o tamanho da fração. Para achar uma fração igual, multiplique os dois pelo mesmo número: 1 × 3 = 3 e 2 × 3 = 6, então 1/2 = 3/6.",
+        "multiplicou_so_um_termo": "Se você muda só um número, a fração muda de tamanho. Multiplique o de cima e o de baixo pelo mesmo número: 1/2 = 3/6, porque 1 × 3 = 3 e 2 × 3 = 6.",
+        "chute": "Metade de alguma coisa: se você corta em 6 pedaços, metade são 3 pedaços. Então 1/2 = 3/6."
+      },
+      "explicacao_acerto": "Multiplicando em cima e embaixo pelo mesmo número, a fração não muda: 1 × 3 = 3 e 2 × 3 = 6. Por isso 1/2 = 3/6.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q20",
+      "habilidade": "EF05MA04",
+      "tema": "Frações equivalentes",
+      "contexto": "cotidiano",
+      "enunciado": "Lia comeu 2/4 de uma tapioca. João comeu 1/2 de outra tapioca do mesmo tamanho. Quem comeu mais?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "Os dois comeram a mesma quantidade",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "Lia, porque 2/4 tem números maiores",
+          "erro": "numeros_maiores_fracao_maior"
+        },
+        {
+          "id": "c",
+          "texto": "João, porque 1/4 é um pedaço pequeno",
+          "erro": "so_olhou_tamanho_pedaco"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "2 e 4 são maiores que 1 e 2, então 2/4 é mais",
+          "erro": "numeros_maiores_fracao_maior"
+        },
+        {
+          "texto": "Os pedaços de 1/4 são pequenos, então Lia comeu pouco",
+          "erro": "so_olhou_tamanho_pedaco"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "numeros_maiores_fracao_maior": "Números maiores não querem dizer mais tapioca. Corte a tapioca em 4 pedaços: metade dela são 2 pedaços. Então 2/4 e 1/2 são a mesma quantidade.",
+        "so_olhou_tamanho_pedaco": "Os pedaços de Lia são menores, mas ela comeu 2 deles. Dois quartos juntos formam uma metade. Os dois comeram a mesma quantidade.",
+        "chute": "Imagine a tapioca cortada em 4 pedaços. Metade dela são 2 pedaços, que é 2/4. Por isso 1/2 e 2/4 são iguais: os dois comeram o mesmo."
+      },
+      "explicacao_acerto": "Cortando a tapioca em 4 pedaços, metade dela são 2 pedaços. Então 2/4 é o mesmo que 1/2, e os dois comeram a mesma quantidade.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q21",
+      "habilidade": "EF05MA06",
+      "tema": "Porcentagem",
+      "contexto": "calculo_direto",
+      "enunciado": "Quanto é 25% de 80?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "20",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "25",
+          "erro": "porcentagem_como_valor"
+        },
+        {
+          "id": "c",
+          "texto": "40",
+          "erro": "confundiu_com_metade"
+        },
+        {
+          "id": "d",
+          "texto": "55",
+          "erro": "subtraiu_a_porcentagem"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "25% é 25",
+          "erro": "porcentagem_como_valor"
+        },
+        {
+          "texto": "Achei que 25% era metade",
+          "erro": "confundiu_com_metade"
+        },
+        {
+          "texto": "Fiz 80 − 25",
+          "erro": "subtraiu_a_porcentagem"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "porcentagem_como_valor": "25% não é o número 25. Quer dizer 25 de cada 100, que é a quarta parte. A quarta parte de 80 é 80 ÷ 4 = 20.",
+        "confundiu_com_metade": "Metade é 50%. 25% é metade da metade, ou seja, a quarta parte. Metade de 80 é 40, e metade de 40 é 20.",
+        "subtraiu_a_porcentagem": "A pergunta pede quanto vale 25% de 80, não para tirar 25. 25% é a quarta parte: 80 ÷ 4 = 20.",
+        "chute": "25% é um quarto. Divida 80 em 4 partes iguais: cada uma vale 20."
+      },
+      "explicacao_acerto": "25% é a quarta parte de um todo. Dividindo 80 em 4 partes iguais, cada parte vale 20.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q22",
+      "habilidade": "EF05MA06",
+      "tema": "Porcentagem",
+      "contexto": "cotidiano",
+      "enunciado": "Um copo de açaí custa R$ 20. Hoje ele está com 10% de desconto. De quanto é o desconto?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "R$ 2",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "R$ 10",
+          "erro": "porcentagem_como_valor"
+        },
+        {
+          "id": "c",
+          "texto": "R$ 18",
+          "erro": "respondeu_preco_final"
+        },
+        {
+          "id": "d",
+          "texto": "R$ 200",
+          "erro": "multiplicou_em_vez_de_dividir"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "10% é R$ 10",
+          "erro": "porcentagem_como_valor"
+        },
+        {
+          "texto": "Calculei quanto vou pagar",
+          "erro": "respondeu_preco_final"
+        },
+        {
+          "texto": "Multipliquei 20 por 10",
+          "erro": "multiplicou_em_vez_de_dividir"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "porcentagem_como_valor": "10% não é R$ 10. É a décima parte do preço: R$ 20 ÷ 10 = R$ 2.",
+        "respondeu_preco_final": "Você fez a conta certa até o fim, mas a pergunta é só o desconto. R$ 18 é o que você paga; o desconto é R$ 2.",
+        "chute": "10% é dividir por 10. R$ 20 dividido por 10 dá R$ 2. Esse é o desconto.",
+        "multiplicou_em_vez_de_dividir": "10% é a décima parte, então divida por 10, não multiplique. R$ 20 ÷ 10 = R$ 2."
+      },
+      "explicacao_acerto": "10% é a décima parte do preço. R$ 20 ÷ 10 = R$ 2 de desconto.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q23",
+      "habilidade": "EF05MA11",
+      "tema": "Igualdade com termo desconhecido",
+      "contexto": "calculo_direto",
+      "enunciado": "Qual número completa a igualdade? 7 + ___ = 15",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "8",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "22",
+          "erro": "somou_os_numeros"
+        },
+        {
+          "id": "c",
+          "texto": "15",
+          "erro": "repetiu_o_resultado"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei 7 e 15",
+          "erro": "somou_os_numeros"
+        },
+        {
+          "texto": "Copiei o número depois do sinal de igual",
+          "erro": "repetiu_o_resultado"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_os_numeros": "O 15 já é o total. A pergunta é quanto falta no 7 para chegar a 15: 15 − 7 = 8. Confira: 7 + 8 = 15.",
+        "repetiu_o_resultado": "Se fosse 15, a conta seria 7 + 15 = 22, que não é 15. Quanto falta do 7 até o 15? 15 − 7 = 8.",
+        "chute": "Conte do 7 até o 15: 8, 9, 10, 11, 12, 13, 14, 15. São 8 números. Então 7 + 8 = 15."
+      },
+      "explicacao_acerto": "Quanto falta do 7 para chegar a 15? 15 − 7 = 8. Confira: 7 + 8 = 15.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q24",
+      "habilidade": "EF05MA11",
+      "tema": "Igualdade com termo desconhecido",
+      "contexto": "cotidiano",
+      "enunciado": "Bia tinha algumas figurinhas. Ganhou 12 do irmão e ficou com 30. Quantas figurinhas ela tinha antes?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "18",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "42",
+          "erro": "somou_os_numeros"
+        },
+        {
+          "id": "c",
+          "texto": "30",
+          "erro": "repetiu_o_resultado"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei 12 e 30",
+          "erro": "somou_os_numeros"
+        },
+        {
+          "texto": "Ela tinha 30, que é o número do final",
+          "erro": "repetiu_o_resultado"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_os_numeros": "30 é o que ela tem depois de ganhar. Para saber quanto tinha antes, tire o que ganhou: 30 − 12 = 18.",
+        "repetiu_o_resultado": "30 é quanto ela tem agora, depois de ganhar 12. Antes ela tinha menos: 30 − 12 = 18.",
+        "chute": "Pense ao contrário: se ela devolvesse as 12 figurinhas, voltaria a ter 30 − 12 = 18."
+      },
+      "explicacao_acerto": "Ela tinha um número que, somado com 12, dá 30. Fazendo ao contrário: 30 − 12 = 18.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q25",
+      "habilidade": "EF05MA12",
+      "tema": "Proporcionalidade direta",
+      "contexto": "calculo_direto",
+      "enunciado": "2 pacotes custam R$ 6. Quanto custam 6 pacotes?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "R$ 18",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "R$ 10",
+          "erro": "somou_a_diferenca"
+        },
+        {
+          "id": "c",
+          "texto": "R$ 36",
+          "erro": "multiplicou_tudo"
+        },
+        {
+          "id": "d",
+          "texto": "R$ 12",
+          "erro": "somou_os_numeros"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Vi quanto aumentou de um número para o outro e somei o mesmo no preço",
+          "erro": "somou_a_diferenca"
+        },
+        {
+          "texto": "Multipliquei os dois números que apareciam",
+          "erro": "multiplicou_tudo"
+        },
+        {
+          "texto": "Somei os números que apareciam",
+          "erro": "somou_os_numeros"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_a_diferenca": "De 2 para 6 pacotes não é \"mais 4\": é o triplo, porque 2 × 3 = 6. Se a quantidade triplica, o preço também: 6 × 3 = R$ 18.",
+        "multiplicou_tudo": "R$ 6 é o preço de 2 pacotes, não de 1. Cada pacote custa R$ 3. Então 6 pacotes custam 6 × 3 = R$ 18.",
+        "somou_os_numeros": "Somar não funciona aqui. Cada pacote custa R$ 6 ÷ 2 = R$ 3. Seis pacotes custam 6 × 3 = R$ 18.",
+        "chute": "Primeiro ache o preço de 1 pacote: R$ 6 ÷ 2 = R$ 3. Depois multiplique por 6: R$ 18."
+      },
+      "explicacao_acerto": "Cada pacote custa R$ 6 ÷ 2 = R$ 3. Seis pacotes custam 6 × 3 = R$ 18.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q26",
+      "habilidade": "EF05MA12",
+      "tema": "Proporcionalidade direta",
+      "contexto": "cotidiano",
+      "enunciado": "Para fazer 2 jarras de suco de cupuaçu, você usa 6 polpas. Quantas polpas precisa para 5 jarras?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "15",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "9",
+          "erro": "somou_a_diferenca"
+        },
+        {
+          "id": "c",
+          "texto": "30",
+          "erro": "multiplicou_tudo"
+        },
+        {
+          "id": "d",
+          "texto": "11",
+          "erro": "somou_os_numeros"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Vi quanto aumentou de um número para o outro e somei o mesmo no preço",
+          "erro": "somou_a_diferenca"
+        },
+        {
+          "texto": "Multipliquei os dois números que apareciam",
+          "erro": "multiplicou_tudo"
+        },
+        {
+          "texto": "Somei os números que apareciam",
+          "erro": "somou_os_numeros"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_a_diferenca": "De 2 para 5 jarras são 3 jarras a mais, mas cada jarra precisa de 3 polpas. Então são 3 × 3 = 9 polpas a mais: 6 + 9 = 15.",
+        "multiplicou_tudo": "As 6 polpas são para 2 jarras, não para 1. Cada jarra usa 6 ÷ 2 = 3 polpas. Para 5 jarras: 5 × 3 = 15.",
+        "somou_os_numeros": "Somar as jarras com as polpas não dá a resposta. Cada jarra usa 3 polpas, então 5 jarras usam 5 × 3 = 15.",
+        "chute": "Ache quantas polpas vão em 1 jarra: 6 ÷ 2 = 3. Para 5 jarras: 5 × 3 = 15 polpas."
+      },
+      "explicacao_acerto": "Cada jarra usa 6 ÷ 2 = 3 polpas. Para 5 jarras são 5 × 3 = 15 polpas.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q27",
+      "habilidade": "EF05MA19",
+      "tema": "Medidas e conversões",
+      "contexto": "calculo_direto",
+      "enunciado": "Quantos centímetros há em 3 metros?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "300",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "30",
+          "erro": "multiplicou_por_10"
+        },
+        {
+          "id": "c",
+          "texto": "3000",
+          "erro": "multiplicou_por_1000"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "1 metro tem 10 centímetros",
+          "erro": "multiplicou_por_10"
+        },
+        {
+          "texto": "1 metro tem 1000 centímetros",
+          "erro": "multiplicou_por_1000"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "multiplicou_por_10": "1 metro tem 100 centímetros. Olhe uma régua de 30 cm: cabem mais de 3 delas em 1 metro. Então 3 metros são 3 × 100 = 300 cm.",
+        "multiplicou_por_1000": "1000 é quantos milímetros tem 1 metro. Em centímetros, 1 metro tem 100. Então 3 metros são 300 cm.",
+        "chute": "1 metro tem 100 centímetros. 3 metros são 100 + 100 + 100 = 300 cm."
+      },
+      "explicacao_acerto": "1 metro tem 100 centímetros, então 3 metros têm 3 × 100 = 300 centímetros.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q28",
+      "habilidade": "EF05MA19",
+      "tema": "Medidas e conversões",
+      "contexto": "cotidiano",
+      "enunciado": "Um filme dura 2 horas e 30 minutos. Quantos minutos ele dura?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "150 minutos",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "230 minutos",
+          "erro": "hora_com_100_minutos"
+        },
+        {
+          "id": "c",
+          "texto": "32 minutos",
+          "erro": "somou_os_numeros"
+        },
+        {
+          "id": "d",
+          "texto": "90 minutos",
+          "erro": "contou_uma_hora_so"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Juntei o 2 e o 30, como se 1 hora tivesse 100 minutos",
+          "erro": "hora_com_100_minutos"
+        },
+        {
+          "texto": "Somei 2 e 30",
+          "erro": "somou_os_numeros"
+        },
+        {
+          "texto": "Contei só 1 hora",
+          "erro": "contou_uma_hora_so"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "hora_com_100_minutos": "1 hora tem 60 minutos, não 100. 2 horas são 60 + 60 = 120 minutos. Com mais 30: 150 minutos.",
+        "somou_os_numeros": "O 2 são horas e o 30 são minutos, não dá para somar direto. 2 horas são 120 minutos, mais 30: 150 minutos.",
+        "contou_uma_hora_so": "São 2 horas, não 1. 2 × 60 = 120 minutos, mais 30 minutos: 150 minutos.",
+        "chute": "1 hora tem 60 minutos. 2 horas são 120 minutos. Com mais 30, o filme dura 150 minutos."
+      },
+      "explicacao_acerto": "Cada hora tem 60 minutos: 2 horas são 120 minutos. Somando os 30 minutos, dá 150 minutos.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q29",
+      "habilidade": "EF05MA17",
+      "tema": "Polígonos",
+      "contexto": "calculo_direto",
+      "enunciado": "Como se chama o polígono da figura?",
+      "figura": "data/figuras/q29.svg",
+      "figura_descricao": "Um polígono azul com 6 lados iguais e 6 vértices (hexágono regular).",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "Hexágono",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "Pentágono",
+          "erro": "contou_lados_errado"
+        },
+        {
+          "id": "c",
+          "texto": "Octógono",
+          "erro": "trocou_nome_do_poligono"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Contei os lados e deu 5",
+          "erro": "contou_lados_errado"
+        },
+        {
+          "texto": "Contei 6 lados, mas confundi o nome",
+          "erro": "trocou_nome_do_poligono"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "contou_lados_errado": "Conte de novo marcando o lado onde começou: a figura tem 6 lados. Polígono de 6 lados é o hexágono.",
+        "trocou_nome_do_poligono": "Os nomes vêm do número de lados: penta = 5, hexa = 6, octo = 8. A figura tem 6 lados, então é um hexágono.",
+        "chute": "Conte os lados da figura: são 6. Polígono de 6 lados se chama hexágono, como os alvéolos de uma colmeia."
+      },
+      "explicacao_acerto": "A figura tem 6 lados e 6 vértices. Polígono de 6 lados se chama hexágono.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q30",
+      "habilidade": "EF05MA17",
+      "tema": "Polígonos",
+      "contexto": "cotidiano",
+      "enunciado": "A placa de PARE tem a forma de qual polígono?",
+      "figura": "data/figuras/q30.svg",
+      "figura_descricao": "Placa de trânsito vermelha com a palavra PARE, no formato de um polígono de 8 lados iguais (octógono).",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "Octógono",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "Hexágono",
+          "erro": "contou_lados_errado"
+        },
+        {
+          "id": "c",
+          "texto": "Círculo",
+          "erro": "achou_que_e_redondo"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Contei os lados e deu 6",
+          "erro": "contou_lados_errado"
+        },
+        {
+          "texto": "De longe a placa parece redonda",
+          "erro": "achou_que_e_redondo"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "contou_lados_errado": "Conte os lados da placa com o dedo, marcando onde começou: são 8. Polígono de 8 lados é o octógono.",
+        "achou_que_e_redondo": "De longe parece redonda, mas a placa tem lados retos e cantos. Contando, são 8 lados: é um octógono. O círculo não tem lados.",
+        "chute": "Conte os lados da placa: são 8. Polígono de 8 lados se chama octógono, como o polvo, que tem 8 braços."
+      },
+      "explicacao_acerto": "A placa tem 8 lados retos e 8 cantos. Polígono de 8 lados se chama octógono.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q31",
+      "habilidade": "EF05MA24",
+      "tema": "Leitura de gráfico de colunas",
+      "contexto": "calculo_direto",
+      "enunciado": "No gráfico, quanto a coluna A tem a mais que a coluna B?",
+      "figura": "data/figuras/q31.svg",
+      "figura_descricao": "Gráfico de colunas com quatro colunas: A vale 8, B vale 5, C vale 6 e D vale 3. A escala vai de 0 a 10.",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "3",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "13",
+          "erro": "somou_os_valores"
+        },
+        {
+          "id": "c",
+          "texto": "8",
+          "erro": "leu_so_uma_coluna"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei as duas colunas",
+          "erro": "somou_os_valores"
+        },
+        {
+          "texto": "Li o valor de uma coluna só",
+          "erro": "leu_so_uma_coluna"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_os_valores": "\"A mais\" pede a diferença, não a soma. A coluna A chega no 8 e a B no 5: 8 − 5 = 3.",
+        "leu_so_uma_coluna": "8 é o valor da coluna A. A pergunta é quanto ela tem a mais que a B, que vale 5: 8 − 5 = 3.",
+        "chute": "Siga o topo de cada coluna até os números do lado: A vale 8 e B vale 5. A diferença é 8 − 5 = 3."
+      },
+      "explicacao_acerto": "A coluna A chega no 8 e a coluna B no 5. A diferença é 8 − 5 = 3.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q32",
+      "habilidade": "EF05MA24",
+      "tema": "Leitura de gráfico de colunas",
+      "contexto": "cotidiano",
+      "enunciado": "Quantos litros de açaí a barraca vendeu a mais na quarta do que na segunda?",
+      "figura": "data/figuras/q32.svg",
+      "figura_descricao": "Gráfico de colunas \"Açaí vendido na barraca\", em litros por dia: segunda 4, terça 6, quarta 9 e quinta 5. A escala vai de 0 a 10.",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "5 litros",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "13 litros",
+          "erro": "somou_os_valores"
+        },
+        {
+          "id": "c",
+          "texto": "9 litros",
+          "erro": "leu_so_uma_coluna"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei as duas colunas",
+          "erro": "somou_os_valores"
+        },
+        {
+          "texto": "Li o valor de uma coluna só",
+          "erro": "leu_so_uma_coluna"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_os_valores": "\"A mais\" pede a diferença. Na quarta foram 9 litros e na segunda 4: 9 − 4 = 5 litros a mais.",
+        "leu_so_uma_coluna": "9 litros é o que vendeu na quarta. Comparando com a segunda, que teve 4: 9 − 4 = 5 litros a mais.",
+        "chute": "Leia o topo das colunas: quarta = 9 litros, segunda = 4 litros. A diferença é 9 − 4 = 5 litros."
+      },
+      "explicacao_acerto": "Na quarta a barraca vendeu 9 litros e na segunda, 4. A diferença é 9 − 4 = 5 litros.",
       "revisado_pela_especialista": false
     }
   ]
