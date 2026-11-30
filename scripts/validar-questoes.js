@@ -33,8 +33,27 @@ for (const q of questoes) {
   }
 }
 
+const anos = Object.entries(missao.questoes_por_ano ?? {});
+if (anos.length === 0) problemas.push("missao: precisa de questoes_por_ano");
+const usadas = new Set();
+for (const [ano, lista] of anos) {
+  if (!/^\d$/.test(ano)) problemas.push(`ano ${ano}: o ano deve ser um dígito, como "6"`);
+  if (!Array.isArray(lista) || lista.length === 0) {
+    problemas.push(`ano ${ano}: lista de questões vazia`);
+    continue;
+  }
+  if (new Set(lista).size !== lista.length) problemas.push(`ano ${ano}: questão repetida`);
+  for (const id of lista) {
+    if (!ids.has(id)) problemas.push(`ano ${ano}: questão ${id} não existe`);
+    usadas.add(id);
+  }
+}
+for (const id of ids) {
+  if (!usadas.has(id)) problemas.push(`questao ${id}: não está em nenhum ano`);
+}
+
 if (problemas.length > 0) {
   console.error(problemas.join("\n"));
   process.exit(1);
 }
-console.log(`${questoes.length} questões válidas.`);
+console.log(`${questoes.length} questões válidas para ${anos.length} anos.`);

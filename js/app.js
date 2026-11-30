@@ -15,9 +15,11 @@ const FACES = [
 
 const state = {
   missao: null,
+  porId: new Map(),
   questoes: [],
   sessao: null,
   aluno: null,
+  ano: null,
   indice: 0,
   pontos: 0,
 };
@@ -27,12 +29,24 @@ async function init() {
   const res = await fetch("data/questoes.json");
   const data = await res.json();
   state.missao = data.missao;
-  state.questoes = data.questoes;
-  setProgress(0, state.questoes.length);
+  state.porId = new Map(data.questoes.map((q) => [q.id, q]));
   flushQueue();
   const saved = loadProgress(state.missao.id);
-  if (saved) showResume(saved);
-  else showStart();
+  // Progresso salvo antes da divisão por ano não tem "ano" e não dá para retomar.
+  if (saved && useYear(saved.ano)) {
+    showResume(saved);
+    return;
+  }
+  clearProgress();
+  showStart();
+}
+
+function useYear(ano) {
+  const ids = state.missao.questoes_por_ano[ano];
+  if (!ids) return false;
+  state.ano = ano;
+  state.questoes = ids.map((id) => state.porId.get(id));
+  return true;
 }
 
 function persist(pendente) {
@@ -40,6 +54,7 @@ function persist(pendente) {
     missao: state.missao.id,
     sessao: state.sessao,
     aluno: state.aluno,
+    ano: state.ano,
     indice: state.indice,
     pontos: state.pontos,
     pendente,
@@ -53,7 +68,7 @@ function showResume(saved) {
   };
   render(
     el("h1", {}, "Você já começou a missão"),
-    el("p", {}, `Código ${saved.aluno}: ${saved.indice} de ${state.questoes.length} desafios respondidos.`),
+    el("p", {}, `Código ${saved.aluno}, ${saved.ano}º ano: ${saved.indice} de ${state.questoes.length} desafios respondidos.`),
     button("Continuar", () => resume(saved), "primary"),
     button("Começar de novo", restart),
   );
@@ -89,25 +104,42 @@ function showStart() {
     maxlength: "3",
   });
   const erro = el("p", { class: "loading", "aria-live": "polite" });
+  let ano = null;
+  const anos = el("div", { class: "options", role: "group", "aria-labelledby": "ano-label" },
+    Object.keys(state.missao.questoes_por_ano).map((a) => {
+      const b = button(`${a}º ano`, () => {
+        ano = a;
+        anos.querySelectorAll(".btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      });
+      b.setAttribute("aria-pressed", "false");
+      return b;
+    }));
   const start = () => {
     const codigo = input.value.trim().toUpperCase();
     if (!ALUNO_PATTERN.test(codigo)) {
       erro.textContent = "Digite o código que está no seu cartão, como A01.";
       return;
     }
+    if (!ano) {
+      erro.textContent = "Escolha o seu ano.";
+      return;
+    }
+    useYear(ano);
     Object.assign(state, { sessao: newId(), aluno: codigo, indice: 0, pontos: 0 });
     setScore(0);
     setProgress(0, state.questoes.length);
     persist();
-    record({ tipo: "inicio", sessao: state.sessao, aluno: state.aluno, missao: state.missao.id });
+    record({ tipo: "inicio", sessao: state.sessao, aluno: state.aluno, missao: state.missao.id, ano: state.ano });
     showQuestion();
   };
   input.addEventListener("keydown", (e) => e.key === "Enter" && start());
   render(
     el("h1", {}, state.missao.titulo),
-    el("p", {}, `São ${state.questoes.length} desafios. Quando errar, conte como pensou: a gente te ajuda a entender!`),
+    el("p", {}, "Quando errar, conte como pensou: a gente te ajuda a entender!"),
     el("label", { for: "aluno", class: "tag" }, "Seu código"),
     input,
+    el("p", { id: "ano-label", class: "tag" }, "Seu ano na escola"),
+    anos,
     erro,
     button("Começar", start, "primary"),
   );
@@ -134,6 +166,7 @@ function answer(q, alternativa) {
   const base = {
     sessao: state.sessao,
     aluno: state.aluno,
+    ano: state.ano,
     questao_id: q.id,
     habilidade: q.habilidade,
     contexto: q.contexto,
@@ -254,6 +287,7 @@ function showEnd() {
       tipo: "avaliacao",
       sessao: state.sessao,
       aluno: state.aluno,
+      ano: state.ano,
       pontos: state.pontos,
       nota: avaliacao.nota ?? "",
       outra_missao: avaliacao.outra_missao ?? "",

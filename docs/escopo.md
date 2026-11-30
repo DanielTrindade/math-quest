@@ -23,7 +23,7 @@ Esta justificativa deve ser apresentada à professora da disciplina.
 
 ## O que o MVP é
 
-- 1 missão com 8 questões fixas de múltipla escolha, 4 habilidades da BNCC × 2 contextos ([questoes.md](questoes.md)).
+- 1 missão com 18 questões fixas de múltipla escolha, 9 habilidades da BNCC × 2 contextos ([questoes.md](questoes.md)). O aluno informa o ano (5º, 6º ou 7º) e responde as 6 questões do seu ano.
 - Grau de certeza (3 opções) em **toda** resposta, perguntado antes de revelar o resultado, para não enviesar.
 - Acerto com dúvida = **acerto inseguro** (possível chute): mostra por que a resposta está certa, com os mesmos pontos.
 - Fluxo do erro: "Como você pensou?" (3 ou 4 opções, sempre com "Chutei") → explicação curta.
@@ -91,4 +91,5 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Correção da geração de ids fora de HTTPS | equipe (pendente) |
 | 30/11/2026 | Claude | Código da retomada da missão (#7) | equipe (pendente) |
 | 30/11/2026 | Claude | Código do selo de envio das respostas (#23) | equipe (pendente) |
+| 30/11/2026 | Claude | Rascunho das questões q9 a q18 (EF06MA07, EF06MA11, EF07MA10, EF07MA04, EF07MA02), das explicações de reserva e de acerto, e código da escolha do ano | equipe (pendente: Ana revisar questões e explicações) |
 | 30/11/2026 | Claude | Conferência das habilidades da missão no PDF oficial da BNCC e troca dos textos resumidos pela redação oficial em `docs/questoes.md` e `docs/habilidades.md` (#5) | equipe (pendente) |

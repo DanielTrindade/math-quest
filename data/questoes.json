@@ -3,6 +3,32 @@
     "id": "missao-relampago-01",
     "titulo": "Missão Relâmpago",
     "pontos_por_acerto": 10,
+    "questoes_por_ano": {
+      "5": [
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8"
+      ],
+      "6": [
+        "q1",
+        "q2",
+        "q9",
+        "q10",
+        "q11",
+        "q12"
+      ],
+      "7": [
+        "q13",
+        "q14",
+        "q15",
+        "q16",
+        "q17",
+        "q18"
+      ]
+    },
     "certeza": [
       {
         "id": "muita_certeza",
@@ -447,6 +473,521 @@
         "chute": "Vamos por partes: num dia são 2 passagens de R$ 5, que dão R$ 10. Em 5 dias: 10 + 10 + 10 + 10 + 10 = R$ 50."
       },
       "explicacao_acerto": "Por dia são 2 passagens de R$ 5, ou seja, 2 × 5 = R$ 10. Em 5 dias de aula: 5 × 10 = R$ 50.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q9",
+      "habilidade": "EF06MA07",
+      "tema": "Comparação de frações",
+      "contexto": "calculo_direto",
+      "enunciado": "Qual fração é maior: 1/6 ou 1/8?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "1/6",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "1/8",
+          "erro": "denominador_maior_e_maior"
+        },
+        {
+          "id": "c",
+          "texto": "As duas são iguais",
+          "erro": "partes_iguais"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "O 8 é maior que o 6, então 1/8 é maior",
+          "erro": "denominador_maior_e_maior"
+        },
+        {
+          "texto": "As duas têm 1 pedaço, então são do mesmo tamanho",
+          "erro": "partes_iguais"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "denominador_maior_e_maior": "O número de baixo diz em quantas partes o inteiro foi dividido. Quanto mais partes, menor fica cada uma. Por isso 1/8 é menor que 1/6.",
+        "partes_iguais": "As duas são 1 pedaço, mas os pedaços têm tamanhos diferentes. Dividindo o inteiro em 6, cada pedaço fica maior do que dividindo em 8. Então 1/6 é maior.",
+        "chute": "Imagine dois bolos iguais: um cortado em 6 pedaços e outro em 8. O pedaço do bolo cortado em menos partes é maior. Por isso 1/6 é maior que 1/8."
+      },
+      "explicacao_acerto": "Quanto menos partes o inteiro tem, maior é cada parte. Dividido em 6, cada pedaço é maior do que dividido em 8. Por isso 1/6 é maior que 1/8.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q10",
+      "habilidade": "EF06MA07",
+      "tema": "Comparação de frações",
+      "contexto": "cotidiano",
+      "enunciado": "Na mesa há dois bolos de macaxeira do mesmo tamanho. Um foi cortado em 6 pedaços iguais e o outro em 8 pedaços iguais. Você quer o maior pedaço. De qual bolo você pega?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "Do bolo cortado em 6 pedaços",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "Do bolo cortado em 8 pedaços",
+          "erro": "denominador_maior_e_maior"
+        },
+        {
+          "id": "c",
+          "texto": "Tanto faz, os pedaços são do mesmo tamanho",
+          "erro": "partes_iguais"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "8 pedaços é mais que 6, então o pedaço é maior",
+          "erro": "denominador_maior_e_maior"
+        },
+        {
+          "texto": "Um pedaço é um pedaço, então tanto faz",
+          "erro": "partes_iguais"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "denominador_maior_e_maior": "O bolo cortado em 8 tem mais pedaços, mas cada um é menor, porque o bolo é do mesmo tamanho. O pedaço maior é o do bolo cortado em 6.",
+        "partes_iguais": "Os bolos são iguais, mas um foi dividido em mais partes. Quanto mais pedaços, menor cada um. O pedaço do bolo cortado em 6 é maior.",
+        "chute": "Pense em dividir o mesmo bolo entre 6 pessoas ou entre 8. Com menos gente, cada um ganha um pedaço maior. Então pegue do bolo cortado em 6."
+      },
+      "explicacao_acerto": "Os dois bolos têm o mesmo tamanho. O cortado em 6 foi dividido em menos partes, então cada pedaço é maior: 1/6 do bolo é mais que 1/8.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q11",
+      "habilidade": "EF06MA11",
+      "tema": "Multiplicação com números decimais",
+      "contexto": "calculo_direto",
+      "enunciado": "Quanto é 20 × 0,3?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "6",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "60",
+          "erro": "ignorou_virgula"
+        },
+        {
+          "id": "c",
+          "texto": "0,6",
+          "erro": "virgula_casas_a_mais"
+        },
+        {
+          "id": "d",
+          "texto": "20,3",
+          "erro": "somou_em_vez_de_multiplicar"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Multipliquei sem olhar a vírgula",
+          "erro": "ignorou_virgula"
+        },
+        {
+          "texto": "Coloquei a vírgula com duas casas depois da conta",
+          "erro": "virgula_casas_a_mais"
+        },
+        {
+          "texto": "Juntei os dois números",
+          "erro": "somou_em_vez_de_multiplicar"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "ignorou_virgula": "20 × 3 dá 60, mas a conta é com 0,3, que tem uma casa depois da vírgula. A resposta também fica com uma casa: 6,0, ou seja, 6.",
+        "virgula_casas_a_mais": "Conte as casas depois da vírgula só nos números da conta: o 0,3 tem uma casa e o 20 não tem nenhuma. Então 60 vira 6,0, que é 6.",
+        "somou_em_vez_de_multiplicar": "O sinal × pede multiplicação, não juntar os números. 0,3 é 3 décimos; 20 vezes 3 décimos dá 60 décimos, que é 6.",
+        "chute": "0,3 é um pouco menos que meio. Metade de 20 seria 10, então a resposta tem que ser menor que 10. Fazendo 20 × 3 = 60 e voltando uma casa, dá 6."
+      },
+      "explicacao_acerto": "20 × 3 = 60. Como 0,3 tem uma casa depois da vírgula, a resposta também tem: 6,0, que é 6.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q12",
+      "habilidade": "EF06MA11",
+      "tema": "Multiplicação com números decimais",
+      "contexto": "cotidiano",
+      "enunciado": "Na feira, o quilo do camarão custa R$ 30. Você comprou 0,4 kg. Quanto vai pagar?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "R$ 12",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "R$ 120",
+          "erro": "ignorou_virgula"
+        },
+        {
+          "id": "c",
+          "texto": "R$ 1,20",
+          "erro": "virgula_casas_a_mais"
+        },
+        {
+          "id": "d",
+          "texto": "R$ 30,40",
+          "erro": "somou_em_vez_de_multiplicar"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Multipliquei sem olhar a vírgula",
+          "erro": "ignorou_virgula"
+        },
+        {
+          "texto": "Coloquei a vírgula com duas casas depois da conta",
+          "erro": "virgula_casas_a_mais"
+        },
+        {
+          "texto": "Juntei os dois números",
+          "erro": "somou_em_vez_de_multiplicar"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "ignorou_virgula": "30 × 4 dá 120, mas você comprou 0,4 kg, menos de meio quilo. Tem que pagar menos que R$ 30. Com a vírgula no lugar: 30 × 0,4 = 12.",
+        "virgula_casas_a_mais": "O 0,4 tem uma casa depois da vírgula e o 30 não tem nenhuma. Então 120 vira 12,0: R$ 12. Confira: meio quilo seria R$ 15, e 0,4 kg é um pouco menos.",
+        "somou_em_vez_de_multiplicar": "O preço é por quilo, então multiplique o preço pelo peso. 30 × 0,4 = 12. Você paga R$ 12.",
+        "chute": "Meio quilo custaria R$ 15. Você comprou 0,4 kg, um pouco menos. 30 × 4 = 120, voltando uma casa: R$ 12."
+      },
+      "explicacao_acerto": "O preço é por quilo: 30 × 0,4. Fazendo 30 × 4 = 120 e voltando uma casa por causa do 0,4, dá R$ 12.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q13",
+      "habilidade": "EF07MA10",
+      "tema": "Comparação de números racionais negativos",
+      "contexto": "calculo_direto",
+      "enunciado": "Qual destes números é o maior? −2 · −0,75 · −1,5 · −0,5",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "−0,5",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "−2",
+          "erro": "ignorou_sinal_negativo"
+        },
+        {
+          "id": "c",
+          "texto": "−1,5",
+          "erro": "ignorou_sinal_negativo"
+        },
+        {
+          "id": "d",
+          "texto": "−0,75",
+          "erro": "mais_algarismos_maior"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Escolhi o maior número sem olhar o sinal de menos",
+          "erro": "ignorou_sinal_negativo"
+        },
+        {
+          "texto": "Escolhi o que tem mais algarismos depois da vírgula",
+          "erro": "mais_algarismos_maior"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "ignorou_sinal_negativo": "Com o sinal de menos, a ordem inverte: quanto mais longe do zero, menor o número. −0,5 está mais perto do zero que todos os outros, então é o maior.",
+        "mais_algarismos_maior": "Ter mais algarismos não deixa o número maior. 0,75 é mais que 0,5, mas com o sinal de menos −0,75 fica mais longe do zero, então é menor que −0,5.",
+        "chute": "Pense na reta numérica: os negativos ficam à esquerda do zero, e quanto mais à esquerda, menor. O mais perto do zero é −0,5, o maior de todos."
+      },
+      "explicacao_acerto": "Na reta numérica, entre números negativos, o maior é o mais perto do zero. −0,5 está mais perto do zero do que −0,75, −1,5 e −2.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q14",
+      "habilidade": "EF07MA10",
+      "tema": "Comparação de números racionais negativos",
+      "contexto": "cotidiano",
+      "enunciado": "Na feira, três freezers de peixe marcam −18 °C, −5 °C e −12 °C. Qual está com a temperatura mais alta?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "−5 °C",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "−18 °C",
+          "erro": "ignorou_sinal_negativo"
+        },
+        {
+          "id": "c",
+          "texto": "−12 °C",
+          "erro": "ignorou_sinal_negativo"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "O 18 é o maior número, então é a temperatura mais alta",
+          "erro": "ignorou_sinal_negativo"
+        },
+        {
+          "texto": "Procurei o freezer mais gelado",
+          "erro": "leu_mais_frio"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "ignorou_sinal_negativo": "Abaixo de zero, quanto maior o número depois do sinal, mais frio. −18 °C é muito mais frio que −5 °C. A temperatura mais alta é −5 °C.",
+        "leu_mais_frio": "A pergunta pede a temperatura mais alta, ou seja, a menos gelada. −5 °C é a mais perto do zero, então é a mais alta.",
+        "chute": "Imagine um termômetro: o zero fica no meio e os negativos ficam abaixo. −5 °C fica mais perto do zero do que −12 °C e −18 °C, então é a mais alta."
+      },
+      "explicacao_acerto": "Entre temperaturas abaixo de zero, a mais alta é a mais perto do zero. −5 °C está acima de −12 °C e de −18 °C no termômetro.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q15",
+      "habilidade": "EF07MA04",
+      "tema": "Adição de números inteiros",
+      "contexto": "calculo_direto",
+      "enunciado": "Quanto é −3 + 5?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "2",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "−8",
+          "erro": "somou_e_manteve_sinal"
+        },
+        {
+          "id": "c",
+          "texto": "8",
+          "erro": "ignorou_sinal_negativo"
+        },
+        {
+          "id": "d",
+          "texto": "−2",
+          "erro": "sinal_do_primeiro"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Juntei 3 e 5 e deixei o sinal de menos",
+          "erro": "somou_e_manteve_sinal"
+        },
+        {
+          "texto": "Fiz 3 + 5 sem olhar o sinal",
+          "erro": "ignorou_sinal_negativo"
+        },
+        {
+          "texto": "Fiz 5 − 3 e deixei o sinal do primeiro número",
+          "erro": "sinal_do_primeiro"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_e_manteve_sinal": "Os sinais são diferentes: um número é negativo e o outro positivo. Aí não se junta, se tira: 5 − 3 = 2, e fica o sinal do 5, que é positivo. Resposta: 2.",
+        "ignorou_sinal_negativo": "O −3 é diferente de 3. Na reta numérica, comece no −3 e ande 5 casas para a direita: −2, −1, 0, 1, 2. Resposta: 2.",
+        "sinal_do_primeiro": "A conta 5 − 3 = 2 está certa! O sinal é o do número mais longe do zero, que é o 5, positivo. Resposta: 2.",
+        "chute": "Comece no −3 da reta numérica e ande 5 casas para a direita: −2, −1, 0, 1, 2. Você chega no 2."
+      },
+      "explicacao_acerto": "Na reta numérica, saindo do −3 e andando 5 casas para a direita, você passa pelo zero e chega no 2.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q16",
+      "habilidade": "EF07MA04",
+      "tema": "Adição de números inteiros",
+      "contexto": "cotidiano",
+      "enunciado": "Num jogo, você estava com −3 pontos e ganhou 5 pontos. Com quantos pontos ficou?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "2 pontos",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "−8 pontos",
+          "erro": "somou_e_manteve_sinal"
+        },
+        {
+          "id": "c",
+          "texto": "8 pontos",
+          "erro": "ignorou_sinal_negativo"
+        },
+        {
+          "id": "d",
+          "texto": "−2 pontos",
+          "erro": "sinal_do_primeiro"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Juntei 3 e 5 e deixei o sinal de menos",
+          "erro": "somou_e_manteve_sinal"
+        },
+        {
+          "texto": "Fiz 3 + 5 sem olhar o sinal",
+          "erro": "ignorou_sinal_negativo"
+        },
+        {
+          "texto": "Fiz 5 − 3 e deixei o sinal do primeiro número",
+          "erro": "sinal_do_primeiro"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_e_manteve_sinal": "Você ganhou pontos, então o placar sobe, não desce. Os 3 primeiros pontos pagam a dívida de −3 e sobram 2. Você ficou com 2 pontos.",
+        "ignorou_sinal_negativo": "Você não tinha 3 pontos, estava devendo 3. Dos 5 que ganhou, 3 pagam a dívida e sobram 2.",
+        "sinal_do_primeiro": "A conta 5 − 3 = 2 está certa! Mas você ganhou mais do que devia, então o placar fica positivo: 2 pontos.",
+        "chute": "Ganhando 1 ponto de cada vez: −2, −1, 0, 1, 2. Depois de 5 pontos, você está com 2."
+      },
+      "explicacao_acerto": "Dos 5 pontos ganhos, 3 pagam a dívida de −3 e o placar volta a zero. Os 2 que sobram ficam com você: 2 pontos.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q17",
+      "habilidade": "EF07MA02",
+      "tema": "Porcentagem com desconto",
+      "contexto": "calculo_direto",
+      "enunciado": "Um preço de R$ 80 teve desconto de 25%. Qual é o novo preço?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "R$ 60",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "R$ 20",
+          "erro": "so_calculou_porcentagem"
+        },
+        {
+          "id": "c",
+          "texto": "R$ 55",
+          "erro": "tirou_o_numero_da_porcentagem"
+        },
+        {
+          "id": "d",
+          "texto": "R$ 100",
+          "erro": "somou_em_vez_de_descontar"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Calculei a porcentagem e parei aí",
+          "erro": "so_calculou_porcentagem"
+        },
+        {
+          "texto": "Tirei o número da porcentagem direto do preço",
+          "erro": "tirou_o_numero_da_porcentagem"
+        },
+        {
+          "texto": "Somei o desconto ao preço",
+          "erro": "somou_em_vez_de_descontar"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "so_calculou_porcentagem": "Você achou o desconto certinho: 25% de 80 é 20. Falta tirar do preço: 80 − 20 = R$ 60.",
+        "tirou_o_numero_da_porcentagem": "25% não é R$ 25, é 25 de cada 100, ou seja, um quarto do preço. Um quarto de 80 é 20, então o novo preço é 80 − 20 = R$ 60.",
+        "somou_em_vez_de_descontar": "Desconto faz o preço baixar. 25% de 80 é 20, então tire: 80 − 20 = R$ 60.",
+        "chute": "25% é um quarto. Dividindo R$ 80 em 4 partes, cada uma vale 20. Com desconto, você paga 3 partes: R$ 60."
+      },
+      "explicacao_acerto": "25% é um quarto do preço: 80 ÷ 4 = 20. Com o desconto, o preço cai para 80 − 20 = R$ 60.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q18",
+      "habilidade": "EF07MA02",
+      "tema": "Porcentagem com desconto",
+      "contexto": "cotidiano",
+      "enunciado": "Um par de tênis custa R$ 120. Na promoção, está com 10% de desconto. Quanto você vai pagar?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "R$ 108",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "R$ 12",
+          "erro": "so_calculou_porcentagem"
+        },
+        {
+          "id": "c",
+          "texto": "R$ 110",
+          "erro": "tirou_o_numero_da_porcentagem"
+        },
+        {
+          "id": "d",
+          "texto": "R$ 132",
+          "erro": "somou_em_vez_de_descontar"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Calculei a porcentagem e parei aí",
+          "erro": "so_calculou_porcentagem"
+        },
+        {
+          "texto": "Tirei o número da porcentagem direto do preço",
+          "erro": "tirou_o_numero_da_porcentagem"
+        },
+        {
+          "texto": "Somei o desconto ao preço",
+          "erro": "somou_em_vez_de_descontar"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "so_calculou_porcentagem": "R$ 12 é o desconto, e você calculou certo! Mas a pergunta é quanto vai pagar: 120 − 12 = R$ 108.",
+        "tirou_o_numero_da_porcentagem": "10% não é R$ 10, é a décima parte do preço. 120 ÷ 10 = 12, então você paga 120 − 12 = R$ 108.",
+        "somou_em_vez_de_descontar": "Na promoção o preço baixa. 10% de 120 é 12, então você paga 120 − 12 = R$ 108.",
+        "chute": "10% é dividir o preço por 10: 120 ÷ 10 = 12. Esse é o desconto. Você paga 120 − 12 = R$ 108."
+      },
+      "explicacao_acerto": "10% é a décima parte: 120 ÷ 10 = 12. Tirando o desconto, você paga 120 − 12 = R$ 108.",
       "revisado_pela_especialista": false
     }
   ]
