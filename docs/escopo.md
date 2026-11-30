@@ -92,6 +92,7 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Código da retomada da missão (#7) | equipe (pendente) |
 | 30/11/2026 | Claude | Código do selo de envio das respostas (#23) | equipe (pendente) |
 | 30/11/2026 | Claude | Rascunho das questões q9 a q18 (EF06MA07, EF06MA11, EF07MA10, EF07MA04, EF07MA02), das explicações de reserva e de acerto, e código da escolha do ano | equipe (pendente: Ana revisar questões e explicações) |
+| 30/11/2026 | Claude | Rascunho das questões q33 a q46 do 6º ano (EF06MA08, EF06MA09, EF06MA13, EF06MA05, EF06MA24, EF06MA19, EF06MA32), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
 | 30/11/2026 | Claude | Rascunho das questões q19 a q32 do 5º ano (EF05MA04, EF05MA06, EF05MA11, EF05MA12, EF05MA19, EF05MA17, EF05MA24), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
 | 30/11/2026 | Claude | Código das missões por ano (missão 2 opcional) e das figuras nas questões | equipe (pendente) |
 | 30/11/2026 | Claude | Conferência das habilidades da missão no PDF oficial da BNCC e troca dos textos resumidos pela redação oficial em `docs/questoes.md` e `docs/habilidades.md` (#5) | equipe (pendente) |

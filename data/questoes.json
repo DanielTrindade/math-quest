@@ -46,15 +46,30 @@
             "q1",
             "q9",
             "q11",
+            "q33",
+            "q35",
             "q2",
             "q10",
-            "q12"
+            "q12",
+            "q34",
+            "q36"
           ]
         },
         {
           "id": "6-2",
           "titulo": "Missão 2",
-          "questoes": []
+          "questoes": [
+            "q37",
+            "q39",
+            "q41",
+            "q43",
+            "q45",
+            "q38",
+            "q40",
+            "q42",
+            "q44",
+            "q46"
+          ]
         }
       ],
       "7": [
@@ -1729,6 +1744,719 @@
         "chute": "Leia o topo das colunas: quarta = 9 litros, segunda = 4 litros. A diferença é 9 − 4 = 5 litros."
       },
       "explicacao_acerto": "Na quarta a barraca vendeu 9 litros e na segunda, 4. A diferença é 9 − 4 = 5 litros.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q33",
+      "habilidade": "EF06MA08",
+      "tema": "Fração e número decimal",
+      "contexto": "calculo_direto",
+      "enunciado": "Qual número decimal é igual a 3/4?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "0,75",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "3,4",
+          "erro": "juntou_com_virgula"
+        },
+        {
+          "id": "c",
+          "texto": "0,34",
+          "erro": "juntou_com_virgula"
+        },
+        {
+          "id": "d",
+          "texto": "1,33",
+          "erro": "dividiu_ao_contrario"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Juntei os dois números da fração com uma vírgula",
+          "erro": "juntou_com_virgula"
+        },
+        {
+          "texto": "Dividi o número de baixo pelo de cima",
+          "erro": "dividiu_ao_contrario"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "juntou_com_virgula": "A fração é uma divisão: 3/4 quer dizer 3 ÷ 4. Não é juntar os números. 3 ÷ 4 = 0,75.",
+        "dividiu_ao_contrario": "Na fração, o de cima é dividido pelo de baixo: 3 ÷ 4, não 4 ÷ 3. 3 ÷ 4 = 0,75, que é menos que 1, como 3/4.",
+        "chute": "3/4 são 3 pedaços de 4. Se o inteiro vale 1 real, cada quarto vale 25 centavos. 3 quartos são 75 centavos: 0,75."
+      },
+      "explicacao_acerto": "3/4 é 3 ÷ 4 = 0,75. Pense em dinheiro: 3 moedas de 25 centavos dão 75 centavos.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q34",
+      "habilidade": "EF06MA08",
+      "tema": "Fração e número decimal",
+      "contexto": "cotidiano",
+      "enunciado": "A receita pede 1/4 de quilo de farinha. A balança da feira mostra o peso em número decimal. Que número deve aparecer?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "0,25 kg",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "1,4 kg",
+          "erro": "juntou_com_virgula"
+        },
+        {
+          "id": "c",
+          "texto": "0,14 kg",
+          "erro": "juntou_com_virgula"
+        },
+        {
+          "id": "d",
+          "texto": "4 kg",
+          "erro": "dividiu_ao_contrario"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Juntei os dois números da fração com uma vírgula",
+          "erro": "juntou_com_virgula"
+        },
+        {
+          "texto": "Dividi o número de baixo pelo de cima",
+          "erro": "dividiu_ao_contrario"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "juntou_com_virgula": "1/4 quer dizer 1 ÷ 4, não juntar 1 e 4. Um quilo dividido em 4 partes dá 0,25 kg em cada parte.",
+        "dividiu_ao_contrario": "1/4 de quilo é menos que 1 quilo, então não pode ser 4 kg. É 1 ÷ 4 = 0,25 kg.",
+        "chute": "Divida 1 quilo em 4 partes iguais: cada parte é 0,25 kg, como 25 centavos são 1/4 de 1 real."
+      },
+      "explicacao_acerto": "1/4 de quilo é 1 ÷ 4 = 0,25 kg, a quarta parte de 1 quilo.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q35",
+      "habilidade": "EF06MA09",
+      "tema": "Fração de uma quantidade",
+      "contexto": "calculo_direto",
+      "enunciado": "Quanto é 2/3 de 12?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "8",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "4",
+          "erro": "so_dividiu"
+        },
+        {
+          "id": "c",
+          "texto": "24",
+          "erro": "so_multiplicou"
+        },
+        {
+          "id": "d",
+          "texto": "18",
+          "erro": "inverteu_a_fracao"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Só dividi pelo número de baixo",
+          "erro": "so_dividiu"
+        },
+        {
+          "texto": "Só multipliquei pelo número de cima",
+          "erro": "so_multiplicou"
+        },
+        {
+          "texto": "Multipliquei pelo de baixo e dividi pelo de cima",
+          "erro": "inverteu_a_fracao"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "so_dividiu": "12 ÷ 3 = 4 é o valor de 1/3. A fração pede 2 desses pedaços: 2 × 4 = 8.",
+        "so_multiplicou": "Multiplicar por 2 dá o dobro, que é mais que 12. Primeiro divida 12 em 3 partes (4 cada) e pegue 2 partes: 8.",
+        "inverteu_a_fracao": "O de baixo diz em quantas partes dividir e o de cima quantas pegar. 12 ÷ 3 = 4 e 2 × 4 = 8.",
+        "chute": "Divida 12 em 3 grupos iguais: 4 em cada. 2/3 são 2 grupos: 8."
+      },
+      "explicacao_acerto": "Dividindo 12 em 3 partes iguais, cada uma tem 4. Duas partes são 2 × 4 = 8.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q36",
+      "habilidade": "EF06MA09",
+      "tema": "Fração de uma quantidade",
+      "contexto": "cotidiano",
+      "enunciado": "Uma turma tem 30 alunos. 3/5 deles vão de ônibus para a escola. Quantos alunos vão de ônibus?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "18",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "6",
+          "erro": "so_dividiu"
+        },
+        {
+          "id": "c",
+          "texto": "90",
+          "erro": "so_multiplicou"
+        },
+        {
+          "id": "d",
+          "texto": "50",
+          "erro": "inverteu_a_fracao"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Só dividi pelo número de baixo",
+          "erro": "so_dividiu"
+        },
+        {
+          "texto": "Só multipliquei pelo número de cima",
+          "erro": "so_multiplicou"
+        },
+        {
+          "texto": "Multipliquei pelo de baixo e dividi pelo de cima",
+          "erro": "inverteu_a_fracao"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "so_dividiu": "30 ÷ 5 = 6 é só 1/5 da turma. São 3/5: 3 × 6 = 18 alunos.",
+        "so_multiplicou": "30 × 3 = 90 é mais alunos do que a turma tem. Divida 30 em 5 grupos (6 cada) e pegue 3 grupos: 18.",
+        "inverteu_a_fracao": "O resultado não pode passar de 30, que é a turma toda. 30 ÷ 5 = 6 e 3 × 6 = 18.",
+        "chute": "Separe os 30 alunos em 5 grupos iguais: 6 em cada. 3 grupos vão de ônibus: 18 alunos."
+      },
+      "explicacao_acerto": "Separando os 30 alunos em 5 grupos iguais, cada um tem 6. Três grupos são 3 × 6 = 18 alunos.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q37",
+      "habilidade": "EF06MA13",
+      "tema": "Porcentagem",
+      "contexto": "calculo_direto",
+      "enunciado": "Quanto é 30% de 200?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "60",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "30",
+          "erro": "porcentagem_como_valor"
+        },
+        {
+          "id": "c",
+          "texto": "170",
+          "erro": "subtraiu_a_porcentagem"
+        },
+        {
+          "id": "d",
+          "texto": "6000",
+          "erro": "esqueceu_de_dividir"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "A porcentagem é o próprio número",
+          "erro": "porcentagem_como_valor"
+        },
+        {
+          "texto": "Tirei a porcentagem do total",
+          "erro": "subtraiu_a_porcentagem"
+        },
+        {
+          "texto": "Multipliquei sem dividir por 100",
+          "erro": "esqueceu_de_dividir"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "porcentagem_como_valor": "30% não é 30. É 30 de cada 100. Em 200 há dois 100, então são 30 + 30 = 60.",
+        "subtraiu_a_porcentagem": "A pergunta é quanto vale 30% de 200, não tirar 30. 10% de 200 é 20, então 30% é 3 × 20 = 60.",
+        "esqueceu_de_dividir": "6000 é muito mais que 200. Porcentagem é \"de cada 100\": 10% de 200 é 200 ÷ 10 = 20, então 30% é 3 × 20 = 60.",
+        "chute": "Ache 10% primeiro: 200 ÷ 10 = 20. 30% é três vezes isso: 60."
+      },
+      "explicacao_acerto": "10% de 200 é 20. Então 30% é 3 × 20 = 60.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q38",
+      "habilidade": "EF06MA13",
+      "tema": "Porcentagem",
+      "contexto": "cotidiano",
+      "enunciado": "Uma escola tem 400 alunos. 15% deles vêm de barco, das comunidades do rio. Quantos alunos vêm de barco?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "60",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "15",
+          "erro": "porcentagem_como_valor"
+        },
+        {
+          "id": "c",
+          "texto": "385",
+          "erro": "subtraiu_a_porcentagem"
+        },
+        {
+          "id": "d",
+          "texto": "6000",
+          "erro": "esqueceu_de_dividir"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "A porcentagem é o próprio número",
+          "erro": "porcentagem_como_valor"
+        },
+        {
+          "texto": "Tirei a porcentagem do total",
+          "erro": "subtraiu_a_porcentagem"
+        },
+        {
+          "texto": "Multipliquei sem dividir por 100",
+          "erro": "esqueceu_de_dividir"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "porcentagem_como_valor": "15% não são 15 alunos. São 15 de cada 100. Em 400 há quatro 100: 4 × 15 = 60 alunos.",
+        "subtraiu_a_porcentagem": "385 seria quase a escola toda. A pergunta é quanto são 15% de 400: 10% é 40 e 5% é 20, então 60.",
+        "esqueceu_de_dividir": "6000 é mais que a escola inteira. Porcentagem é de cada 100: 4 × 15 = 60 alunos.",
+        "chute": "10% de 400 é 40. 5% é metade disso, 20. Então 15% é 40 + 20 = 60 alunos."
+      },
+      "explicacao_acerto": "15 de cada 100 alunos vêm de barco. Em 400 alunos há quatro grupos de 100: 4 × 15 = 60.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q39",
+      "habilidade": "EF06MA05",
+      "tema": "Números primos",
+      "contexto": "calculo_direto",
+      "enunciado": "Qual destes números é primo?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "13",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "21",
+          "erro": "impar_e_primo"
+        },
+        {
+          "id": "c",
+          "texto": "9",
+          "erro": "impar_e_primo"
+        },
+        {
+          "id": "d",
+          "texto": "1",
+          "erro": "um_e_primo"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Escolhi um número ímpar, porque todo ímpar é primo",
+          "erro": "impar_e_primo"
+        },
+        {
+          "texto": "O 1 só se divide por ele mesmo",
+          "erro": "um_e_primo"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "impar_e_primo": "Nem todo ímpar é primo. 21 = 3 × 7 e 9 = 3 × 3. O 13 só se divide por 1 e por 13: esse é primo.",
+        "um_e_primo": "Primo tem exatamente dois divisores: 1 e ele mesmo. O 1 tem só um divisor, então não é primo. O 13 é.",
+        "chute": "Tente dividir cada número: 9 ÷ 3 = 3 e 21 ÷ 3 = 7. O 13 não se divide por nenhum número além de 1 e 13: é primo."
+      },
+      "explicacao_acerto": "13 só se divide por 1 e por 13. Por isso é primo. 9 e 21 se dividem por 3, e o 1 não é primo.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q40",
+      "habilidade": "EF06MA05",
+      "tema": "Números primos",
+      "contexto": "cotidiano",
+      "enunciado": "Pedro tem 13 figurinhas e quer colar em fileiras iguais, com mais de uma fileira e mais de uma figurinha por fileira. Ele consegue?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "Não, 13 só se divide por 1 e por 13",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "Sim, 3 fileiras de 4 figurinhas",
+          "erro": "divisao_com_resto"
+        },
+        {
+          "id": "c",
+          "texto": "Sim, 1 fileira de 13 figurinhas",
+          "erro": "esqueceu_a_regra"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Fiz 3 × 4 e achei que dava",
+          "erro": "divisao_com_resto"
+        },
+        {
+          "texto": "Uma fileira só já resolve",
+          "erro": "esqueceu_a_regra"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "divisao_com_resto": "3 fileiras de 4 são 12 figurinhas, e sobra 1. Com 13 não dá nenhuma divisão sem sobra, porque 13 é primo.",
+        "esqueceu_a_regra": "Pedro quer mais de uma fileira. Para 13, a única divisão sem sobra é 1 × 13. Então ele não consegue.",
+        "chute": "Tente: 2 fileiras sobra 1, 3 sobra 1, 4 sobra 1... 13 só se divide por 1 e por 13. Ele não consegue."
+      },
+      "explicacao_acerto": "13 é primo: só se divide por 1 e por 13. Não dá para fazer fileiras iguais com mais de uma fileira e mais de uma figurinha em cada.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q41",
+      "habilidade": "EF06MA24",
+      "tema": "Área do retângulo",
+      "contexto": "calculo_direto",
+      "enunciado": "Um retângulo tem 5 cm de comprimento e 3 cm de largura. Qual é a área dele?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "15 cm²",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "16 cm²",
+          "erro": "calculou_perimetro"
+        },
+        {
+          "id": "c",
+          "texto": "8 cm²",
+          "erro": "somou_dois_lados"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei todos os lados",
+          "erro": "calculou_perimetro"
+        },
+        {
+          "texto": "Somei o comprimento e a largura",
+          "erro": "somou_dois_lados"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "calculou_perimetro": "Somar todos os lados dá o perímetro, que é o contorno. Área é o espaço de dentro: cabem 3 fileiras de 5 quadradinhos de 1 cm², ou seja, 15 cm².",
+        "somou_dois_lados": "Área conta quadradinhos, não soma lados. São 3 fileiras com 5 quadradinhos cada: 3 × 5 = 15 cm².",
+        "chute": "Desenhe o retângulo num papel quadriculado: 5 quadradinhos de comprido e 3 de largura. São 15 quadradinhos: 15 cm²."
+      },
+      "explicacao_acerto": "Cabem 3 fileiras de 5 quadradinhos de 1 cm² dentro do retângulo: 3 × 5 = 15 cm².",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q42",
+      "habilidade": "EF06MA24",
+      "tema": "Área do retângulo",
+      "contexto": "cotidiano",
+      "enunciado": "O chão de um quarto retangular mede 4 m por 3 m. Quantos metros quadrados de piso são necessários para cobrir o chão?",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "12 m²",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "14 m²",
+          "erro": "calculou_perimetro"
+        },
+        {
+          "id": "c",
+          "texto": "7 m²",
+          "erro": "somou_dois_lados"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei todos os lados",
+          "erro": "calculou_perimetro"
+        },
+        {
+          "texto": "Somei o comprimento e a largura",
+          "erro": "somou_dois_lados"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "calculou_perimetro": "14 m é o contorno do quarto, o que serve para o rodapé. O piso cobre o chão todo: 3 fileiras de 4 placas de 1 m², 12 m².",
+        "somou_dois_lados": "Para cobrir o chão, conte quantos quadrados de 1 m² cabem: 3 fileiras de 4, ou seja, 3 × 4 = 12 m².",
+        "chute": "Imagine placas de 1 m por 1 m. Cabem 4 numa fileira e são 3 fileiras: 12 placas, 12 m²."
+      },
+      "explicacao_acerto": "Cabem 3 fileiras de 4 placas de 1 m² no chão: 3 × 4 = 12 m².",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q43",
+      "habilidade": "EF06MA19",
+      "tema": "Classificação de triângulos",
+      "contexto": "calculo_direto",
+      "enunciado": "Como se classifica o triângulo da figura, olhando as medidas dos lados?",
+      "figura": "data/figuras/q43.svg",
+      "figura_descricao": "Triângulo amarelo com dois lados de 4 cm e a base de 6 cm.",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "Isósceles",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "Equilátero",
+          "erro": "dois_iguais_equilatero"
+        },
+        {
+          "id": "c",
+          "texto": "Escaleno",
+          "erro": "trocou_nome_do_triangulo"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Tem lados iguais, então é equilátero",
+          "erro": "dois_iguais_equilatero"
+        },
+        {
+          "texto": "Confundi os nomes dos triângulos",
+          "erro": "trocou_nome_do_triangulo"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "dois_iguais_equilatero": "Equilátero tem os três lados iguais. Aqui são só dois iguais (4 cm e 4 cm) e um diferente (6 cm): isso é isósceles.",
+        "trocou_nome_do_triangulo": "Escaleno tem os três lados diferentes. Este tem dois lados de 4 cm, então é isósceles.",
+        "chute": "Compare as medidas: 4 cm, 4 cm e 6 cm. Dois lados iguais e um diferente: triângulo isósceles."
+      },
+      "explicacao_acerto": "Dois lados medem 4 cm e o outro mede 6 cm. Triângulo com exatamente dois lados iguais é isósceles.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q44",
+      "habilidade": "EF06MA19",
+      "tema": "Classificação de triângulos",
+      "contexto": "cotidiano",
+      "enunciado": "A vela de um barco tem a forma do triângulo da figura. Olhando as medidas dos lados, que tipo de triângulo ela é?",
+      "figura": "data/figuras/q44.svg",
+      "figura_descricao": "Vela azul de barco presa a um mastro, em forma de triângulo com lados de 3 m (no mastro), 4 m (embaixo) e 5 m (o lado inclinado).",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "Escaleno",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "Isósceles",
+          "erro": "trocou_nome_do_triangulo"
+        },
+        {
+          "id": "c",
+          "texto": "Equilátero",
+          "erro": "olhou_so_o_desenho"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Confundi os nomes dos triângulos",
+          "erro": "trocou_nome_do_triangulo"
+        },
+        {
+          "texto": "Olhei o desenho e não as medidas",
+          "erro": "olhou_so_o_desenho"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "trocou_nome_do_triangulo": "Isósceles tem dois lados iguais. Aqui os lados são 3 m, 4 m e 5 m, todos diferentes: é escaleno.",
+        "olhou_so_o_desenho": "Equilátero tem os três lados iguais, e as medidas mostram 3 m, 4 m e 5 m. Lados todos diferentes: escaleno.",
+        "chute": "Leia as medidas: 3 m, 4 m e 5 m. Nenhum lado é igual ao outro, então o triângulo é escaleno."
+      },
+      "explicacao_acerto": "Os lados medem 3 m, 4 m e 5 m, todos diferentes. Triângulo com os três lados diferentes é escaleno.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q45",
+      "habilidade": "EF06MA32",
+      "tema": "Leitura de gráfico de colunas",
+      "contexto": "calculo_direto",
+      "enunciado": "Qual é a diferença entre a coluna mais alta e a mais baixa do gráfico?",
+      "figura": "data/figuras/q45.svg",
+      "figura_descricao": "Gráfico de colunas \"Livros lidos por turma\": turma A 30, turma B 45, turma C 20 e turma D 50. A escala vai de 0 a 60, com linhas de 5 em 5.",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "30",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "70",
+          "erro": "somou_os_valores"
+        },
+        {
+          "id": "c",
+          "texto": "50",
+          "erro": "leu_so_uma_coluna"
+        },
+        {
+          "id": "d",
+          "texto": "6",
+          "erro": "leu_marcas_da_escala"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei as duas colunas",
+          "erro": "somou_os_valores"
+        },
+        {
+          "texto": "Li o valor de uma coluna só",
+          "erro": "leu_so_uma_coluna"
+        },
+        {
+          "texto": "Contei as linhas do gráfico",
+          "erro": "leu_marcas_da_escala"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_os_valores": "Diferença é quanto uma tem a mais que a outra, não a soma. A mais alta (D) vale 50 e a mais baixa (C) vale 20: 50 − 20 = 30.",
+        "leu_so_uma_coluna": "50 é o valor da coluna mais alta. Falta tirar a mais baixa, que vale 20: 50 − 20 = 30.",
+        "leu_marcas_da_escala": "Cada linha do gráfico vale 5, não 1. Leia os números do lado: D chega a 50 e C a 20. A diferença é 30.",
+        "chute": "Ache a coluna mais alta (D, 50) e a mais baixa (C, 20) pelos números do lado. 50 − 20 = 30."
+      },
+      "explicacao_acerto": "A coluna mais alta (D) chega a 50 e a mais baixa (C) a 20. A diferença é 50 − 20 = 30.",
+      "revisado_pela_especialista": false
+    },
+    {
+      "id": "q46",
+      "habilidade": "EF06MA32",
+      "tema": "Leitura de gráfico de colunas",
+      "contexto": "cotidiano",
+      "enunciado": "Pelo gráfico, quantos milímetros choveu a mais em março do que em julho?",
+      "figura": "data/figuras/q46.svg",
+      "figura_descricao": "Gráfico de colunas \"Chuva medida pela turma\", em milímetros por mês: março 300, maio 250, julho 100 e setembro 50. A escala vai de 0 a 350, com linhas de 50 em 50.",
+      "alternativas": [
+        {
+          "id": "a",
+          "texto": "200 mm",
+          "correta": true
+        },
+        {
+          "id": "b",
+          "texto": "400 mm",
+          "erro": "somou_os_valores"
+        },
+        {
+          "id": "c",
+          "texto": "300 mm",
+          "erro": "leu_so_uma_coluna"
+        },
+        {
+          "id": "d",
+          "texto": "4 mm",
+          "erro": "leu_marcas_da_escala"
+        }
+      ],
+      "como_pensou": [
+        {
+          "texto": "Somei as duas colunas",
+          "erro": "somou_os_valores"
+        },
+        {
+          "texto": "Li o valor de uma coluna só",
+          "erro": "leu_so_uma_coluna"
+        },
+        {
+          "texto": "Contei as linhas do gráfico",
+          "erro": "leu_marcas_da_escala"
+        },
+        {
+          "texto": "Chutei",
+          "erro": "chute"
+        }
+      ],
+      "explicacao_reserva": {
+        "somou_os_valores": "\"A mais\" pede a diferença. Março teve 300 mm e julho 100 mm: 300 − 100 = 200 mm.",
+        "leu_so_uma_coluna": "300 mm é só a chuva de março. Comparando com julho, que teve 100 mm: 300 − 100 = 200 mm a mais.",
+        "leu_marcas_da_escala": "Cada linha do gráfico vale 50 mm. Leia os números do lado: março chega a 300 e julho a 100. A diferença é 200 mm.",
+        "chute": "Leia o topo das colunas nos números do lado: março 300 mm, julho 100 mm. 300 − 100 = 200 mm."
+      },
+      "explicacao_acerto": "Março teve 300 mm de chuva e julho, 100 mm. A diferença é 300 − 100 = 200 mm.",
       "revisado_pela_especialista": false
     }
   ]
