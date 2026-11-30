@@ -60,6 +60,20 @@ Fonte da verdade: `data/questoes.json`. Este doc explica **por que** cada quest�
 | q44 | EF06MA19 | cotidiano | vela de barco 3, 4, 5 (figura) | escaleno |
 | q45 | EF06MA32 | cálculo direto | maior − menor coluna, escala de 5 em 5 (figura) | 30 |
 | q46 | EF06MA32 | cotidiano | chuva: março − julho, escala de 50 em 50 (figura) | 200 mm |
+| q47 | EF07MA12 | cálculo direto | 2/3 × 3/4 | 1/2 |
+| q48 | EF07MA12 | cotidiano | metade de 3/4 de xícara de açúcar | 3/8 de xícara |
+| q49 | EF07MA01 | cálculo direto | menor múltiplo comum de 4 e 6 | 12 |
+| q50 | EF07MA01 | cotidiano | barcos que saem a cada 4 e a cada 6 dias | 12 dias |
+| q51 | EF07MA17 | cálculo direto | 4 pedreiros em 6 dias, 8 pedreiros? | 3 dias |
+| q52 | EF07MA17 | cotidiano | conta de pizza: 3 amigos pagam R$ 12, 6 amigos? | R$ 6 |
+| q53 | EF07MA18 | cálculo direto | 2x + 3 = 11 | 4 |
+| q54 | EF07MA18 | cotidiano | 2 cadernos + caneta de R$ 3 = R$ 11 | R$ 4 |
+| q55 | EF07MA35 | cálculo direto | média de 2, 4 e 9 | 5 |
+| q56 | EF07MA35 | cotidiano | média de 5, 6 e 10 litros de açaí | 7 litros |
+| q57 | EF07MA24 | cálculo direto | terceiro ângulo com 50° e 70° (figura) | 60° |
+| q58 | EF07MA24 | cotidiano | topo do telhado com base de 35° e 35° (figura) | 110° |
+| q59 | EF07MA32 | cálculo direto | área de L 5 × 4 com recorte 2 × 2 (figura) | 16 cm² |
+| q60 | EF07MA32 | cotidiano | piso de sala em L 6 × 5 com recorte 3 × 2 (figura) | 24 m² |
 
 ### Missões por ano (`missao.missoes_por_ano`)
 
@@ -69,7 +83,7 @@ Dentro da missão, as questões de cálculo direto vêm primeiro e as do cotidia
 |---|---|---|
 | 5º | q3, q5, q7, q19, q21, q4, q6, q8, q20, q22 (EF05MA05, EF05MA07, EF05MA08, EF05MA04, EF05MA06) | q23, q25, q27, q29, q31, q24, q26, q28, q30, q32 (EF05MA11, EF05MA12, EF05MA19, EF05MA17, EF05MA24) |
 | 6º | q1, q9, q11, q33, q35, q2, q10, q12, q34, q36 (EF06MA10, EF06MA07, EF06MA11, EF06MA08, EF06MA09) | q37, q39, q41, q43, q45, q38, q40, q42, q44, q46 (EF06MA13, EF06MA05, EF06MA24, EF06MA19, EF06MA32) |
-| 7º | q13, q15, q17, q14, q16, q18 (EF07MA10, EF07MA04, EF07MA02) | em preparação |
+| 7º | q13, q15, q17, q47, q49, q14, q16, q18, q48, q50 (EF07MA10, EF07MA04, EF07MA02, EF07MA12, EF07MA01) | q51, q53, q55, q57, q59, q52, q54, q56, q58, q60 (EF07MA17, EF07MA18, EF07MA35, EF07MA24, EF07MA32) |
 
 A soma de frações (q1 e q2, EF06MA10), exemplo dado pela Ana, fica só no 6º ano, que é o ano dessa habilidade na BNCC.
 
@@ -97,12 +111,19 @@ Habilidades (texto oficial da BNCC, conferido em 30/11/2026):
 - **EF07MA10:** Comparar e ordenar números racionais em diferentes contextos e associá-los a pontos da reta numérica.
 - **EF07MA04:** Resolver e elaborar problemas que envolvam operações com números inteiros.
 - **EF07MA02:** Resolver e elaborar problemas que envolvam porcentagens, como os que lidam com acréscimos e decréscimos simples, utilizando estratégias pessoais, cálculo mental e calculadora, no contexto de educação financeira, entre outros.
+- **EF07MA01:** Resolver e elaborar problemas com números naturais, envolvendo as noções de divisor e de múltiplo, podendo incluir máximo divisor comum ou mínimo múltiplo comum, por meio de estratégias diversas, sem a aplicação de algoritmos.
+- **EF07MA12:** Resolver e elaborar problemas que envolvam as operações com números racionais.
+- **EF07MA17:** Resolver e elaborar problemas que envolvam variação de proporcionalidade direta e de proporcionalidade inversa entre duas grandezas, utilizando sentença algébrica para expressar a relação entre elas.
+- **EF07MA18:** Resolver e elaborar problemas que possam ser representados por equações polinomiais de 1º grau, redutíveis à forma ax + b = c, fazendo uso das propriedades da igualdade.
+- **EF07MA24:** Construir triângulos, usando régua e compasso, reconhecer a condição de existência do triângulo quanto à medida dos lados e verificar que a soma das medidas dos ângulos internos de um triângulo é 180°.
+- **EF07MA32:** Resolver e elaborar problemas de cálculo de medida de área de figuras planas que podem ser decompostas por quadrados, retângulos e/ou triângulos, utilizando a equivalência entre áreas.
+- **EF07MA35:** Compreender, em contextos significativos, o significado de média estatística como indicador da tendência de uma pesquisa, calcular seu valor e relacioná-lo, intuitivamente, com a amplitude do conjunto de dados.
 
-As questões cabem nessas habilidades: q3 e q4 comparam decimais (EF05MA05), q5 e q6 somam decimais finitos (EF05MA07), q7 e q8 usam só naturais (EF05MA08), q19 e q20 tratam de frações equivalentes (EF05MA04), q21 e q22 calculam 25% e 10% (EF05MA06), q23 e q24 têm um termo desconhecido numa adição (EF05MA11), q25 e q26 são proporcionalidade direta (EF05MA12), q27 e q28 convertem metros e horas (EF05MA19), q29 e q30 nomeiam polígonos (EF05MA17), q31 e q32 leem gráfico de colunas (EF05MA24), q1 e q2 somam frações positivas (EF06MA10), q9 e q10 comparam frações (EF06MA07), q11 e q12 multiplicam decimais (EF06MA11), q33 e q34 passam fração para decimal (EF06MA08), q35 e q36 calculam fração de uma quantidade (EF06MA09), q37 e q38 calculam porcentagem sem regra de três (EF06MA13), q39 e q40 reconhecem número primo (EF06MA05), q41 e q42 calculam área de retângulo contando quadrados (EF06MA24), q43 e q44 classificam triângulos pelos lados (EF06MA19), q45 e q46 leem gráfico com escala (EF06MA32), q13 e q14 comparam negativos (EF07MA10), q15 e q16 somam inteiros (EF07MA04) e q17 e q18 calculam desconto (EF07MA02).
+As questões cabem nessas habilidades: q3 e q4 comparam decimais (EF05MA05), q5 e q6 somam decimais finitos (EF05MA07), q7 e q8 usam só naturais (EF05MA08), q19 e q20 tratam de frações equivalentes (EF05MA04), q21 e q22 calculam 25% e 10% (EF05MA06), q23 e q24 têm um termo desconhecido numa adição (EF05MA11), q25 e q26 são proporcionalidade direta (EF05MA12), q27 e q28 convertem metros e horas (EF05MA19), q29 e q30 nomeiam polígonos (EF05MA17), q31 e q32 leem gráfico de colunas (EF05MA24), q1 e q2 somam frações positivas (EF06MA10), q9 e q10 comparam frações (EF06MA07), q11 e q12 multiplicam decimais (EF06MA11), q33 e q34 passam fração para decimal (EF06MA08), q35 e q36 calculam fração de uma quantidade (EF06MA09), q37 e q38 calculam porcentagem sem regra de três (EF06MA13), q39 e q40 reconhecem número primo (EF06MA05), q41 e q42 calculam área de retângulo contando quadrados (EF06MA24), q43 e q44 classificam triângulos pelos lados (EF06MA19), q45 e q46 leem gráfico com escala (EF06MA32), q13 e q14 comparam negativos (EF07MA10), q15 e q16 somam inteiros (EF07MA04) e q17 e q18 calculam desconto (EF07MA02), q47 e q48 multiplicam frações (EF07MA12), q49 e q50 acham múltiplo comum sem algoritmo (EF07MA01), q51 e q52 são proporcionalidade inversa (EF07MA17), q53 e q54 resolvem equação ax + b = c (EF07MA18), q55 e q56 calculam média (EF07MA35), q57 e q58 usam a soma 180° dos ângulos do triângulo (EF07MA24) e q59 e q60 calculam área decompondo em retângulos (EF07MA32).
 
 Lista completa do 5º ao 7º ano: [habilidades.md](habilidades.md).
 
-Fonte para o slide: BRASIL. Ministério da Educação. *Base Nacional Comum Curricular*. Brasília: MEC, 2018. Matemática, 5º ano (p. 295–297), 6º ano (p. 301–305) e 7º ano (p. 307). Disponível em: http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf
+Fonte para o slide: BRASIL. Ministério da Educação. *Base Nacional Comum Curricular*. Brasília: MEC, 2018. Matemática, 5º ano (p. 295–297), 6º ano (p. 301–305) e 7º ano (p. 307–311). Disponível em: http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf
 
 ## Figuras
 
@@ -117,7 +138,7 @@ Cada alternativa errada corresponde a um tipo de erro, e o "Como você pensou?" 
 
 | Tipo | Significado | Questões |
 |---|---|---|
-| `soma_numerador_denominador` | soma "em cima com em cima, embaixo com embaixo" (exemplo da Ana) | q1, q2 |
+| `soma_numerador_denominador` | soma "em cima com em cima, embaixo com embaixo" (exemplo da Ana) | q1, q2, q47, q48 |
 | `denominador_mantido` | soma os numeradores e mantém um dos denominadores | q1, q2 |
 | `multiplicou_fracoes` | multiplica em vez de somar | q1, q2 |
 | `decimal_como_inteiro` | acha 0,45 > 0,5 porque 45 > 5 | q3, q4 |
@@ -151,9 +172,9 @@ Cada alternativa errada corresponde a um tipo de erro, e o "Como você pensou?" 
 | `subtraiu_a_porcentagem` | faz 80 − 25 para calcular 25% de 80 | q21, q37, q38 |
 | `respondeu_preco_final` | responde o preço com desconto quando a pergunta é o desconto | q22 |
 | `multiplicou_em_vez_de_dividir` | multiplica por 10 para calcular 10% | q22 |
-| `somou_os_numeros` | soma os números do enunciado | q23, q24, q25, q26, q28 |
+| `somou_os_numeros` | soma os números do enunciado | q23, q24, q25, q26, q28, q49, q50 |
 | `repetiu_o_resultado` | responde o número que está depois do sinal de igual | q23, q24 |
-| `somou_a_diferenca` | raciocínio aditivo na proporção: de 2 para 6 é "mais 4", então soma 4 no preço | q25, q26 |
+| `somou_a_diferenca` | raciocínio aditivo na proporção: de 2 para 6 é "mais 4", então soma 4 no preço | q25, q26, q51, q52 |
 | `multiplicou_tudo` | multiplica os dois números sem achar o valor de 1 unidade | q25, q26 |
 | `multiplicou_por_10` | usa 1 m = 10 cm | q27 |
 | `multiplicou_por_1000` | usa 1 m = 1000 cm | q27 |
@@ -174,12 +195,26 @@ Cada alternativa errada corresponde a um tipo de erro, e o "Como você pensou?" 
 | `um_e_primo` | acha que 1 é primo | q39 |
 | `divisao_com_resto` | aceita uma divisão que deixa sobra | q40 |
 | `esqueceu_a_regra` | ignora uma condição do enunciado | q40 |
-| `calculou_perimetro` | soma os lados quando a pergunta pede a área | q41, q42 |
+| `calculou_perimetro` | soma os lados quando a pergunta pede a área | q41, q42, q59, q60 |
 | `somou_dois_lados` | soma comprimento e largura para achar a área | q41, q42 |
 | `dois_iguais_equilatero` | chama de equilátero um triângulo com só dois lados iguais | q43 |
 | `trocou_nome_do_triangulo` | troca os nomes isósceles e escaleno | q43, q44 |
 | `olhou_so_o_desenho` | classifica pelo desenho e não pelas medidas | q44 |
 | `leu_marcas_da_escala` | conta as linhas da grade em vez de ler a escala | q45, q46 |
+| `multiplicou_cruzado` | multiplica frações em cruz | q47, q48 |
+| `somou_as_fracoes` | soma as frações quando a conta é de multiplicar | q47, q48 |
+| `multiplicou_os_numeros` | acha um múltiplo comum, mas não o menor (4 × 6 = 24) | q49, q50 |
+| `pegou_divisor_comum` | responde um divisor comum em vez de um múltiplo comum | q49, q50 |
+| `tratou_como_direta` | trata uma proporção inversa como direta | q51, q52 |
+| `inverteu_a_operacao` | em 2x + 3 = 11, soma 3 em vez de subtrair | q53, q54 |
+| `nao_dividiu_pelo_coeficiente` | acha 2x = 8 e responde 8 | q53, q54 |
+| `so_somou` | soma os valores e não divide pela quantidade | q55, q56 |
+| `pegou_o_do_meio` | responde o valor do meio em vez da média | q55, q56 |
+| `dividiu_pelo_numero_errado` | divide a soma por 2 em vez da quantidade de valores | q55, q56 |
+| `somou_os_angulos` | responde a soma dos ângulos conhecidos | q57, q58 |
+| `usou_360` | acha que os ângulos do triângulo somam 360° | q57, q58 |
+| `ignorou_o_recorte` | calcula a área do retângulo inteiro, sem tirar o recorte | q59, q60 |
+| `contou_so_uma_parte` | calcula só um dos retângulos da figura em L | q59, q60 |
 | `chute` | o aluno não sabe dizer como pensou | todas |
 
 ## Revisão da especialista

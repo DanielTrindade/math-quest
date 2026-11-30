@@ -23,7 +23,7 @@ Esta justificativa deve ser apresentada à professora da disciplina.
 
 ## O que o MVP é
 
-- 1 missão com 18 questões fixas de múltipla escolha, 9 habilidades da BNCC × 2 contextos ([questoes.md](questoes.md)). O aluno informa o ano (5º, 6º ou 7º) e faz a missão 1 do seu ano; quem terminar e quiser faz a missão 2.
+- 60 questões fixas de múltipla escolha, 20 por ano: 10 habilidades da BNCC × 2 contextos, em 2 missões de 10 ([questoes.md](questoes.md)). O aluno informa o ano (5º, 6º ou 7º) e faz a missão 1 do seu ano; quem terminar e quiser faz a missão 2.
 - Grau de certeza (3 opções) em **toda** resposta, perguntado antes de revelar o resultado, para não enviesar.
 - Acerto com dúvida = **acerto inseguro** (possível chute): mostra por que a resposta está certa, com os mesmos pontos.
 - Fluxo do erro: "Como você pensou?" (3 ou 4 opções, sempre com "Chutei") → explicação curta.
@@ -92,6 +92,7 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Código da retomada da missão (#7) | equipe (pendente) |
 | 30/11/2026 | Claude | Código do selo de envio das respostas (#23) | equipe (pendente) |
 | 30/11/2026 | Claude | Rascunho das questões q9 a q18 (EF06MA07, EF06MA11, EF07MA10, EF07MA04, EF07MA02), das explicações de reserva e de acerto, e código da escolha do ano | equipe (pendente: Ana revisar questões e explicações) |
+| 30/11/2026 | Claude | Rascunho das questões q47 a q60 do 7º ano (EF07MA12, EF07MA01, EF07MA17, EF07MA18, EF07MA35, EF07MA24, EF07MA32), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
 | 30/11/2026 | Claude | Rascunho das questões q33 a q46 do 6º ano (EF06MA08, EF06MA09, EF06MA13, EF06MA05, EF06MA24, EF06MA19, EF06MA32), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
 | 30/11/2026 | Claude | Rascunho das questões q19 a q32 do 5º ano (EF05MA04, EF05MA06, EF05MA11, EF05MA12, EF05MA19, EF05MA17, EF05MA24), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
 | 30/11/2026 | Claude | Código das missões por ano (missão 2 opcional) e das figuras nas questões | equipe (pendente) |

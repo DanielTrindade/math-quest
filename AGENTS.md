@@ -17,7 +17,7 @@ Detalhes: [docs/escopo.md](docs/escopo.md) (o que é e o que não é, hipóteses
 ## 2. Escopo em uma tela
 
 **É:**
-- Uma página web mobile-first com 18 questões de múltipla escolha (frações, decimais, operações, números negativos e porcentagem), duas por habilidade da BNCC, em contextos diferentes. O aluno informa o ano (5º, 6º ou 7º) e faz a missão 1 do seu ano; ao terminar, pode fazer a missão 2. As duas questões de uma habilidade ficam sempre na mesma missão.
+- Uma página web mobile-first com 60 questões de múltipla escolha, 20 por ano (5º, 6º e 7º): 10 habilidades da BNCC por ano, duas questões por habilidade, em contextos diferentes. Cada ano tem 2 missões de 10. O aluno informa o ano (5º, 6º ou 7º) e faz a missão 1 do seu ano; ao terminar, pode fazer a missão 2. As duas questões de uma habilidade ficam sempre na mesma missão.
 - Figuras opcionais em SVG (`data/figuras/`) para questões de geometria e gráficos.
 - Depois de toda resposta, **antes de revelar se acertou**: "Qual o seu grau de certeza?".
 - Acertou com dúvida (acerto inseguro, possível chute): mostra por que a resposta está certa (`explicacao_acerto`). Vale os mesmos pontos, para o aluno não aprender a mentir a certeza.
