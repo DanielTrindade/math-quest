@@ -1,5 +1,6 @@
 import { el, render, button, options, setProgress, setScore, shuffle } from "./ui.js";
 import { requestFeedback, record, flushQueue } from "./api.js";
+import { newId } from "./id.js";
 
 const ALUNO_PATTERN = /^A\d{2}$/;
 const CONFIDENT = "muita_certeza";
@@ -14,7 +15,7 @@ const FACES = [
 const state = {
   missao: null,
   questoes: [],
-  sessao: crypto.randomUUID(),
+  sessao: newId(),
   aluno: null,
   indice: 0,
   pontos: 0,

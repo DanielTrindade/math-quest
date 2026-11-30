@@ -1,3 +1,5 @@
+import { newId } from "./id.js";
+
 const QUEUE_KEY = "mathquest:fila";
 const FEEDBACK_TIMEOUT_MS = 10000;
 const MAX_BATCH = 50;
@@ -35,7 +37,7 @@ function writeQueue(queue) {
 }
 
 export function record(evento) {
-  const registro = { id: crypto.randomUUID(), registrado_em: new Date().toISOString(), ...evento };
+  const registro = { id: newId(), registrado_em: new Date().toISOString(), ...evento };
   writeQueue([...readQueue(), registro]);
   flushQueue();
 }
