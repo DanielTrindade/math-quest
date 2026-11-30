@@ -11,6 +11,19 @@ Protótipo web que testa se perguntar **"Como você pensou?"** depois de um erro
 
 ## Rodar
 
+Requer **Node.js 20.12 ou mais novo** (o servidor local usa `process.loadEnvFile`). Confira com `node -v`. Em versões antigas, `npm start` falha com `TypeError: process.loadEnvFile is not a function`.
+
+Para atualizar com o [nvm](https://github.com/nvm-sh/nvm) (Linux/macOS) ou o [nvm-windows](https://github.com/coreybutler/nvm-windows):
+
+```bash
+nvm install 20
+nvm use 20
+nvm alias default 20   # só Linux/macOS: mantém o 20 em novos terminais
+node -v                # deve mostrar v20.12.0 ou mais novo
+```
+
+Sem nvm, baixe a versão LTS em https://nodejs.org. Se `node -v` continuar mostrando a versão antiga, há outro Node instalado antes no `PATH` (por exemplo `/usr/bin/node`, vindo do `apt`): remova esse Node ou abra um terminal novo depois do `nvm alias default`.
+
 ```bash
 cp .env.example .env
 npm run check:questoes
