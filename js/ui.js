@@ -15,7 +15,7 @@ export function el(tag, props = {}, ...children) {
 }
 
 export function render(...nodes) {
-  app.replaceChildren(...nodes);
+  app.replaceChildren(...nodes.filter((n) => n !== null && n !== undefined));
   const target = app.querySelector("input") || app.querySelector("h1, h2");
   if (target) {
     target.setAttribute("tabindex", target.tagName === "INPUT" ? "0" : "-1");

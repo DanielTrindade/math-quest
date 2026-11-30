@@ -6,7 +6,7 @@ Fonte da verdade: `data/questoes.json`. Este doc explica **por que** cada quest�
 
 - **Público:** 5º ao 7º ano, alunos de escolas públicas da periferia de Manaus (projeto social da Ana).
 - **Temas:** frações e números decimais são as dificuldades mais citadas nos estudos sobre o Saeb do 5º ano. A tabuada (multiplicação e divisão) entra pelo relato da Ana sobre a aluna do 9º ano que errava divisões.
-- **Uma lista por ano:** o aluno informa o ano no início e responde 6 questões, só de habilidades do seu ano: 3 habilidades × 2 contextos.
+- **Missões por ano:** o aluno informa o ano no início e faz a missão 1 do seu ano; a missão 2 é opcional. Só entram habilidades do ano do aluno, e as duas questões de uma habilidade ficam na mesma missão.
 - **Contextos (sugestão da Ana):** cada habilidade aparece em dois contextos, para testar a H3 (acertar o cálculo não garante o domínio).
 - **Cotidiano de Manaus:** tapioca, feira, farinha, ônibus. A Ana pediu situações reais, não "Mariana foi à feira".
 
@@ -33,13 +33,15 @@ Fonte da verdade: `data/questoes.json`. Este doc explica **por que** cada quest�
 | q17 | EF07MA02 | cálculo direto | R$ 80 com 25% de desconto | R$ 60 |
 | q18 | EF07MA02 | cotidiano | tênis de R$ 120 com 10% de desconto | R$ 108 |
 
-### Questões por ano (`missao.questoes_por_ano`)
+### Missões por ano (`missao.missoes_por_ano`)
 
-| Ano | Habilidades | Questões |
+Dentro da missão, as questões de cálculo direto vêm primeiro e as do cotidiano depois, para uma não dar a dica da outra.
+
+| Ano | Missão 1 | Missão 2 |
 |---|---|---|
-| 5º | EF05MA05, EF05MA07, EF05MA08 | q3 a q8 |
-| 6º | EF06MA10, EF06MA07, EF06MA11 | q1, q2, q9 a q12 |
-| 7º | EF07MA10, EF07MA04, EF07MA02 | q13 a q18 |
+| 5º | q3, q5, q7, q4, q6, q8 (EF05MA05, EF05MA07, EF05MA08) | em preparação |
+| 6º | q1, q9, q11, q2, q10, q12 (EF06MA10, EF06MA07, EF06MA11) | em preparação |
+| 7º | q13, q15, q17, q14, q16, q18 (EF07MA10, EF07MA04, EF07MA02) | em preparação |
 
 A soma de frações (q1 e q2, EF06MA10), exemplo dado pela Ana, fica só no 6º ano, que é o ano dessa habilidade na BNCC.
 
@@ -59,6 +61,13 @@ As questões cabem nessas habilidades: q3 e q4 comparam decimais (EF05MA05), q5 
 Lista completa do 5º ao 7º ano: [habilidades.md](habilidades.md).
 
 Fonte para o slide: BRASIL. Ministério da Educação. *Base Nacional Comum Curricular*. Brasília: MEC, 2018. Matemática, 5º ano (p. 295), 6º ano (p. 301) e 7º ano (p. 307). Disponível em: http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf
+
+## Figuras
+
+Questões de geometria e gráficos podem ter uma figura em `data/figuras/qNN.svg` (campo `figura`), sempre com `figura_descricao`.
+- SVG simples, com `viewBox` e sem tamanho fixo: a tela mostra a figura com até 420 px de largura sobre fundo branco.
+- Texto dentro da figura com pelo menos 16 px na escala do `viewBox` de 300 de largura, para ler no celular.
+- `figura_descricao` descreve tudo o que é preciso para resolver a questão. Ela é o texto alternativo da imagem e é o que a IA recebe, porque a IA não vê a figura.
 
 ## Tipos de erro
 

@@ -164,6 +164,17 @@ p {
   resize: vertical;
 }
 
+.figura {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
 .feedback {
   padding: 18px;
   border-radius: var(--radius);
