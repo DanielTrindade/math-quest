@@ -1,6 +1,7 @@
 import { el, render, button, options, setProgress, setScore, shuffle } from "./ui.js";
 import { requestFeedback, record, flushQueue } from "./api.js";
 import { newId } from "./id.js";
+import { loadProgress, saveProgress, clearProgress } from "./storage.js";
 
 const ALUNO_PATTERN = /^A\d{2}$/;
 const CONFIDENT = "muita_certeza";
@@ -15,7 +16,7 @@ const FACES = [
 const state = {
   missao: null,
   questoes: [],
-  sessao: newId(),
+  sessao: null,
   aluno: null,
   indice: 0,
   pontos: 0,
@@ -29,7 +30,53 @@ async function init() {
   state.questoes = data.questoes;
   setProgress(0, state.questoes.length);
   flushQueue();
-  showStart();
+  const saved = loadProgress(state.missao.id);
+  if (saved) showResume(saved);
+  else showStart();
+}
+
+function persist(pendente) {
+  saveProgress({
+    missao: state.missao.id,
+    sessao: state.sessao,
+    aluno: state.aluno,
+    indice: state.indice,
+    pontos: state.pontos,
+    pendente,
+  });
+}
+
+function showResume(saved) {
+  const restart = () => {
+    clearProgress();
+    showStart();
+  };
+  render(
+    el("h1", {}, "Você já começou a missão"),
+    el("p", {}, `Código ${saved.aluno}: ${saved.indice} de ${state.questoes.length} desafios respondidos.`),
+    button("Continuar", () => resume(saved), "primary"),
+    button("Começar de novo", restart),
+  );
+}
+
+function resume({ sessao, aluno, indice, pontos, pendente }) {
+  Object.assign(state, { sessao, aluno, indice, pontos });
+  setScore(pontos);
+  setProgress(indice, state.questoes.length);
+  if (!pendente) {
+    showCurrent();
+    return;
+  }
+  const q = currentQuestion();
+  const alternativa = q.alternativas.find((a) => a.id === pendente.alternativa_id);
+  showHowYouThought(q, alternativa, pendente);
+}
+
+// O índice avança junto com o registro: recarregar na explicação não repete a questão nem os pontos.
+function complete(resposta) {
+  record({ tipo: "resposta", ...resposta });
+  state.indice += 1;
+  persist();
 }
 
 function showStart() {
@@ -48,7 +95,10 @@ function showStart() {
       erro.textContent = "Digite o código que está no seu cartão, como A01.";
       return;
     }
-    state.aluno = codigo;
+    Object.assign(state, { sessao: newId(), aluno: codigo, indice: 0, pontos: 0 });
+    setScore(0);
+    setProgress(0, state.questoes.length);
+    persist();
     record({ tipo: "inicio", sessao: state.sessao, aluno: state.aluno, missao: state.missao.id });
     showQuestion();
   };
@@ -104,13 +154,15 @@ function showCertainty(q, alternativa, base) {
 
 function reveal(q, alternativa, base) {
   if (!alternativa.correta) {
+    // Quem já soube que errou não pode recarregar e responder de novo.
+    persist(base);
     showHowYouThought(q, alternativa, base);
     return;
   }
   const acertoInseguro = base.certeza !== CONFIDENT;
   state.pontos += state.missao.pontos_por_acerto;
   setScore(state.pontos);
-  record({ tipo: "resposta", ...base, acerto_inseguro: acertoInseguro });
+  complete({ ...base, acerto_inseguro: acertoInseguro });
   showCorrect(q, acertoInseguro);
 }
 
@@ -156,7 +208,7 @@ async function showFeedback(q, alternativa, base) {
     explicacao_referencia: reserva,
   });
   const fonte = textoIA ? "ia" : "reserva";
-  record({ tipo: "resposta", ...base, feedback_fonte: fonte, feedback_texto: textoIA || reserva });
+  complete({ ...base, feedback_fonte: fonte, feedback_texto: textoIA || reserva });
   render(
     el("div", { class: "feedback feedback--erro" },
       el("h2", {}, "Olha só:"),
@@ -168,8 +220,11 @@ async function showFeedback(q, alternativa, base) {
 }
 
 function next() {
-  state.indice += 1;
   setProgress(state.indice, state.questoes.length);
+  showCurrent();
+}
+
+function showCurrent() {
   if (state.indice < state.questoes.length) showQuestion();
   else showEnd();
 }
@@ -204,6 +259,7 @@ function showEnd() {
       outra_missao: avaliacao.outra_missao ?? "",
       comentario: comentario.value.trim(),
     });
+    clearProgress();
     render(el("h1", {}, "Valeu! 🚀"), el("p", {}, "Missão concluída. Pode chamar a equipe."));
   };
   render(
