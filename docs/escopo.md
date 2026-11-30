@@ -90,3 +90,4 @@ Ideias registradas para não inflar o escopo agora:
 | 29/11/2026 | Claude | Rascunho do escopo, arquitetura, questões, explicações de reserva e estrutura inicial do código | equipe (pendente: Ana revisar questões e explicações) |
 | 30/11/2026 | Claude | Correção da geração de ids fora de HTTPS | equipe (pendente) |
 | 30/11/2026 | Claude | Código da retomada da missão (#7) | equipe (pendente) |
+| 30/11/2026 | Claude | Código do selo de envio das respostas (#23) | equipe (pendente) |

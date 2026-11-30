@@ -260,7 +260,7 @@ function showEnd() {
       comentario: comentario.value.trim(),
     });
     clearProgress();
-    render(el("h1", {}, "Valeu! 🚀"), el("p", {}, "Missão concluída. Pode chamar a equipe."));
+    showSent();
   };
   render(
     el("h1", {}, "Missão concluída! 🏆"),
@@ -273,6 +273,23 @@ function showEnd() {
     comentario,
     button("Enviar", enviar, "primary"),
   );
+}
+
+function showSent() {
+  const status = el("div", { class: "status", "aria-live": "polite" });
+  const send = async () => {
+    status.replaceChildren(el("p", {}, "Enviando respostas..."));
+    const pendentes = await flushQueue();
+    if (pendentes === 0) {
+      status.replaceChildren(el("p", { class: "status__ok" }, "✓ Respostas enviadas"));
+      return;
+    }
+    const texto = pendentes === 1 ? "1 resposta aguardando" : `${pendentes} respostas aguardando`;
+    status.replaceChildren(el("p", {}, `⏳ ${texto} internet`), button("Tentar de novo", send));
+  };
+  window.addEventListener("online", send);
+  render(el("h1", {}, "Valeu! 🚀"), el("p", {}, "Missão concluída. Pode chamar a equipe."), status);
+  send();
 }
 
 init();

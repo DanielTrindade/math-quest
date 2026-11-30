@@ -3,6 +3,7 @@ import { newId } from "./id.js";
 const QUEUE_KEY = "mathquest:fila";
 const FEEDBACK_TIMEOUT_MS = 10000;
 const MAX_BATCH = 50;
+const SEND_TIMEOUT_MS = 20000;
 
 export async function requestFeedback(payload) {
   const controller = new AbortController();
@@ -42,28 +43,35 @@ export function record(evento) {
   flushQueue();
 }
 
-let flushing = false;
+let inFlight = null;
 
-export async function flushQueue() {
-  if (flushing || !navigator.onLine) return;
-  const queue = readQueue().slice(0, MAX_BATCH);
-  if (queue.length === 0) return;
-  flushing = true;
-  try {
-    const res = await fetch("/api/registro", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ eventos: queue }),
-    });
-    if (res.ok) {
-      const sent = new Set(queue.map((e) => e.id));
-      writeQueue(readQueue().filter((e) => !sent.has(e.id)));
+// Quem chama durante um envio recebe o mesmo resultado, para saber o que ainda falta.
+export function flushQueue() {
+  inFlight ??= sendQueue().finally(() => {
+    inFlight = null;
+  });
+  return inFlight;
+}
+
+async function sendQueue() {
+  while (navigator.onLine) {
+    const batch = readQueue().slice(0, MAX_BATCH);
+    if (batch.length === 0) break;
+    try {
+      const res = await fetch("/api/registro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ eventos: batch }),
+        signal: AbortSignal.timeout?.(SEND_TIMEOUT_MS),
+      });
+      if (!res.ok) break;
+    } catch {
+      break;
     }
-  } catch {
-    return;
-  } finally {
-    flushing = false;
+    const sent = new Set(batch.map((e) => e.id));
+    writeQueue(readQueue().filter((e) => !sent.has(e.id)));
   }
+  return readQueue().length;
 }
 
 window.addEventListener("online", flushQueue);

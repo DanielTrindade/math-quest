@@ -207,6 +207,25 @@ p {
   font-weight: 800;
 }
 
+.status {
+  display: grid;
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.status p {
+  font-size: 1rem;
+}
+
+.status__ok {
+  color: var(--primary-dark);
+}
+
+.status .btn {
+  text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .progress__fill,
   .btn {
