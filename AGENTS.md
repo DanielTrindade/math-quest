@@ -63,6 +63,7 @@ css/style.css           estilo (tokens no :root)
 js/app.js               fluxo da missão (telas e estado)
 js/ui.js                helpers de DOM (el, render, button, options, progresso, pontos)
 js/api.js               chamada de feedback e fila de registros
+js/id.js                geração de ids (funciona também fora de HTTPS)
 data/questoes.json      missão, questões, tipos de erro e explicações de reserva
 api/feedback.js         função Vercel → Groq
 api/registro.js         função Vercel → Apps Script
