@@ -18,12 +18,13 @@ function clip(value) {
 function buildUserPrompt(body) {
   return [
     `Questão: ${clip(body.enunciado)}`,
+    body.figura ? `Figura da questão (o aluno vê a imagem): ${clip(body.figura)}` : null,
     `Resposta do aluno: ${clip(body.resposta_aluno)}`,
     `Resposta correta: ${clip(body.resposta_correta)}`,
     `Como o aluno pensou: ${clip(body.raciocinio)}`,
     `Certeza do aluno: ${clip(body.certeza)}`,
     `Explicação de referência: ${clip(body.explicacao_referencia)}`,
-  ].join("\n");
+  ].filter(Boolean).join("\n");
 }
 
 async function callGroq(body) {

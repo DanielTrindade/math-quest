@@ -6,7 +6,7 @@ Guia único para quem desenvolve no projeto, pessoa ou agente de IA. Leia antes 
 
 MathQuest é um projeto de extensão da disciplina Práticas Extensionistas em Computação (UFAM). O produto final imaginado é um jogo de matemática para alunos do 5º ao 7º ano da rede pública de Manaus, com painel do professor por habilidade da BNCC.
 
-Este repositório contém **apenas o MVP da Atividade 4**: uma "Missão Relâmpago" web com 8 questões fixas que testa uma única ideia, sugerida pela especialista (professora Ana) na entrevista:
+Este repositório contém **apenas o MVP da Atividade 4**: uma "Missão Relâmpago" web com questões fixas, separadas por ano e em até 2 missões, que testa uma única ideia, sugerida pela especialista (professora Ana) na entrevista:
 
 > Quando o aluno erra, perguntar **como ele pensou** e **qual o grau de certeza** revela o tipo de erro e permite devolver uma explicação específica, coisa que os apps atuais ("certo/errado") não fazem.
 
@@ -17,7 +17,8 @@ Detalhes: [docs/escopo.md](docs/escopo.md) (o que é e o que não é, hipóteses
 ## 2. Escopo em uma tela
 
 **É:**
-- Uma página web mobile-first com 8 questões de múltipla escolha (frações, decimais, multiplicação/divisão), duas por habilidade da BNCC, em contextos diferentes.
+- Uma página web mobile-first com 60 questões de múltipla escolha, 20 por ano (5º, 6º e 7º): 10 habilidades da BNCC por ano, duas questões por habilidade, em contextos diferentes. Cada ano tem 2 missões de 10. O aluno informa o ano (5º, 6º ou 7º) e faz a missão 1 do seu ano; ao terminar, pode fazer a missão 2. As duas questões de uma habilidade ficam sempre na mesma missão.
+- Figuras opcionais em SVG (`data/figuras/`) para questões de geometria e gráficos.
 - Depois de toda resposta, **antes de revelar se acertou**: "Qual o seu grau de certeza?".
 - Acertou com dúvida (acerto inseguro, possível chute): mostra por que a resposta está certa (`explicacao_acerto`). Vale os mesmos pontos, para o aluno não aprender a mentir a certeza.
 - Errou: "Como você pensou?" → explicação curta gerada pelo Groq, com **explicação de reserva** revisada pela Ana quando a IA falhar.
@@ -105,13 +106,23 @@ Variáveis de ambiente (nunca commitar valores):
 
 ```jsonc
 {
-  "missao": { "id", "titulo", "pontos_por_acerto", "certeza": [{ "id", "texto" }] },
+  "missao": {
+    "id", "titulo", "pontos_por_acerto",
+    "missoes_por_ano": {
+      "5": [{ "id": "5-1", "titulo": "Missão 1", "questoes": ["q3", …] },   // ordem em que o aluno responde
+            { "id": "5-2", "titulo": "Missão 2", "questoes": […] }],   // opcional; vazia = não aparece
+      "6": […], "7": […]
+    },
+    "certeza": [{ "id", "texto" }]
+  },
   "questoes": [{
     "id": "q1",
     "habilidade": "EF06MA10",                 // código BNCC
     "tema": "…",
     "contexto": "calculo_direto | cotidiano | reconhecer_operacao",
     "enunciado": "…",
+    "figura": "data/figuras/q25.svg",       // opcional
+    "figura_descricao": "…",                // obrigatória se tem figura: texto alternativo e contexto para a IA
     "alternativas": [{ "id", "texto", "correta": true } | { "id", "texto", "erro": "<tipo_de_erro>" }],
     "como_pensou": [{ "texto", "erro": "<tipo_de_erro>" }],   // sempre inclui "chute"
     "explicacao_reserva": { "<tipo_de_erro>": "texto curto" },
@@ -126,7 +137,10 @@ Regras (checadas por `npm run check:questoes`):
 - toda alternativa errada tem `erro`, e esse `erro` aparece em `como_pensou`;
 - `como_pensou` sempre tem a opção `chute`;
 - todo `erro` de `como_pensou` tem `explicacao_reserva`;
-- toda questão tem `explicacao_acerto`.
+- toda questão tem `explicacao_acerto`;
+- toda questão está em exatamente uma missão, e as missões só citam questões que existem;
+- as duas questões de uma habilidade ficam na mesma missão (senão a H3 não pode ser medida);
+- se tem `figura`, o arquivo existe e `figura_descricao` não é vazia.
 
 Os tipos de erro estão descritos em [docs/questoes.md](docs/questoes.md).
 
@@ -134,11 +148,11 @@ Os tipos de erro estão descritos em [docs/questoes.md](docs/questoes.md).
 
 | tipo | campos |
 |---|---|
-| `inicio` | id, registrado_em, sessao, aluno, missao |
-| `resposta` | id, registrado_em, sessao, aluno, questao_id, habilidade, contexto, alternativa_id, correta, erro_alternativa, como_pensou, certeza, acerto_inseguro, feedback_fonte (`ia`/`reserva`), feedback_texto |
-| `avaliacao` | id, registrado_em, sessao, aluno, pontos, nota (1–5), outra_missao, comentario |
+| `inicio` | id, registrado_em, sessao, aluno, missao (id da missão, ex.: `6-1`), ano |
+| `resposta` | id, registrado_em, sessao, aluno, questao_id, habilidade, contexto, alternativa_id, correta, erro_alternativa, como_pensou, certeza, acerto_inseguro, feedback_fonte (`ia`/`reserva`), feedback_texto, ano, missao |
+| `avaliacao` | id, registrado_em, sessao, aluno, pontos, nota (1–5), outra_missao, comentario, ano, missao |
 
-Mudou um campo? Atualize `js/app.js`, `apps-script/Code.gs` e esta tabela **no mesmo PR**.
+Mudou um campo? Atualize `js/app.js`, `apps-script/Code.gs` e esta tabela **no mesmo PR**. Campo novo entra no fim da lista de colunas, para não desalinhar abas que já existem na planilha.
 
 ## 7. Convenções
 
@@ -168,6 +182,6 @@ A Atividade 4 exige uma nota de transparência no slide de metodologia. Registre
 Uma issue está pronta quando:
 1. funciona no celular (360 px) e no notebook;
 2. `npm run check:questoes` passa (se mexeu nas questões);
-3. o fluxo completo (código → 8 questões → avaliação) roda sem erro no console;
+3. o fluxo completo (código e ano → missão 1 → avaliação → missão 2 → avaliação) roda sem erro no console, nos três anos;
 4. sem internet ou sem `GROQ_API_KEY`, a missão continua até o fim usando a reserva;
 5. o doc afetado foi atualizado.

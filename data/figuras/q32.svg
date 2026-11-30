@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img">
+<rect width="300" height="260" fill="#ffffff"/>
+<text x="150.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#2b2d42">Açaí vendido na barraca</text>
+<line x1="48" y1="200.0" x2="292" y2="200.0" stroke="#d9d4c7" stroke-width="1"/>
+<text x="40" y="205.0" text-anchor="end" font-family="sans-serif" font-size="16" fill="#2b2d42">0</text>
+<line x1="48" y1="184.0" x2="292" y2="184.0" stroke="#d9d4c7" stroke-width="1"/>
+<line x1="48" y1="168.0" x2="292" y2="168.0" stroke="#d9d4c7" stroke-width="1"/>
+<text x="40" y="173.0" text-anchor="end" font-family="sans-serif" font-size="16" fill="#2b2d42">2</text>
+<line x1="48" y1="152.0" x2="292" y2="152.0" stroke="#d9d4c7" stroke-width="1"/>
+<line x1="48" y1="136.0" x2="292" y2="136.0" stroke="#d9d4c7" stroke-width="1"/>
+<text x="40" y="141.0" text-anchor="end" font-family="sans-serif" font-size="16" fill="#2b2d42">4</text>
+<line x1="48" y1="120.0" x2="292" y2="120.0" stroke="#d9d4c7" stroke-width="1"/>
+<line x1="48" y1="104.0" x2="292" y2="104.0" stroke="#d9d4c7" stroke-width="1"/>
+<text x="40" y="109.0" text-anchor="end" font-family="sans-serif" font-size="16" fill="#2b2d42">6</text>
+<line x1="48" y1="88.0" x2="292" y2="88.0" stroke="#d9d4c7" stroke-width="1"/>
+<line x1="48" y1="72.0" x2="292" y2="72.0" stroke="#d9d4c7" stroke-width="1"/>
+<text x="40" y="77.0" text-anchor="end" font-family="sans-serif" font-size="16" fill="#2b2d42">8</text>
+<line x1="48" y1="56.0" x2="292" y2="56.0" stroke="#d9d4c7" stroke-width="1"/>
+<line x1="48" y1="40.0" x2="292" y2="40.0" stroke="#d9d4c7" stroke-width="1"/>
+<text x="40" y="45.0" text-anchor="end" font-family="sans-serif" font-size="16" fill="#2b2d42">10</text>
+<rect x="60.0" y="136.0" width="36" height="64.0" fill="#1fa971" stroke="#2b2d42" stroke-width="1.5"/>
+<text x="78.0" y="222" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#2b2d42">Seg</text>
+<rect x="120.0" y="104.0" width="36" height="96.0" fill="#1fa971" stroke="#2b2d42" stroke-width="1.5"/>
+<text x="138.0" y="222" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#2b2d42">Ter</text>
+<rect x="180.0" y="56.0" width="36" height="144.0" fill="#1fa971" stroke="#2b2d42" stroke-width="1.5"/>
+<text x="198.0" y="222" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#2b2d42">Qua</text>
+<rect x="240.0" y="120.0" width="36" height="80.0" fill="#1fa971" stroke="#2b2d42" stroke-width="1.5"/>
+<text x="258.0" y="222" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#2b2d42">Qui</text>
+<line x1="48" y1="34" x2="48" y2="200" stroke="#2b2d42" stroke-width="2"/><line x1="48" y1="200" x2="292" y2="200" stroke="#2b2d42" stroke-width="2"/>
+<text x="150.0" y="252" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#2b2d42">Litros vendidos por dia</text>
+</svg>

@@ -23,7 +23,7 @@ Esta justificativa deve ser apresentada à professora da disciplina.
 
 ## O que o MVP é
 
-- 1 missão com 8 questões fixas de múltipla escolha, 4 habilidades da BNCC × 2 contextos ([questoes.md](questoes.md)).
+- 60 questões fixas de múltipla escolha, 20 por ano: 10 habilidades da BNCC × 2 contextos, em 2 missões de 10 ([questoes.md](questoes.md)). O aluno informa o ano (5º, 6º ou 7º) e faz a missão 1 do seu ano; quem terminar e quiser faz a missão 2.
 - Grau de certeza (3 opções) em **toda** resposta, perguntado antes de revelar o resultado, para não enviesar.
 - Acerto com dúvida = **acerto inseguro** (possível chute): mostra por que a resposta está certa, com os mesmos pontos.
 - Fluxo do erro: "Como você pensou?" (3 ou 4 opções, sempre com "Chutei") → explicação curta.
@@ -55,7 +55,7 @@ Definidos **antes** da aplicação. O pitch compara o esperado com o real.
 | H1. Ao errar, o aluno identifica o próprio raciocínio | % de erros com `como_pensou` ≠ `chute` (aba `resposta`) | ≥ 70% |
 | H2. As opções separam erros diferentes na mesma questão | nº de valores distintos de `como_pensou` por `questao_id`, nos itens mais errados | ≥ 2 tipos |
 | H3. Acertar o cálculo não garante o domínio | % de alunos que acertam o `calculo_direto` e erram o `cotidiano` da mesma habilidade | qualquer valor relevante confirma a Ana |
-| H4. A missão engaja | % que chegam à `avaliacao`; % com `outra_missao = true` | ≥ 80% concluem |
+| H4. A missão engaja | % que concluem a missão 1; % com `outra_missao = true`; % que concluem a missão 2 (`avaliacao` com `missao` terminando em `-2`) | ≥ 80% concluem a missão 1 |
 | H5. O painel é útil para a professora | nota da Ana (1 a 5) e se ela define uma ação concreta | nota ≥ 4 e 1 ação definida |
 | H6. Acertar não garante saber | % de acertos com `acerto_inseguro = true` | qualquer valor relevante justifica medir certeza também nos acertos |
 
@@ -91,4 +91,9 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Correção da geração de ids fora de HTTPS | equipe (pendente) |
 | 30/11/2026 | Claude | Código da retomada da missão (#7) | equipe (pendente) |
 | 30/11/2026 | Claude | Código do selo de envio das respostas (#23) | equipe (pendente) |
+| 30/11/2026 | Claude | Rascunho das questões q9 a q18 (EF06MA07, EF06MA11, EF07MA10, EF07MA04, EF07MA02), das explicações de reserva e de acerto, e código da escolha do ano | equipe (pendente: Ana revisar questões e explicações) |
+| 30/11/2026 | Claude | Rascunho das questões q47 a q60 do 7º ano (EF07MA12, EF07MA01, EF07MA17, EF07MA18, EF07MA35, EF07MA24, EF07MA32), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
+| 30/11/2026 | Claude | Rascunho das questões q33 a q46 do 6º ano (EF06MA08, EF06MA09, EF06MA13, EF06MA05, EF06MA24, EF06MA19, EF06MA32), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
+| 30/11/2026 | Claude | Rascunho das questões q19 a q32 do 5º ano (EF05MA04, EF05MA06, EF05MA11, EF05MA12, EF05MA19, EF05MA17, EF05MA24), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
+| 30/11/2026 | Claude | Código das missões por ano (missão 2 opcional) e das figuras nas questões | equipe (pendente) |
 | 30/11/2026 | Claude | Conferência das habilidades da missão no PDF oficial da BNCC e troca dos textos resumidos pela redação oficial em `docs/questoes.md` e `docs/habilidades.md` (#5) | equipe (pendente) |

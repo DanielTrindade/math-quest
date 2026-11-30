@@ -1,11 +1,11 @@
 const COLUNAS = {
-  inicio: ["id", "registrado_em", "sessao", "aluno", "missao"],
+  inicio: ["id", "registrado_em", "sessao", "aluno", "missao", "ano"],
   resposta: [
     "id", "registrado_em", "sessao", "aluno", "questao_id", "habilidade", "contexto",
     "alternativa_id", "correta", "erro_alternativa", "como_pensou", "certeza", "acerto_inseguro",
-    "feedback_fonte", "feedback_texto",
+    "feedback_fonte", "feedback_texto", "ano", "missao",
   ],
-  avaliacao: ["id", "registrado_em", "sessao", "aluno", "pontos", "nota", "outra_missao", "comentario"],
+  avaliacao: ["id", "registrado_em", "sessao", "aluno", "pontos", "nota", "outra_missao", "comentario", "ano", "missao"],
 };
 
 function doPost(e) {
@@ -32,6 +32,8 @@ function doPost(e) {
 function obterAba(planilha, nome, colunas) {
   const aba = planilha.getSheetByName(nome) || planilha.insertSheet(nome);
   if (aba.getLastRow() === 0) aba.appendRow(colunas);
+  // Abas criadas antes de uma coluna nova ganham o cabeçalho que falta; colunas novas sempre entram no fim.
+  else if (aba.getLastColumn() < colunas.length) aba.getRange(1, 1, 1, colunas.length).setValues([colunas]);
   return aba;
 }
 
