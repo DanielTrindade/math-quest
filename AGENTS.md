@@ -77,6 +77,8 @@ docs/                   escopo, arquitetura, questões, habilidades BNCC, design
 
 ## 5. Como rodar
 
+Requer **Node.js 20.12 ou mais novo** (`engines` no `package.json`): o `scripts/dev-server.js` usa `process.loadEnvFile`. Em versões antigas, `npm start` falha com `TypeError: process.loadEnvFile is not a function`. Como atualizar: [README.md](README.md#rodar).
+
 ```bash
 cp .env.example .env          # preencha GROQ_API_KEY etc.
 npm run check:questoes        # valida data/questoes.json
