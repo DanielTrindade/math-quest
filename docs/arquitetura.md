@@ -64,6 +64,13 @@ O prompt de sistema fica em `api/feedback.js`. Entrada: enunciado, resposta do a
 - Só remove da fila o que a planilha confirmou (`{ ok: true }`).
 - Em caso de reenvio, a planilha pode receber linhas repetidas; use `UNIQUE` pela coluna `id` no painel.
 
+## Retomada da missão
+
+- `js/storage.js` guarda `missao`, `sessao`, `aluno`, `indice` e `pontos` em `localStorage` (`mathquest:missao`).
+- O `indice` avança no momento em que a resposta é registrada, para recarregar a página não duplicar linhas nem pontos.
+- Depois de um erro, a resposta fica em `pendente` até a explicação: ao continuar, o aluno volta para "Como você pensou?".
+- Ao abrir com uma missão em andamento, a tela oferece "Continuar" ou "Começar de novo". O estado é apagado no envio da avaliação final.
+
 ## Planilha e Apps Script
 
 1. Crie uma planilha "MathQuest — MVP".
