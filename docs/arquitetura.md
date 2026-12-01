@@ -96,6 +96,13 @@ O endpoint é público, mas sem o segredo ele não grava nem lê nada. O segredo
 - Leitura, usada pelo painel: `{ segredo, acao: "ler" }` devolve as abas `resposta` e `avaliacao` como objetos, sem linhas repetidas pelo `id`. É `POST` para o segredo não ir na URL.
 - Depois de mudar o `Code.gs`, publique uma **nova versão** da implantação (Implantar → Gerenciar implantações → editar → Nova versão); a URL continua a mesma.
 
+## Aba de métricas (`metricas`, #11)
+
+- Na planilha, menu **MathQuest → Atualizar métricas** (recarregue a planilha para o menu aparecer; na primeira vez o Google pede autorização). A aba é apagada e reescrita a cada atualização; ela não se atualiza sozinha.
+- Calcula H1, H2, H3, H4, H6 e as métricas extras de [escopo.md](escopo.md#hipóteses-e-critérios-de-decisão). A H5 vem da conversa com a Ana.
+- Só entram códigos `Axx`; linhas repetidas pelo `id` contam uma vez; em cada questão vale a primeira tentativa do aluno.
+- H3 compara só as habilidades em que o aluno respondeu o `calculo_direto` e o `cotidiano`.
+
 ## Painel da professora na aplicação (`painel.html`, em construção, #10)
 
 - `painel.html?exemplo` abre o painel com `data/painel-exemplo.json`, respostas fictícias de 9 alunos (3 por ano), com uma linha repetida de propósito para testar a remoção de duplicadas pelo `id`.
