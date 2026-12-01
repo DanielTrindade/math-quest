@@ -13,6 +13,7 @@ const state = {
   ficticio: false,
   ano: null,
   habilidade: "",
+  codigo: null,
 };
 
 function show(...nodes) {
@@ -97,6 +98,7 @@ async function fetchData(codigo) {
     showLogin(mensagens[res.status] || "O painel ainda não está disponível. Para ver com dados fictícios, abra painel.html?exemplo.");
     return;
   }
+  state.codigo = codigo;
   try {
     sessionStorage.setItem(CODE_KEY, codigo);
   } catch {
@@ -180,7 +182,7 @@ function render() {
   show(
     header(),
     rows.length === 0
-      ? el("p", { class: "painel__vazio" }, `Ainda não há respostas do ${state.ano}º ano.`)
+      ? emptyView()
       : el("div", { class: "painel__conteudo" },
         summary(rows),
         classView(rows, skills),
@@ -188,6 +190,30 @@ function render() {
         skillFilter(rows, skills),
         studentsView(rows, skills),
       ),
+  );
+}
+
+function studentsPerYear(ano) {
+  return new Set(state.respostas.filter((r) => r.ano === ano).map((r) => r.aluno)).size;
+}
+
+function emptyView() {
+  const comDados = Object.keys(state.missao.missoes_por_ano).filter((a) => studentsPerYear(a) > 0);
+  const semNada = comDados.length === 0;
+  return el("section", { class: "vazio" },
+    el("span", { class: "vazio__icone", "aria-hidden": "true" }, "📋"),
+    el("h2", {}, semNada ? "Ainda não há respostas" : `Ainda não há respostas do ${state.ano}º ano`),
+    semNada
+      ? el("p", {}, "As respostas aparecem aqui assim que os alunos começarem a missão, separadas por ano. Cada aluno entra com o código dele (A01, A02...) e escolhe o ano.")
+      : el("p", {}, `Já há respostas ${comDados.map((a) => `do ${a}º ano`).join(" e ")}.`),
+    el("div", { class: "vazio__acoes no-print" },
+      semNada ? null : comDados.map((a) => el("button", { class: "btn btn--chip", type: "button", onClick: () => {
+        state.ano = a;
+        render();
+      } }, `Ver o ${a}º ano`)),
+      semNada && state.codigo ? el("button", { class: "btn btn--primary btn--chip", type: "button", onClick: () => fetchData(state.codigo) }, "Atualizar") : null,
+      semNada && !EXEMPLO ? el("a", { class: "vazio__link", href: "painel.html?exemplo" }, "Ver um exemplo com dados fictícios") : null,
+    ),
   );
 }
 
@@ -201,7 +227,7 @@ function header() {
         const b = el("button", { class: "btn btn--chip", type: "button", "aria-pressed": String(a === state.ano), onClick: () => {
           state.ano = a;
           render();
-        } }, `${a}º ano`);
+        } }, `${a}º ano`, studentsPerYear(a) > 0 ? el("span", { class: "chip__n", "aria-label": `${studentsPerYear(a)} alunos` }, String(studentsPerYear(a))) : null);
         return b;
       }),
     ),
@@ -281,11 +307,11 @@ function skillFilter(rows, skills) {
       : el("table", { class: "tabela" },
         el("thead", {}, el("tr", {}, ["Aluno", "Questão", "Tipo de erro", "Como disse que pensou", "Certeza"].map((t) => el("th", {}, t)))),
         el("tbody", {}, erros.sort((a, b) => a.aluno.localeCompare(b.aluno)).map((r) => el("tr", {},
-          el("td", {}, r.aluno),
-          el("td", {}, `${r.questao_id} · ${r.contexto === "cotidiano" ? "cotidiano" : "cálculo direto"}`),
-          el("td", {}, descricao(r.erro_alternativa)),
-          el("td", {}, pensouTexto(r)),
-          el("td", {}, certezaTexto(r.certeza)),
+          el("td", { "data-rotulo": "Aluno" }, r.aluno),
+          el("td", { "data-rotulo": "Questão" }, `${r.questao_id} · ${r.contexto === "cotidiano" ? "cotidiano" : "cálculo direto"}`),
+          el("td", { "data-rotulo": "Tipo de erro" }, descricao(r.erro_alternativa)),
+          el("td", { "data-rotulo": "Como pensou" }, pensouTexto(r)),
+          el("td", { "data-rotulo": "Certeza" }, certezaTexto(r.certeza)),
         ))),
       ),
   );

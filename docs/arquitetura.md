@@ -117,6 +117,8 @@ O endpoint é público, mas sem o segredo ele não grava nem lê nada. O segredo
   - cartão por aluno: frase-resumo, barra por habilidade, erro mais frequente, erros com muita certeza e os pares em que acertou o cálculo direto e errou o cotidiano (H3).
 - A % de acerto conta só o que foi respondido: quem não fez a missão 2 não perde pontos por isso.
 - Barras em CSS, sem biblioteca. `@media print` esconde os controles para imprimir.
+- Os botões de ano mostram quantos alunos responderam. Sem respostas, o painel mostra um cartão com "Atualizar" e um link para o exemplo; se só outro ano tem dados, atalhos para ele.
+- No celular, a tabela do filtro vira um cartão por erro, com o rótulo acima de cada valor.
 
 ## Painel da professora (aba `painel`)
 
