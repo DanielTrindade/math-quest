@@ -173,7 +173,7 @@ Mudou um campo? Atualize `js/app.js`, `apps-script/Code.gs` e esta tabela **no m
 - **Mobile-first:** teste em largura de 360 px. Notebooks do projeto social são o plano B.
 - **Branches:** `feat/<issue>-descricao`, `fix/…`, `docs/…`. PR pequeno, uma issue por PR, referenciando `#n`.
 - **Commits:** mensagem no imperativo, em português (`adiciona tela de certeza`). Sem trailers de coautoria de IA.
-- **Sem menção a ferramentas de IA** em commits, nomes de branch, comentários de código, PRs, issues ou comentários no GitHub. Agentes de IA commitam com a identidade de quem está trabalhando. O uso de IA é registrado só em `docs/escopo.md` (seção 9).
+- **Sem menção a ferramentas de IA** em commits, nomes de branch, comentários de código, PRs, issues ou comentários no GitHub, nem rodapés do tipo "Generated with…" ou links de sessão. Agentes de IA commitam com a identidade de quem está trabalhando. O uso de IA é registrado só em `docs/escopo.md` (seção 9).
 
 ## 8. Regras de privacidade e ética (inegociáveis)
 
