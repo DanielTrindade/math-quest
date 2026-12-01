@@ -80,12 +80,18 @@ O prompt de sistema fica em `api/feedback.js`. Entrada: enunciado, resposta do a
 4. Implantar → Nova implantação → App da Web → Executar como **você**, acesso **qualquer pessoa**. Copie a URL para `SHEETS_WEBHOOK_URL`.
 5. Coloque o mesmo segredo em `SHEETS_SECRET` na Vercel.
 
-O endpoint é público, mas sem o segredo ele não grava nada. O segredo só existe na Vercel e nas propriedades do script.
+O endpoint é público, mas sem o segredo ele não grava nem lê nada. O segredo só existe na Vercel e nas propriedades do script.
+
+- Gravação: `{ segredo, eventos }`. As abas são criadas com formato de texto, porque o Sheets transformaria valores como `5-1` (id da missão) em data.
+- Leitura, usada pelo painel: `{ segredo, acao: "ler" }` devolve as abas `resposta` e `avaliacao` como objetos, sem linhas repetidas pelo `id`. É `POST` para o segredo não ir na URL.
+- Depois de mudar o `Code.gs`, publique uma **nova versão** da implantação (Implantar → Gerenciar implantações → editar → Nova versão); a URL continua a mesma.
 
 ## Painel da professora na aplicação (`painel.html`, em construção, #10)
 
 - `painel.html?exemplo` abre o painel com `data/painel-exemplo.json`, respostas fictícias de 9 alunos (3 por ano), com uma linha repetida de propósito para testar a remoção de duplicadas pelo `id`.
-- Sem `?exemplo`, o painel pede um código de acesso e busca os dados em `api/painel` (ainda não existe; depende da #2). O código fica só no `sessionStorage`; nenhuma resposta vai para o `localStorage`.
+- Sem `?exemplo`, o painel pede o código de acesso e chama `GET api/painel` com o cabeçalho `X-Painel-Codigo`. O código fica só no `sessionStorage`; nenhuma resposta vai para o `localStorage`.
+- `api/painel.js` compara o código com `PAINEL_CODIGO` (comparação em tempo constante), lê a planilha pela ação `ler` do Apps Script e devolve só os campos que o painel usa. O comentário livre da avaliação e o texto das explicações não saem do servidor. Respostas: 401 código errado, 503 sem `PAINEL_CODIGO` ou sem planilha, 502 planilha fora do ar; sempre `Cache-Control: no-store`.
+- Não há limite de tentativas do código: use um código longo, que não dê para adivinhar.
 - Tudo é calculado no navegador a partir das linhas das abas `resposta` e `avaliacao`, mais `data/questoes.json` e `data/tipos-erro.json`:
   - resumo do ano: alunos, % de acerto, % de acertos com dúvida e quantos fizeram a missão 2;
   - turma por habilidade: barra com acerto com certeza, acerto inseguro e erro;
