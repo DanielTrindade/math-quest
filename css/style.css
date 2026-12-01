@@ -198,9 +198,10 @@ p {
 }
 
 .faces .btn {
+  min-width: 0;
   font-size: 2rem;
   text-align: center;
-  padding: 8px;
+  padding: 8px 0;
 }
 
 .faces .btn[aria-pressed="true"],
