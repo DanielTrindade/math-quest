@@ -97,6 +97,8 @@ npm start                     # site + funções em http://localhost:3000
 
 Sem `GROQ_API_KEY` ou `SHEETS_WEBHOOK_URL`, a missão roda até o fim: o feedback cai na explicação de reserva e os registros ficam na fila do navegador. Isso é esperado.
 
+Para testar ou demonstrar sem registrar nada na planilha, abra com `?demo` na URL.
+
 Para testar no celular na mesma rede Wi-Fi, abra `http://<ip-do-computador>:3000`.
 
 Variáveis de ambiente (nunca commitar valores):
