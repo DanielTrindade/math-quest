@@ -136,6 +136,8 @@ Questões de geometria e gráficos podem ter uma figura em `data/figuras/qNN.svg
 
 Cada alternativa errada corresponde a um tipo de erro, e o "Como você pensou?" oferece as mesmas causas em linguagem de aluno. Assim é possível comparar o que o aluno **marcou** (`erro_alternativa`) com o que ele **disse que pensou** (`como_pensou`).
 
+O painel da professora mostra a descrição de cada tipo a partir de `data/tipos-erro.json`. Criou um tipo novo? Descreva-o lá também; o `npm run check:questoes` cobra.
+
 | Tipo | Significado | Questões |
 |---|---|---|
 | `soma_numerador_denominador` | soma "em cima com em cima, embaixo com embaixo" (exemplo da Ana) | q1, q2, q47, q48 |

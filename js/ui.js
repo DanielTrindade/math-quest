@@ -1,6 +1,7 @@
 const app = document.getElementById("app");
 const progressFill = document.getElementById("progress-fill");
-const progressBar = progressFill.parentElement;
+// O painel da professora também importa este módulo e não tem barra de progresso.
+const progressBar = progressFill?.parentElement;
 const scoreEl = document.getElementById("score");
 
 export function el(tag, props = {}, ...children) {

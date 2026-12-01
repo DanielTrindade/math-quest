@@ -59,14 +59,20 @@ Limites do Groq: a sessão gera no máximo ~80 chamadas à IA em 40 minutos; o l
 ## 4. Estrutura de pastas
 
 ```
-index.html              página única
+index.html              página da missão
+painel.html             painel da professora (em construção, #10)
 css/style.css           estilo (tokens no :root)
+css/painel.css          estilo do painel
 js/app.js               fluxo da missão (telas e estado)
+js/painel.js            painel: turma por habilidade, erros, filtro e cartão por aluno
 js/ui.js                helpers de DOM (el, render, button, options, progresso, pontos)
 js/api.js               chamada de feedback e fila de registros
 js/storage.js           progresso da missão no localStorage (retomada)
 js/id.js                geração de ids (funciona também fora de HTTPS)
 data/questoes.json      missão, questões, tipos de erro e explicações de reserva
+data/tipos-erro.json    descrição de cada tipo de erro em linguagem de professor
+data/painel-exemplo.json  respostas fictícias para desenvolver o painel
+data/figuras/           figuras SVG das questões
 api/feedback.js         função Vercel → Groq
 api/registro.js         função Vercel → Apps Script
 apps-script/Code.gs     recebe eventos e grava na planilha
@@ -138,6 +144,7 @@ Regras (checadas por `npm run check:questoes`):
 - `como_pensou` sempre tem a opção `chute`;
 - todo `erro` de `como_pensou` tem `explicacao_reserva`;
 - toda questão tem `explicacao_acerto`;
+- todo tipo de erro usado tem descrição em `data/tipos-erro.json`;
 - toda questão está em exatamente uma missão, e as missões só citam questões que existem;
 - as duas questões de uma habilidade ficam na mesma missão (senão a H3 não pode ser medida);
 - se tem `figura`, o arquivo existe e `figura_descricao` não é vazia.

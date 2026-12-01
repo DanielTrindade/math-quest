@@ -82,6 +82,19 @@ O prompt de sistema fica em `api/feedback.js`. Entrada: enunciado, resposta do a
 
 O endpoint é público, mas sem o segredo ele não grava nada. O segredo só existe na Vercel e nas propriedades do script.
 
+## Painel da professora na aplicação (`painel.html`, em construção, #10)
+
+- `painel.html?exemplo` abre o painel com `data/painel-exemplo.json`, respostas fictícias de 9 alunos (3 por ano), com uma linha repetida de propósito para testar a remoção de duplicadas pelo `id`.
+- Sem `?exemplo`, o painel pede um código de acesso e busca os dados em `api/painel` (ainda não existe; depende da #2). O código fica só no `sessionStorage`; nenhuma resposta vai para o `localStorage`.
+- Tudo é calculado no navegador a partir das linhas das abas `resposta` e `avaliacao`, mais `data/questoes.json` e `data/tipos-erro.json`:
+  - resumo do ano: alunos, % de acerto, % de acertos com dúvida e quantos fizeram a missão 2;
+  - turma por habilidade: barra com acerto com certeza, acerto inseguro e erro;
+  - os 5 tipos de erro mais marcados (`erro_alternativa`);
+  - filtro "quem precisa de ajuda em...": quem errou a habilidade, o tipo de erro, como disse que pensou e a certeza;
+  - cartão por aluno: frase-resumo, barra por habilidade, erro mais frequente, erros com muita certeza e os pares em que acertou o cálculo direto e errou o cotidiano (H3).
+- A % de acerto conta só o que foi respondido: quem não fez a missão 2 não perde pontos por isso.
+- Barras em CSS, sem biblioteca. `@media print` esconde os controles para imprimir.
+
 ## Painel da professora (aba `painel`)
 
 Feito com fórmulas sobre a aba `resposta`, sem código. Por aluno:
