@@ -90,7 +90,11 @@ async function fetchData(codigo) {
   }
   if (!res.ok) {
     forgetCode();
-    showLogin("O painel ainda não está ligado à planilha. Para ver com dados fictícios, abra painel.html?exemplo.");
+    const mensagens = {
+      503: "O painel ainda não está configurado no servidor (código de acesso ou planilha). Para ver com dados fictícios, abra painel.html?exemplo.",
+      502: "Não foi possível ler a planilha agora. Tente de novo em instantes.",
+    };
+    showLogin(mensagens[res.status] || "O painel ainda não está disponível. Para ver com dados fictícios, abra painel.html?exemplo.");
     return;
   }
   try {

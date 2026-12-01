@@ -75,6 +75,7 @@ data/painel-exemplo.json  respostas fictícias para desenvolver o painel
 data/figuras/           figuras SVG das questões
 api/feedback.js         função Vercel → Groq
 api/registro.js         função Vercel → Apps Script
+api/painel.js           função Vercel: confere o código de acesso e lê a planilha para o painel
 apps-script/Code.gs     recebe eventos e grava na planilha
 scripts/validar-questoes.js   validação do JSON de questões
 scripts/dev-server.js   servidor local (npm start)
@@ -105,6 +106,7 @@ Variáveis de ambiente (nunca commitar valores):
 | `GROQ_MODEL` | opcional; padrão `openai/gpt-oss-120b` (alternativa mais rápida: `openai/gpt-oss-20b`) |
 | `SHEETS_WEBHOOK_URL` | URL do deploy "App da Web" do Apps Script |
 | `SHEETS_SECRET` | segredo compartilhado; igual à propriedade `SHEETS_SECRET` do Apps Script |
+| `PAINEL_CODIGO` | código que a professora digita para abrir o painel; sem ele, `api/painel` responde 503 |
 
 ## 6. Modelo de dados
 
