@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 const CONTEXTOS = new Set(["calculo_direto", "cotidiano", "reconhecer_operacao"]);
 const { missao, questoes } = JSON.parse(readFileSync(new URL("../data/questoes.json", import.meta.url), "utf8"));
 const problemas = [];
+const tiposErro = JSON.parse(readFileSync(new URL("../data/tipos-erro.json", import.meta.url), "utf8"));
 const ids = new Set();
 
 if (!missao?.id || !Array.isArray(missao.certeza) || missao.certeza.length === 0) {
@@ -33,6 +34,7 @@ for (const q of questoes) {
     else if (!errosPensou.has(a.erro)) problemas.push(`${onde}: erro ${a.erro} da alternativa ${a.id} não aparece em como_pensou`);
   }
   for (const erro of errosPensou) {
+    if (!tiposErro[erro]) problemas.push(`${onde}: tipo de erro ${erro} sem descrição em data/tipos-erro.json`);
     if (!q.explicacao_reserva?.[erro]) problemas.push(`${onde}: falta explicacao_reserva para ${erro}`);
   }
 }

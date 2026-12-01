@@ -92,6 +92,7 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Código da retomada da missão (#7) | equipe (pendente) |
 | 30/11/2026 | Claude | Código do selo de envio das respostas (#23) | equipe (pendente) |
 | 30/11/2026 | Claude | Rascunho das questões q9 a q18 (EF06MA07, EF06MA11, EF07MA10, EF07MA04, EF07MA02), das explicações de reserva e de acerto, e código da escolha do ano | equipe (pendente: Ana revisar questões e explicações) |
+| 01/12/2026 | Claude | Tela do painel da professora com dados fictícios (#10) e descrições dos tipos de erro | equipe (pendente) |
 | 30/11/2026 | Claude | Rascunho das questões q47 a q60 do 7º ano (EF07MA12, EF07MA01, EF07MA17, EF07MA18, EF07MA35, EF07MA24, EF07MA32), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
 | 30/11/2026 | Claude | Rascunho das questões q33 a q46 do 6º ano (EF06MA08, EF06MA09, EF06MA13, EF06MA05, EF06MA24, EF06MA19, EF06MA32), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
 | 30/11/2026 | Claude | Rascunho das questões q19 a q32 do 5º ano (EF05MA04, EF05MA06, EF05MA11, EF05MA12, EF05MA19, EF05MA17, EF05MA24), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
