@@ -152,6 +152,11 @@ p {
   cursor: not-allowed;
 }
 
+.btn--listen {
+  width: auto;
+  align-self: flex-start;
+}
+
 .input {
   font: inherit;
   font-size: 1.2rem;

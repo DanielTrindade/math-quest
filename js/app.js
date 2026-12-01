@@ -1,6 +1,7 @@
 import { el, render, button, options, setProgress, setScore, shuffle } from "./ui.js";
 import { requestFeedback, record, flushQueue, DEMO } from "./api.js";
 import { newId } from "./id.js";
+import { speakButton } from "./speech.js";
 import { loadProgress, saveProgress, clearProgress } from "./storage.js";
 
 const ALUNO_PATTERN = /^A\d{2}$/;
@@ -133,6 +134,13 @@ function sendAnswer() {
   persist();
 }
 
+function listenToExplanation(texto) {
+  return speakButton(texto, () => {
+    state.aguardando.ouviu = true;
+    persist();
+  });
+}
+
 function helpfulQuestion() {
   const opcoes = el("div", { class: "faces", role: "group", "aria-labelledby": "ajudou-label" },
     [["👍", "sim", "Sim, ajudou"], ["👎", "nao", "Não ajudou"]].map(([icone, valor, rotulo]) => {
@@ -206,15 +214,17 @@ function currentQuestion() {
 
 function showQuestion() {
   const q = currentQuestion();
+  let ouviu = false;
   render(
     el("span", { class: "tag" }, `${state.etapa.titulo} · Desafio ${state.indice + 1} de ${state.questoes.length}`),
     el("h2", {}, q.enunciado),
+    speakButton(q.enunciado, () => { ouviu = true; }),
     q.figura ? el("img", { class: "figura", src: q.figura, alt: q.figura_descricao }) : null,
-    options(shuffle(q.alternativas), (alt) => answer(q, alt)),
+    options(shuffle(q.alternativas), (alt) => answer(q, alt, ouviu)),
   );
 }
 
-function answer(q, alternativa) {
+function answer(q, alternativa, ouviu) {
   const base = {
     sessao: state.sessao,
     aluno: state.aluno,
@@ -226,6 +236,7 @@ function answer(q, alternativa) {
     alternativa_id: alternativa.id,
     correta: Boolean(alternativa.correta),
     erro_alternativa: alternativa.erro || "",
+    ouviu: ouviu || "",
   };
   showCertainty(q, alternativa, base);
 }
@@ -265,6 +276,7 @@ function showCorrect(q, acertoInseguro) {
     el("div", { class: "feedback feedback--ok" }, el("h2", {}, "Você acertou! 🎉"), pontos),
     el("h2", {}, "Ficou em dúvida? Veja por que está certo:"),
     el("p", {}, q.explicacao_acerto),
+    listenToExplanation(q.explicacao_acerto),
     helpfulQuestion(),
     button("Continuar", next, "primary"),
   );
@@ -303,6 +315,7 @@ async function showFeedback(q, alternativa, base) {
       el("p", {}, textoIA || reserva),
       el("p", {}, `Resposta certa: ${correta.texto}`),
     ),
+    listenToExplanation(`${textoIA || reserva} Resposta certa: ${correta.texto}`),
     helpfulQuestion(),
     button("Continuar", next, "primary"),
   );

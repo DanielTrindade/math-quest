@@ -3,7 +3,7 @@ const COLUNAS = {
   resposta: [
     "id", "registrado_em", "sessao", "aluno", "questao_id", "habilidade", "contexto",
     "alternativa_id", "correta", "erro_alternativa", "como_pensou", "certeza", "acerto_inseguro",
-    "feedback_fonte", "feedback_texto", "ano", "missao", "explicacao_ajudou",
+    "feedback_fonte", "feedback_texto", "ano", "missao", "explicacao_ajudou", "ouviu",
   ],
   avaliacao: ["id", "registrado_em", "sessao", "aluno", "pontos", "nota", "outra_missao", "comentario", "ano", "missao"],
 };

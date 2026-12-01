@@ -23,6 +23,7 @@ Detalhes: [docs/escopo.md](docs/escopo.md) (o que é e o que não é, hipóteses
 - Acertou com dúvida (acerto inseguro, possível chute): mostra por que a resposta está certa (`explicacao_acerto`). Vale os mesmos pontos, para o aluno não aprender a mentir a certeza.
 - Errou: "Como você pensou?" → explicação curta gerada pelo Groq, com **explicação de reserva** revisada pela Ana quando a IA falhar.
 - Abaixo de toda explicação: "Essa explicação te ajudou?" (👍/👎, opcional). A resposta é registrada no "Continuar".
+- Botão "Ouvir" no enunciado e nas explicações (voz do navegador; some se não houver voz em português).
 - Pontos simples, barra de progresso e uma avaliação final (carinhas, "quer outra missão?", comentário).
 - Registro de cada resposta numa planilha Google, que é a base das métricas e do painel da professora.
 
@@ -71,6 +72,7 @@ js/api.js               chamada de feedback e fila de registros
 js/storage.js           progresso da missão no localStorage (retomada)
 js/id.js                geração de ids (funciona também fora de HTTPS)
 icons/, manifest.webmanifest   ícone e "Adicionar à tela inicial"
+js/speech.js            leitura em voz alta
 data/questoes.json      missão, questões, tipos de erro e explicações de reserva
 data/tipos-erro.json    descrição de cada tipo de erro em linguagem de professor
 data/painel-exemplo.json  respostas fictícias para desenvolver o painel
@@ -162,7 +164,7 @@ Os tipos de erro estão descritos em [docs/questoes.md](docs/questoes.md).
 | tipo | campos |
 |---|---|
 | `inicio` | id, registrado_em, sessao, aluno, missao (id da missão, ex.: `6-1`), ano |
-| `resposta` | id, registrado_em, sessao, aluno, questao_id, habilidade, contexto, alternativa_id, correta, erro_alternativa, como_pensou, certeza, acerto_inseguro, feedback_fonte (`ia`/`reserva`), feedback_texto, ano, missao, explicacao_ajudou (`sim`/`nao`/vazio) |
+| `resposta` | id, registrado_em, sessao, aluno, questao_id, habilidade, contexto, alternativa_id, correta, erro_alternativa, como_pensou, certeza, acerto_inseguro, feedback_fonte (`ia`/`reserva`), feedback_texto, ano, missao, explicacao_ajudou (`sim`/`nao`/vazio), ouviu (`true`/vazio) |
 | `avaliacao` | id, registrado_em, sessao, aluno, pontos, nota (1–5), outra_missao, comentario, ano, missao |
 
 Mudou um campo? Atualize `js/app.js`, `apps-script/Code.gs` e esta tabela **no mesmo PR**. Campo novo entra no fim da lista de colunas, para não desalinhar abas que já existem na planilha.

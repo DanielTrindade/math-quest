@@ -16,6 +16,7 @@ export function el(tag, props = {}, ...children) {
 }
 
 export function render(...nodes) {
+  window.speechSynthesis?.cancel();
   app.replaceChildren(...nodes.filter((n) => n !== null && n !== undefined));
   const target = app.querySelector("input") || app.querySelector("h1, h2");
   if (target) {
