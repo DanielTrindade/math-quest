@@ -8,6 +8,7 @@ Protótipo web que testa se perguntar **"Como você pensou?"** depois de um erro
 - Questões e tipos de erro: [docs/questoes.md](docs/questoes.md)
 - Visual: [docs/design.md](docs/design.md)
 - Backlog: [docs/issues.md](docs/issues.md)
+- Dependências entre as issues: [docs/dependencias.md](docs/dependencias.md)
 
 ## Rodar
 
