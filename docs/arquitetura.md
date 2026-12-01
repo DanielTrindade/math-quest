@@ -39,7 +39,7 @@ A conta usa o **plano gratuito** do Groq (sem cartão). Limites do plano gratuit
 
 O próprio Groq diz que a tabela é um resumo e pode ter exceções; o valor que vale para a conta está em console.groq.com → Settings → Limits. Se for diferente, corrija aqui.
 
-Em 29/11/2026 os modelos Llama não estavam mais disponíveis na conta; a lista atual sai de `GET https://api.groq.com/openai/v1/models`. Nos testes, o `gpt-oss-120b` respondeu em ~0,8 s e o `gpt-oss-20b` em ~0,5 s, ambos com ~75 tokens de saída.
+Em 29/11/2026 os modelos Llama não estavam mais disponíveis na conta; a lista atual sai de `GET https://api.groq.com/openai/v1/models`. No teste em lote de 01/12/2026 (30 casos por modelo), a mediana foi de 0,54 s no `gpt-oss-120b` e 0,45 s no `gpt-oss-20b`, com máximo abaixo de 1 s; a revisão das respostas está em [teste-feedback.md](teste-feedback.md).
 
 Os modelos `gpt-oss` raciocinam antes de responder: `api/feedback.js` envia `reasoning_effort: "low"` e `include_reasoning: false` e usa `max_completion_tokens: 600`, para o raciocínio não consumir o espaço da resposta.
 
