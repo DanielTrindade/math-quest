@@ -83,6 +83,7 @@ api/painel.js           função Vercel: confere o código de acesso e lê a pla
 apps-script/Code.gs     recebe eventos e grava na planilha
 scripts/validar-questoes.js   validação do JSON de questões
 scripts/dev-server.js   servidor local (npm start)
+scripts/testar-feedback.js   teste do feedback da IA em lote (npm run teste:feedback)
 .github/workflows/checks.yml  checks dos PRs: questões e sintaxe do JS
 docs/                   escopo, arquitetura, questões, habilidades BNCC, design, issues, dependências
 ```

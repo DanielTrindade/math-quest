@@ -53,6 +53,15 @@ Para esse volume, basta:
 
 Se a latência do 120B incomodar na sessão, troque `GROQ_MODEL` para `openai/gpt-oss-20b`, sem mudar código.
 
+### Teste em lote
+
+```bash
+npm run teste:feedback                        # os dois modelos
+npm run teste:feedback -- openai/gpt-oss-20b  # só um
+```
+
+Roda `api/feedback.js` com a `GROQ_API_KEY` do `.env` em um caso por habilidade (30 casos por modelo, ~1,5 min cada, com pausa de 2,5 s para não passar do limite por minuto). Gera `docs/teste-feedback.md` com latência mediana e máxima por modelo e o texto de cada resposta, marcando automaticamente mais de 3 frases, markdown e emoji. A contradição com a explicação de reserva e erros de matemática são conferidos por uma pessoa, na coluna "Revisão".
+
 ## Prompt
 
 O prompt de sistema fica em `api/feedback.js`. Entrada: enunciado, resposta do aluno, resposta correta, raciocínio escolhido, certeza e explicação de referência. Saída: até 3 frases, sem markdown. Só entram textos do JSON, nunca texto livre do aluno; isso elimina injeção de prompt e vazamento de dado pessoal.
