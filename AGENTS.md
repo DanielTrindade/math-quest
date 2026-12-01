@@ -69,6 +69,7 @@ js/ui.js                helpers de DOM (el, render, button, options, progresso, 
 js/api.js               chamada de feedback e fila de registros
 js/storage.js           progresso da missão no localStorage (retomada)
 js/id.js                geração de ids (funciona também fora de HTTPS)
+icons/, manifest.webmanifest   ícone e "Adicionar à tela inicial"
 data/questoes.json      missão, questões, tipos de erro e explicações de reserva
 data/tipos-erro.json    descrição de cada tipo de erro em linguagem de professor
 data/painel-exemplo.json  respostas fictícias para desenvolver o painel
