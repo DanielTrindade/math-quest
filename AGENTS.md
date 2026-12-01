@@ -56,7 +56,7 @@ Celular do aluno ──► index.html + js/ + data/questoes.json   (Vercel, est�
                └─ sem internet? fila no localStorage, reenvia depois
 ```
 
-Limites do Groq: a sessão gera no máximo ~80 chamadas à IA em 40 minutos; o limite é por organização e por modelo (ordem de 30 req/min). A estratégia é: 1 nova tentativa em caso de 429, timeout de 10 s no cliente e explicação de reserva. Detalhes e números em [docs/arquitetura.md](docs/arquitetura.md).
+Limites do Groq (plano gratuito): a sessão gera ~100 chamadas à IA (no pior caso 200) com pico de ~10 por minuto; o limite é por organização e por modelo (30 req/min, 8.000 tokens/min, 1.000 req/dia, 200.000 tokens/dia). A estratégia é: 1 nova tentativa em caso de 429, timeout de 10 s no cliente e explicação de reserva. Detalhes e números em [docs/arquitetura.md](docs/arquitetura.md).
 
 ## 4. Estrutura de pastas
 
