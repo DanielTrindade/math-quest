@@ -65,11 +65,17 @@ function showLogin(mensagem = "") {
   input.addEventListener("keydown", (e) => e.key === "Enter" && entrar());
   show(
     el("section", { class: "painel__login" },
+      el("span", { class: "painel__login-icone", "aria-hidden": "true" }, "🔒"),
       el("h1", {}, "Painel da professora"),
+      el("p", { class: "painel__login-texto" }, "Digite o código de acesso que a equipe do MathQuest passou para você."),
       el("label", { for: "codigo", class: "tag" }, "Código de acesso"),
       input,
       erro,
       el("button", { class: "btn btn--primary", type: "button", onClick: entrar }, "Entrar"),
+      el("p", { class: "painel__login-nota" },
+        "Os alunos aparecem só pelo código (A01, A02...). Quer conhecer o painel antes? ",
+        el("a", { href: "painel.html?exemplo" }, "Veja um exemplo com dados fictícios"),
+        "."),
     ),
   );
   input.focus();

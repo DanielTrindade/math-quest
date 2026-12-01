@@ -18,14 +18,64 @@
 }
 
 .painel__login {
-  max-width: 420px;
+  width: 100%;
+  max-width: 440px;
+  margin: 6vh auto 0;
+  padding: 32px 24px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgba(43, 45, 66, 0.06);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
+.painel__login h1 {
+  text-align: center;
+}
+
+.painel__login-icone {
+  align-self: center;
+  font-size: 1.8rem;
+  line-height: 1;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--success-bg);
+}
+
+.painel__login-texto {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.painel__login-nota {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 4px;
+}
+
+.painel__login-nota a {
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
 .painel__login .input {
   text-transform: none;
+  border-color: var(--line);
+}
+
+.painel__login .input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--ink);
 }
 
 .painel__erro {
