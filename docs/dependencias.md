@@ -6,7 +6,7 @@ Atualizado em **01/12/2026**, depois do merge do PR #34. Fechadas: #5, #7, #10, 
 
 ## Prioridade até a entrega (03/12)
 
-O que trava o trabalho do uriel460 hoje não é código dele: são #1, #2 e #3 (DanielTrindade) e #11 (sem responsável). O painel (#10) está pronto, mas só funciona com dados reais depois que o `Code.gs` com `doGet` estiver publicado (#2) e o `PAINEL_CODIGO` estiver na Vercel (#1). A #17 precisa da chave do Groq na Vercel (#3) e da aba `resumo` na planilha (#2). A #20 precisa da coluna nova na planilha (#2) e da aba `metricas` (#11).
+O que trava o trabalho do uriel460 hoje não é código dele: são #1, #2 e #3 (DanielTrindade). O painel (#10) está pronto, mas só funciona com dados reais depois que o `Code.gs` com `doGet` estiver publicado (#2) e o `PAINEL_CODIGO` estiver na Vercel (#1). A #17 precisa da chave do Groq na Vercel (#3) e da aba `resumo` na planilha (#2). A #20 precisa da coluna nova na planilha (#2) e da aba `metricas` (#11).
 
 | Ordem | Issue | Responsável | Destrava |
 |---|---|---|---|
@@ -15,7 +15,7 @@ O que trava o trabalho do uriel460 hoje não é código dele: são #1, #2 e #3 (
 | 2 | #22 Página de revisão para a Ana | uriel460 | #4, que é bloqueante e depende da agenda da Ana |
 | 3 | #3 Groq (chave nova na Vercel) | DanielTrindade | #14, #17 |
 | 3 | #4 Revisão com a Ana · #12 Autorização | sem responsável | #13, #14 |
-| 4 | #11 Aba de métricas | sem responsável (sugestão: uriel460, que já conhece os dados do painel) | #15, #20, #18 |
+| 4 | #11 Aba de métricas | uriel460 | #15, #20, #18 |
 | depois | #17, #20 | uriel460 | — |
 
 A #22 saiu das melhorias opcionais: é o jeito mais rápido de destravar a #4, que está no caminho crítico.
@@ -48,7 +48,7 @@ flowchart LR
   I8["#8 Teste sem internet<br/>Cristiano1711"]:::cristiano
   I9["#9 Acabamento visual<br/>Cristiano1711"]:::cristiano
   I10["#10 Painel da professora<br/>fechada · uriel460"]:::closed
-  I11["#11 Aba de métricas<br/>sem responsável"]:::none
+  I11["#11 Aba de métricas<br/>uriel460"]:::uriel
   I12["#12 Autorização e cartões<br/>🔒 bloqueante · sem responsável"]:::none
   I13["#13 Roteiro e piloto<br/>sem responsável"]:::none
   I14["#14 Aplicar a sessão<br/>sem responsável"]:::none
