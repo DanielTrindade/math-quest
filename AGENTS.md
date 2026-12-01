@@ -79,7 +79,7 @@ api/painel.js           função Vercel: confere o código de acesso e lê a pla
 apps-script/Code.gs     recebe eventos e grava na planilha
 scripts/validar-questoes.js   validação do JSON de questões
 scripts/dev-server.js   servidor local (npm start)
-docs/                   escopo, arquitetura, questões, habilidades BNCC, design, issues
+docs/                   escopo, arquitetura, questões, habilidades BNCC, design, issues, dependências
 ```
 
 ## 5. Como rodar
