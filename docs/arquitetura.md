@@ -30,20 +30,31 @@
 
 ## Groq: limites
 
-Limites do plano gratuito (valores de referência; os reais aparecem em console.groq.com → Settings → Limits):
+A conta usa o **plano gratuito** do Groq (sem cartão). Limites do plano gratuito, segundo a tabela de [rate limits do Groq](https://console.groq.com/docs/rate-limits), conferida em 01/12/2026:
 
-| Modelo | Req/min | Req/dia | Tokens/min |
-|---|---|---|---|
-| `openai/gpt-oss-120b` (padrão) | ver console | ver console | ver console |
-| `openai/gpt-oss-20b` (alternativa) | ver console | ver console | ver console |
+| Modelo | Req/min | Req/dia | Tokens/min | Tokens/dia |
+|---|---|---|---|---|
+| `openai/gpt-oss-120b` (padrão) | 30 | 1.000 | 8.000 | 200.000 |
+| `openai/gpt-oss-20b` (alternativa) | 30 | 1.000 | 8.000 | 200.000 |
+
+O próprio Groq diz que a tabela é um resumo e pode ter exceções; o valor que vale para a conta está em console.groq.com → Settings → Limits. Se for diferente, corrija aqui.
 
 Em 29/11/2026 os modelos Llama não estavam mais disponíveis na conta; a lista atual sai de `GET https://api.groq.com/openai/v1/models`. Nos testes, o `gpt-oss-120b` respondeu em ~0,8 s e o `gpt-oss-20b` em ~0,5 s, ambos com ~75 tokens de saída.
 
 Os modelos `gpt-oss` raciocinam antes de responder: `api/feedback.js` envia `reasoning_effort: "low"` e `include_reasoning: false` e usa `max_completion_tokens: 600`, para o raciocínio não consumir o espaço da resposta.
 
-Os limites valem **por organização e por modelo**, não por usuário. A resposta do Groq traz cabeçalhos `x-ratelimit-*` e, no 429, `retry-after`.
+Os limites valem **por organização e por modelo**, não por usuário nem por chave: criar outra chave não aumenta o limite, mas o `gpt-oss-120b` e o `gpt-oss-20b` têm cotas separadas. A resposta do Groq traz cabeçalhos `x-ratelimit-*` e, no 429, `retry-after`.
 
-**Carga esperada:** 10 alunos × no máximo 8 erros = 80 chamadas em ~40 min, com picos de talvez 10 chamadas no mesmo minuto. Cada chamada usa ~400 tokens, o que dá menos de 4.000 tokens/min no pior pico.
+**Carga esperada:** cada aluno responde até 20 questões (duas missões de 10) e só os erros chamam a IA. Com 10 alunos errando metade, são ~100 chamadas na sessão; no pior caso, 200. Com uma resposta a cada ~30 s por aluno, o pico é de ~10 chamadas por minuto. Cada chamada usa ~400 tokens (prompt, raciocínio curto e resposta), o que dá:
+
+| Limite | Uso no pico ou na sessão | Folga |
+|---|---|---|
+| 30 req/min | ~10 req/min | 3× |
+| 8.000 tokens/min | ~4.000 tokens/min | 2× |
+| 1.000 req/dia | 100 a 200 | 5× |
+| 200.000 tokens/dia | 40.000 a 80.000 | 2,5× |
+
+O limite mais apertado é o de **tokens por minuto**: se o raciocínio do modelo ficar mais longo que o esperado, ele estoura antes do de requisições. Os tokens/dia também contam o teste em lote (`npm run teste:feedback`, ~12.000 tokens por modelo) e os testes manuais; evite rodar o teste em lote no dia da sessão.
 
 Para esse volume, basta:
 
@@ -51,7 +62,7 @@ Para esse volume, basta:
 2. o cliente desiste em 10 s (`js/api.js`);
 3. qualquer falha mostra a `explicacao_reserva`, e o evento registra `feedback_fonte: "reserva"`.
 
-Se a latência do 120B incomodar na sessão, troque `GROQ_MODEL` para `openai/gpt-oss-20b`, sem mudar código.
+Se a latência do 120B incomodar ou aparecerem muitos 429 na sessão, troque `GROQ_MODEL` para `openai/gpt-oss-20b` na Vercel e faça um novo deploy, sem mudar código. Como as cotas são por modelo, o 20B começa com o limite zerado.
 
 ### Teste em lote
 
