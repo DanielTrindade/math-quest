@@ -83,6 +83,7 @@ api/painel.js           função Vercel: confere o código de acesso e lê a pla
 apps-script/Code.gs     recebe eventos e grava na planilha
 scripts/validar-questoes.js   validação do JSON de questões
 scripts/dev-server.js   servidor local (npm start)
+.github/workflows/checks.yml  checks dos PRs: questões e sintaxe do JS
 docs/                   escopo, arquitetura, questões, habilidades BNCC, design, issues, dependências
 ```
 
@@ -97,6 +98,8 @@ npm start                     # site + funções em http://localhost:3000
 ```
 
 `npm start` roda `scripts/dev-server.js`: um servidor Node sem dependências que serve os arquivos estáticos, executa `api/*.js` com a mesma assinatura da Vercel e lê o `.env`. Não use `vercel dev`: no Windows ele falha com `EPERM ... symlink` sem o Modo de Desenvolvedor. A Vercel é usada só para o deploy.
+
+Todo PR roda `.github/workflows/checks.yml`: `npm run check:questoes` e `node --check` em `js/`, `api/` e `scripts/`. PR com check vermelho não entra na `main`.
 
 Sem `GROQ_API_KEY` ou `SHEETS_WEBHOOK_URL`, a missão roda até o fim: o feedback cai na explicação de reserva e os registros ficam na fila do navegador. Isso é esperado.
 
