@@ -68,7 +68,8 @@ O prompt de sistema fica em `api/feedback.js`. Entrada: enunciado, resposta do a
 ## Retomada da missão
 
 - `js/storage.js` guarda `missao`, `sessao`, `aluno`, `ano`, `etapa` (id da missão do ano, ex.: `6-2`), `indice` e `pontos` em `localStorage` (`mathquest:missao`).
-- O `indice` avança no momento em que a resposta é registrada, para recarregar a página não duplicar linhas nem pontos.
+- O `indice` avança assim que a resposta é fechada, para recarregar a página não duplicar linhas nem pontos.
+- Quando há explicação na tela, o evento `resposta` fica em `aguardando` até o "Continuar", para levar `explicacao_ajudou`. Recarregar nesse ponto registra o evento na abertura. Se a aba for fechada ali e nunca reaberta, a resposta não chega à planilha.
 - Depois de um erro, a resposta fica em `pendente` até a explicação: ao continuar, o aluno volta para "Como você pensou?".
 - Ao abrir com uma missão em andamento, a tela oferece "Continuar" ou "Começar de novo". O estado é apagado no envio da avaliação final. Quem escolhe fazer a missão 2 já fica salvo nela, então recarregar não volta para a avaliação da missão 1.
 

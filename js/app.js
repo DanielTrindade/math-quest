@@ -23,6 +23,7 @@ const state = {
   ano: null,
   indice: 0,
   pontos: 0,
+  aguardando: null,
 };
 
 async function init() {
@@ -36,6 +37,12 @@ async function init() {
   state.porId = new Map(data.questoes.map((q) => [q.id, q]));
   flushQueue();
   const saved = loadProgress(state.missao.id);
+  // Recarregou na explicação: a resposta ainda não foi registrada.
+  if (saved?.aguardando) {
+    record(saved.aguardando);
+    delete saved.aguardando;
+    saveProgress(saved);
+  }
   // Progresso salvo antes das missões por ano não tem "etapa" e não dá para retomar.
   if (saved && useStage(saved.ano, saved.etapa)) {
     showResume(saved);
@@ -79,6 +86,7 @@ function persist(pendente) {
     indice: state.indice,
     pontos: state.pontos,
     pendente,
+    aguardando: state.aguardando,
   });
 }
 
@@ -108,11 +116,36 @@ function resume({ sessao, aluno, indice, pontos, pendente }) {
   showHowYouThought(q, alternativa, pendente);
 }
 
-// O índice avança junto com o registro: recarregar na explicação não repete a questão nem os pontos.
-function complete(resposta) {
-  record({ tipo: "resposta", ...resposta });
+// O índice avança já aqui: recarregar na explicação não repete a questão nem os pontos.
+// Com explicação na tela, o registro espera o "Continuar" para levar a opinião do aluno sobre ela.
+function complete(resposta, comExplicacao) {
+  const evento = { tipo: "resposta", registrado_em: new Date().toISOString(), explicacao_ajudou: "", ...resposta };
   state.indice += 1;
+  if (comExplicacao) state.aguardando = evento;
+  else record(evento);
   persist();
+}
+
+function sendAnswer() {
+  if (!state.aguardando) return;
+  record(state.aguardando);
+  state.aguardando = null;
+  persist();
+}
+
+function helpfulQuestion() {
+  const opcoes = el("div", { class: "faces", role: "group", "aria-labelledby": "ajudou-label" },
+    [["👍", "sim", "Sim, ajudou"], ["👎", "nao", "Não ajudou"]].map(([icone, valor, rotulo]) => {
+      const b = button(icone, () => {
+        state.aguardando.explicacao_ajudou = valor;
+        persist();
+        opcoes.querySelectorAll(".btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      });
+      b.setAttribute("aria-label", rotulo);
+      b.setAttribute("aria-pressed", "false");
+      return b;
+    }));
+  return el("div", { class: "options" }, el("p", { id: "ajudou-label" }, "Essa explicação te ajudou?"), opcoes);
 }
 
 function showStart() {
@@ -215,7 +248,7 @@ function reveal(q, alternativa, base) {
   const acertoInseguro = base.certeza !== CONFIDENT;
   state.pontos += state.missao.pontos_por_acerto;
   setScore(state.pontos);
-  complete({ ...base, acerto_inseguro: acertoInseguro });
+  complete({ ...base, acerto_inseguro: acertoInseguro }, acertoInseguro);
   showCorrect(q, acertoInseguro);
 }
 
@@ -232,7 +265,8 @@ function showCorrect(q, acertoInseguro) {
     el("div", { class: "feedback feedback--ok" }, el("h2", {}, "Você acertou! 🎉"), pontos),
     el("h2", {}, "Ficou em dúvida? Veja por que está certo:"),
     el("p", {}, q.explicacao_acerto),
-    button("Entendi", next, "primary"),
+    helpfulQuestion(),
+    button("Continuar", next, "primary"),
   );
 }
 
@@ -262,18 +296,20 @@ async function showFeedback(q, alternativa, base) {
     explicacao_referencia: reserva,
   });
   const fonte = textoIA ? "ia" : "reserva";
-  complete({ ...base, feedback_fonte: fonte, feedback_texto: textoIA || reserva });
+  complete({ ...base, feedback_fonte: fonte, feedback_texto: textoIA || reserva }, true);
   render(
     el("div", { class: "feedback feedback--erro" },
       el("h2", {}, "Olha só:"),
       el("p", {}, textoIA || reserva),
       el("p", {}, `Resposta certa: ${correta.texto}`),
     ),
+    helpfulQuestion(),
     button("Continuar", next, "primary"),
   );
 }
 
 function next() {
+  sendAnswer();
   setProgress(state.indice, state.questoes.length);
   showCurrent();
 }
