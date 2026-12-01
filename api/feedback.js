@@ -9,6 +9,7 @@ Regras:
 - Comece pelo raciocínio que o aluno contou e mostre onde ele se perdeu.
 - Mostre o passo certo, sem fórmulas complicadas.
 - Siga o sentido da explicação de referência, que foi revisada por uma professora.
+- Use só as contas e os números que aparecem na questão e na explicação de referência. Não invente passos que o aluno não contou.
 - Não use markdown nem emojis.`;
 
 function clip(value) {
