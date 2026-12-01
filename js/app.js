@@ -1,5 +1,5 @@
 import { el, render, button, options, setProgress, setScore, shuffle } from "./ui.js";
-import { requestFeedback, record, flushQueue } from "./api.js";
+import { requestFeedback, record, flushQueue, DEMO } from "./api.js";
 import { newId } from "./id.js";
 import { loadProgress, saveProgress, clearProgress } from "./storage.js";
 
@@ -26,6 +26,9 @@ const state = {
 };
 
 async function init() {
+  if (DEMO) {
+    document.querySelector(".topbar").before(el("p", { class: "demo" }, "Modo demonstração: nada é registrado"));
+  }
   render(el("p", { class: "loading" }, "Carregando a missão..."));
   const res = await fetch("data/questoes.json");
   const data = await res.json();
@@ -133,8 +136,8 @@ function showStart() {
       return b;
     }));
   const start = () => {
-    const codigo = input.value.trim().toUpperCase();
-    if (!ALUNO_PATTERN.test(codigo)) {
+    const codigo = DEMO ? "DEMO" : input.value.trim().toUpperCase();
+    if (!DEMO && !ALUNO_PATTERN.test(codigo)) {
       erro.textContent = "Digite o código que está no seu cartão, como A01.";
       return;
     }
@@ -151,8 +154,8 @@ function showStart() {
   render(
     el("h1", {}, state.missao.titulo),
     el("p", {}, "Quando errar, conte como pensou: a gente te ajuda a entender!"),
-    el("label", { for: "aluno", class: "tag" }, "Seu código"),
-    input,
+    DEMO ? null : el("label", { for: "aluno", class: "tag" }, "Seu código"),
+    DEMO ? null : input,
     el("p", { id: "ano-label", class: "tag" }, "Seu ano na escola"),
     anos,
     erro,
@@ -355,6 +358,14 @@ function showSent() {
     const texto = pendentes === 1 ? "1 resposta aguardando" : `${pendentes} respostas aguardando`;
     status.replaceChildren(el("p", {}, `⏳ ${texto} internet`), button("Tentar de novo", send));
   };
+  if (DEMO) {
+    render(
+      el("h1", {}, "Valeu! 🚀"),
+      el("p", {}, "Demonstração concluída. Nenhuma resposta foi registrada."),
+      button("Recomeçar", () => location.reload()),
+    );
+    return;
+  }
   window.addEventListener("online", send);
   render(el("h1", {}, "Valeu! 🚀"), el("p", {}, "Missão concluída. Pode chamar a equipe."), status);
   send();

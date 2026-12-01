@@ -4,6 +4,7 @@ const QUEUE_KEY = "mathquest:fila";
 const FEEDBACK_TIMEOUT_MS = 10000;
 const MAX_BATCH = 50;
 const SEND_TIMEOUT_MS = 20000;
+export const DEMO = new URLSearchParams(location.search).has("demo");
 
 export async function requestFeedback(payload) {
   const controller = new AbortController();
@@ -38,6 +39,7 @@ function writeQueue(queue) {
 }
 
 export function record(evento) {
+  if (DEMO) return;
   const registro = { id: newId(), registrado_em: new Date().toISOString(), ...evento };
   writeQueue([...readQueue(), registro]);
   flushQueue();

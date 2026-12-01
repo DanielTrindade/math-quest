@@ -28,6 +28,14 @@ body {
   flex-direction: column;
 }
 
+.demo {
+  padding: 4px 12px;
+  background: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+}
+
 .topbar {
   display: flex;
   align-items: center;
