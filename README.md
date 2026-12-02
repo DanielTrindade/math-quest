@@ -32,3 +32,13 @@ npm start
 ```
 
 Abre em http://localhost:3000. Sem as chaves no `.env`, a missão funciona com as explicações de reserva.
+
+## Sem internet
+
+Testado em 02/12/2026 no navegador, com a rede simulada (`fetch` falhando e `navigator.onLine` falso) no meio da missão:
+
+- **Feedback:** com a conexão caída, a explicação de reserva aparece na hora (a chamada falha de imediato). Com a conexão lenta ou pendurada, o cliente desiste em 10 s e mostra a reserva.
+- **Registros:** `inicio` e `resposta` ficam na fila do `localStorage` (`mathquest:fila`) e nada é enviado enquanto estiver offline.
+- **Volta da conexão:** o evento `online` reenvia a fila. Se `/api/registro` responde erro (502), a fila é mantida inteira; quando responde OK, ela esvazia e todos os eventos seguem num único envio. Na tela final, o selo mostra "✓ Respostas enviadas" ou quantas respostas ainda aguardam.
+
+Não coberto por esse teste: a gravação real na planilha após reconectar. Isso depende do `SHEETS_WEBHOOK_URL` configurado e precisa ser conferido no ambiente de produção (aba `resposta`).
