@@ -63,10 +63,13 @@ Limites do Groq (plano gratuito): a sessão gera ~100 chamadas à IA (no pior ca
 ```
 index.html              página da missão
 painel.html             painel da professora (em construção, #10)
+revisao.html            página de revisão das questões para a especialista (#22)
 css/style.css           estilo (tokens no :root)
 css/painel.css          estilo do painel
+css/revisao.css         estilo da página de revisão (tela e impressão)
 js/app.js               fluxo da missão (telas e estado)
 js/painel.js            painel: turma por habilidade, erros, filtro e cartão por aluno
+js/revisao.js           página de revisão: lê data/questoes.json e monta um cartão por questão
 js/ui.js                helpers de DOM (el, render, button, options, progresso, pontos)
 js/api.js               chamada de feedback e fila de registros
 js/storage.js           progresso da missão no localStorage (retomada)

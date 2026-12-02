@@ -105,3 +105,4 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Rascunho das questões q19 a q32 do 5º ano (EF05MA04, EF05MA06, EF05MA11, EF05MA12, EF05MA19, EF05MA17, EF05MA24), explicações e figuras SVG | equipe (pendente: Ana revisar questões, explicações e figuras) |
 | 30/11/2026 | Claude | Código das missões por ano (missão 2 opcional) e das figuras nas questões | equipe (pendente) |
 | 30/11/2026 | Claude | Conferência das habilidades da missão no PDF oficial da BNCC e troca dos textos resumidos pela redação oficial em `docs/questoes.md` e `docs/habilidades.md` (#5) | equipe (pendente) |
+| 02/12/2026 | Claude | Página de revisão das questões para a especialista (`revisao.html`, #22) | equipe (pendente) |
