@@ -226,4 +226,12 @@ Todas as questões estão com `revisado_pela_especialista: false`. Antes da sess
 2. se as alternativas de "Como você pensou?" cobrem os erros que ela vê em sala;
 3. as explicações de reserva e as explicações de acerto (`explicacao_acerto`, mostradas quando o aluno acerta com dúvida).
 
+Para a Ana não precisar ler JSON, use a página `revisao.html` (sem link a partir da missão; abra pelo endereço do site, por exemplo `http://localhost:3000/revisao.html`). Ela lê `data/questoes.json` na hora, então mostra sempre a versão atual das questões. Cada questão vira um cartão, na ordem das missões, com:
+- habilidade, tema, contexto, enunciado e figura (com a descrição usada pela IA);
+- alternativas, com a certa marcada e o erro previsto em cada errada;
+- cada opção de "Como você pensou?" ao lado da explicação de reserva;
+- a explicação de acerto e um espaço "Aprovada / Precisa de ajustes".
+
+Para mandar em PDF, clique em "Imprimir ou salvar em PDF" e escolha "Salvar como PDF". Sai uma questão por folha, com espaço para anotar à mão. Para um PDF de um ano só, escolha o ano antes ou abra `revisao.html?ano=5` (ou 6, ou 7): são 21 páginas por ano. "Só as que faltam revisar" esconde as que já estão com `revisado_pela_especialista: true`.
+
 Depois da revisão, marque `true` e rode `npm run check:questoes`.
