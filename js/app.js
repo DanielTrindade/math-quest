@@ -212,19 +212,39 @@ function currentQuestion() {
   return state.questoes[state.indice];
 }
 
+// Só conta o tempo com a questão na tela: celular bloqueado ou aba trocada inflariam a média.
+function startTimer() {
+  let total = 0;
+  let inicio = document.hidden ? null : performance.now();
+  const onVisibility = () => {
+    if (document.hidden && inicio !== null) {
+      total += performance.now() - inicio;
+      inicio = null;
+    } else if (!document.hidden && inicio === null) {
+      inicio = performance.now();
+    }
+  };
+  document.addEventListener("visibilitychange", onVisibility);
+  return () => {
+    document.removeEventListener("visibilitychange", onVisibility);
+    return Math.round(total + (inicio === null ? 0 : performance.now() - inicio));
+  };
+}
+
 function showQuestion() {
   const q = currentQuestion();
   let ouviu = false;
+  const elapsed = startTimer();
   render(
     el("span", { class: "tag" }, `${state.etapa.titulo} · Desafio ${state.indice + 1} de ${state.questoes.length}`),
     el("h2", {}, q.enunciado),
     speakButton(q.enunciado, () => { ouviu = true; }),
     q.figura ? el("img", { class: "figura", src: q.figura, alt: q.figura_descricao }) : null,
-    options(shuffle(q.alternativas), (alt) => answer(q, alt, ouviu)),
+    options(shuffle(q.alternativas), (alt) => answer(q, alt, ouviu, elapsed())),
   );
 }
 
-function answer(q, alternativa, ouviu) {
+function answer(q, alternativa, ouviu, tempoMs) {
   const base = {
     sessao: state.sessao,
     aluno: state.aluno,
@@ -237,6 +257,7 @@ function answer(q, alternativa, ouviu) {
     correta: Boolean(alternativa.correta),
     erro_alternativa: alternativa.erro || "",
     ouviu: ouviu || "",
+    tempo_resposta_ms: tempoMs,
   };
   showCertainty(q, alternativa, base);
 }

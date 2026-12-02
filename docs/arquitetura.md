@@ -113,6 +113,8 @@ O endpoint é público, mas sem o segredo ele não grava nem lê nada. O segredo
 - Calcula H1, H2, H3, H4, H6 e as métricas extras de [escopo.md](escopo.md#hipóteses-e-critérios-de-decisão). A H5 vem da conversa com a Ana.
 - Só entram códigos `Axx`; linhas repetidas pelo `id` contam uma vez; em cada questão vale a primeira tentativa do aluno.
 - H3 compara só as habilidades em que o aluno respondeu o `calculo_direto` e o `cotidiano`.
+- Tempo de resposta (#20): média e mediana de `tempo_resposta_ms` por resultado (acerto com certeza, acerto inseguro, erro com muita certeza, erro com dúvida) e por questão. A mediana é a mais confiável com poucos alunos, porque um aluno distraído puxa a média. Respostas sem tempo (gravadas antes da coluna existir) ficam de fora.
+- O app mede o tempo da questão aparecer até o clique na alternativa e desconta o tempo com a tela escondida (celular bloqueado ou outra aba). Recarregar a página reinicia a contagem da questão.
 
 ## Painel da professora na aplicação (`painel.html`, em construção, #10)
 

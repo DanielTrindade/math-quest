@@ -64,6 +64,7 @@ Métricas extras, sem critério de decisão:
 - distribuição de `certeza` entre erros e acertos;
 - erro com "muita certeza" (equívoco consolidado) × erro com dúvida (lacuna);
 - % de explicações vindas da IA × reserva e a nota média.
+- tempo de resposta por resultado: erro rápido com "muita certeza" reforça a leitura de equívoco consolidado; acerto lento com dúvida indica que o aluno está quase lá.
 
 **Se H1 ou H2 falharem: pivotar** a forma de diagnosticar, por exemplo para uma conversa guiada pelo professor ou deixando o diagnóstico fora do app.
 
@@ -106,3 +107,4 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Código das missões por ano (missão 2 opcional) e das figuras nas questões | equipe (pendente) |
 | 30/11/2026 | Claude | Conferência das habilidades da missão no PDF oficial da BNCC e troca dos textos resumidos pela redação oficial em `docs/questoes.md` e `docs/habilidades.md` (#5) | equipe (pendente) |
 | 02/12/2026 | Claude | Página de revisão das questões para a especialista (`revisao.html`, #22) | equipe (pendente) |
+| 02/12/2026 | Claude | Registro do tempo de resposta por questão e seção de tempo na aba `metricas` (#20) | equipe (pendente) |

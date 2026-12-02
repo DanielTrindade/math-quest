@@ -3,7 +3,7 @@ const COLUNAS = {
   resposta: [
     "id", "registrado_em", "sessao", "aluno", "questao_id", "habilidade", "contexto",
     "alternativa_id", "correta", "erro_alternativa", "como_pensou", "certeza", "acerto_inseguro",
-    "feedback_fonte", "feedback_texto", "ano", "missao", "explicacao_ajudou", "ouviu",
+    "feedback_fonte", "feedback_texto", "ano", "missao", "explicacao_ajudou", "ouviu", "tempo_resposta_ms",
   ],
   avaliacao: ["id", "registrado_em", "sessao", "aluno", "pontos", "nota", "outra_missao", "comentario", "ano", "missao"],
 };
@@ -178,6 +178,34 @@ function calcularMetricas(dados) {
     const com = (linhas) => linhas.filter((r) => r.certeza === certeza).length;
     taxa("Erros com certeza = " + certeza, com(erros), erros.length);
     taxa("Acertos com certeza = " + certeza, com(acertos), acertos.length);
+  });
+
+  titulo("Tempo de resposta (da questão aparecer até o clique na alternativa)");
+  linha("Resultado", "Média", "Mediana", "Base");
+  // Respostas gravadas antes da coluna existir ficam sem tempo e não entram na conta.
+  const comTempo = respostas.filter((r) => Number(r.tempo_resposta_ms) > 0);
+  const segundos = (v) => (v / 1000).toFixed(1).replace(".", ",") + " s";
+  const tempo = (nome, grupo, extra) => {
+    const valores = grupo.map((r) => Number(r.tempo_resposta_ms)).sort((a, b) => a - b);
+    if (!valores.length) return linha(nome, "sem dados", "", "0 respostas", extra);
+    const meio = Math.floor(valores.length / 2);
+    const mediana = valores.length % 2 ? valores[meio] : (valores[meio - 1] + valores[meio]) / 2;
+    const media = valores.reduce((s, v) => s + v, 0) / valores.length;
+    linha(nome, segundos(media), segundos(mediana), valores.length + (valores.length === 1 ? " resposta" : " respostas"), extra);
+  };
+  const certos = comTempo.filter((r) => verdadeiro(r.correta));
+  const errados = comTempo.filter((r) => !verdadeiro(r.correta));
+  tempo("Todas", comTempo);
+  tempo("Acerto com certeza", certos.filter((r) => !verdadeiro(r.acerto_inseguro)));
+  tempo("Acerto inseguro (com dúvida)", certos.filter((r) => verdadeiro(r.acerto_inseguro)));
+  tempo("Erro com muita certeza", errados.filter((r) => r.certeza === "muita_certeza"));
+  tempo("Erro com dúvida", errados.filter((r) => r.certeza !== "muita_certeza"));
+  linha();
+  linha("Questão", "Média", "Mediana", "Base", "Acertos");
+  const tempoPorQuestao = agrupar(comTempo, "questao_id");
+  Object.keys(tempoPorQuestao).sort((a, b) => a.localeCompare(b, "pt", { numeric: true })).forEach((q) => {
+    const grupo = tempoPorQuestao[q];
+    tempo(q, grupo, grupo.filter((r) => verdadeiro(r.correta)).length + " de " + grupo.length);
   });
   return saida;
 }
