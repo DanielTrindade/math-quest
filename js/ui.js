@@ -51,3 +51,14 @@ export function setProgress(done, total) {
 export function setScore(points) {
   scoreEl.textContent = String(points);
 }
+
+// Com movimento reduzido o CSS esconde a animação e "animationend" não dispara; por isso o timeout.
+export function celebrateScore(ganho) {
+  const score = scoreEl.parentElement;
+  score.classList.remove("score--bump");
+  void score.offsetWidth;
+  score.classList.add("score--bump");
+  const float = el("span", { class: "score__float", "aria-hidden": "true" }, `+${ganho}`);
+  score.append(float);
+  setTimeout(() => float.remove(), 1000);
+}
