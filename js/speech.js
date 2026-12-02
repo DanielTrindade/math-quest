@@ -27,16 +27,20 @@ export function speakButton(text, onUse) {
   };
   node.addEventListener("click", () => {
     const wasPlaying = playing;
-    synth.cancel();
+    // No Safari do iPhone, cancel() seguido de speak() às vezes descarta a fala sem erro.
+    if (synth.speaking || synth.pending) synth.cancel();
     reset();
     if (wasPlaying) return;
     const utterance = new SpeechSynthesisUtterance(spoken(text));
-    utterance.voice = portugueseVoice();
-    utterance.lang = utterance.voice.lang;
+    const voice = portugueseVoice();
+    if (voice) utterance.voice = voice;
+    utterance.lang = voice?.lang.replace("_", "-") || "pt-BR";
     utterance.onend = reset;
     utterance.onerror = reset;
     playing = true;
     node.textContent = "⏹ Parar";
+    // O iOS pausa a fila de fala quando a aba vai para segundo plano e não retoma sozinho.
+    if (synth.paused) synth.resume();
     synth.speak(utterance);
     onUse();
   });

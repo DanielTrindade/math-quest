@@ -108,3 +108,4 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Conferência das habilidades da missão no PDF oficial da BNCC e troca dos textos resumidos pela redação oficial em `docs/questoes.md` e `docs/habilidades.md` (#5) | equipe (pendente) |
 | 02/12/2026 | Claude | Página de revisão das questões para a especialista (`revisao.html`, #22) | equipe (pendente) |
 | 02/12/2026 | Claude | Registro do tempo de resposta por questão e seção de tempo na aba `metricas` (#20) | equipe (pendente) |
+| 02/12/2026 | Claude | Correção do "Ouvir" no Safari do iPhone e teste de layout em 360 px (#6) | equipe (pendente: testar no iPhone) |
