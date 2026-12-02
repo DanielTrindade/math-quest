@@ -29,7 +29,8 @@ function buildUserPrompt(body) {
 }
 
 async function callGroq(body) {
-  const model = process.env.GROQ_MODEL || DEFAULT_MODEL;
+  // Um espaço, quebra de linha ou aspas coladas no valor da Vercel fazem o Groq responder 404.
+  const model = (process.env.GROQ_MODEL || "").trim().replace(/^["']|["']$/g, "") || DEFAULT_MODEL;
   const reasoning = model.startsWith("openai/gpt-oss")
     ? { reasoning_effort: "low", include_reasoning: false }
     : {};
