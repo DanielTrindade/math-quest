@@ -108,3 +108,4 @@ Ideias registradas para não inflar o escopo agora:
 | 30/11/2026 | Claude | Conferência das habilidades da missão no PDF oficial da BNCC e troca dos textos resumidos pela redação oficial em `docs/questoes.md` e `docs/habilidades.md` (#5) | equipe (pendente) |
 | 02/12/2026 | Claude | Página de revisão das questões para a especialista (`revisao.html`, #22) | equipe (pendente) |
 | 02/12/2026 | Claude | Registro do tempo de resposta por questão e seção de tempo na aba `metricas` (#20) | equipe (pendente) |
+| 02/12/2026 | Claude | Acabamento visual: comemoração no acerto, tela inicial com a marca e conferência de contraste AA (#9) | equipe (pendente) |

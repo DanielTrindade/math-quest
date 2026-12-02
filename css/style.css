@@ -3,10 +3,10 @@
   --ink: #2b2d42;
   --muted: #6c6f86;
   --line: #e6e1d6;
-  --primary: #1fa971;
-  --primary-dark: #15804f;
+  --primary: #168553;
+  --primary-dark: #0f6640;
   --accent: #ffc93c;
-  --accent-dark: #d9a514;
+  --accent-dark: #a87900;
   --error: #ff6b6b;
   --error-bg: #ffeaea;
   --success-bg: #e3f7ec;
@@ -63,8 +63,51 @@ body {
 }
 
 .score {
+  position: relative;
   font-weight: 900;
   font-size: 1.1rem;
+}
+
+.score--bump {
+  animation: bump 400ms ease-out;
+}
+
+.score__float {
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 0;
+  color: var(--primary-dark);
+  pointer-events: none;
+  animation: float-up 900ms ease-out forwards;
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 12px 0 4px;
+  text-align: center;
+}
+
+.hero__art {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--accent);
+  border-bottom: 5px solid var(--accent-dark);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  color: var(--primary-dark);
+}
+
+.hero__sub {
+  font-weight: 800;
 }
 
 .app {
@@ -135,9 +178,13 @@ p {
   border-bottom-width: 3px;
 }
 
-.btn:focus-visible {
-  outline: 3px solid var(--accent);
+/* Amarelo sozinho some no fundo creme (1,5:1); o anel escuro garante o contraste do foco. */
+.btn:focus-visible,
+.input:focus-visible,
+.textarea:focus-visible {
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--accent);
 }
 
 .btn--primary {
@@ -200,6 +247,10 @@ p {
   color: var(--primary-dark);
 }
 
+.celebrate {
+  animation: pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 .feedback--erro {
   background: var(--error-bg);
 }
@@ -251,9 +302,46 @@ p {
   text-align: center;
 }
 
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bump {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes float-up {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .progress__fill,
   .btn {
     transition: none;
+  }
+
+  .celebrate,
+  .score--bump {
+    animation: none;
+  }
+
+  .score__float {
+    display: none;
   }
 }

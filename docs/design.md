@@ -18,8 +18,8 @@ Referência de sensação: apps de aprendizado no estilo Duolingo, com botões g
 | Token | Valor | Uso |
 |---|---|---|
 | `--bg` | `#fffaf0` | fundo creme |
-| `--primary` | `#1fa971` | ação principal, progresso, acerto |
-| `--accent` | `#ffc93c` | seleção, foco, pontos |
+| `--primary` / `--primary-dark` | `#168553` / `#0f6640` | ação principal, progresso, acerto |
+| `--accent` / `--accent-dark` | `#ffc93c` / `#a87900` | seleção, foco, pontos (o escuro é a borda da opção escolhida) |
 | `--error` / `--error-bg` | `#ff6b6b` / `#ffeaea` | erro (sempre suave) |
 | `--ink` | `#2b2d42` | texto |
 | Fonte | Nunito 600/800/900 | arredondada e legível para crianças |
@@ -27,7 +27,30 @@ Referência de sensação: apps de aprendizado no estilo Duolingo, com botões g
 
 Botões têm "borda de baixo" mais grossa (5 px), que afunda no toque, dando sensação tátil de jogo.
 
+## Contraste (AA)
+
+Conferido com a fórmula da WCAG 2.1 em 02/12/2026:
+
+| Par | Contraste | Mínimo |
+|---|---|---|
+| texto `--ink` sobre `--bg` | 12,97:1 | 4,5:1 |
+| texto `--muted` sobre `--bg` | 4,74:1 | 4,5:1 |
+| branco sobre `--primary` (botão principal) | 4,65:1 | 4,5:1 |
+| `--primary-dark` sobre `--success-bg` (acerto) | 6,27:1 | 4,5:1 |
+| `--ink` sobre `--error-bg` (erro) | 11,70:1 | 4,5:1 |
+| barra de progresso: `--primary` sobre `--line` | 3,57:1 | 3:1 |
+| borda da opção escolhida: `--accent-dark` sobre `#fff4d6` | 3,55:1 | 3:1 |
+| anel de foco: `--ink` sobre `--bg` | 12,97:1 | 3:1 |
+
+O verde antigo (`#1fa971`) dava 3,0:1 com texto branco e foi escurecido. O foco era só amarelo (1,5:1 sobre o creme) e virou um anel escuro com halo amarelo. Ícones e figuras SVG mantêm o verde antigo: não têm texto branco por cima.
+
+## Comemoração no acerto
+
+Curta e sem som: o cartão de acerto "salta" (escala de 85% a 100%), a estrela do placar pulsa e um "+10" sobe e some. Com `prefers-reduced-motion`, nada se mexe: os pontos só mudam de valor.
+
 ## Telas
+
+A tela inicial mostra a marca: um círculo amarelo com 🧮, o título "MathQuest" e, abaixo, o nome da missão (`missao.titulo`).
 
 ```
 ┌─────────────────────────┐   ┌─────────────────────────┐   ┌─────────────────────────┐

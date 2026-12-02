@@ -1,4 +1,4 @@
-import { el, render, button, options, setProgress, setScore, shuffle } from "./ui.js";
+import { el, render, button, options, setProgress, setScore, celebrateScore, shuffle } from "./ui.js";
 import { requestFeedback, record, flushQueue, DEMO } from "./api.js";
 import { newId } from "./id.js";
 import { speakButton } from "./speech.js";
@@ -193,7 +193,11 @@ function showStart() {
   };
   input.addEventListener("keydown", (e) => e.key === "Enter" && start());
   render(
-    el("h1", {}, state.missao.titulo),
+    el("div", { class: "hero" },
+      el("span", { class: "hero__art", "aria-hidden": "true" }, "🧮"),
+      el("h1", {}, "MathQuest"),
+      el("p", { class: "hero__sub" }, `${state.missao.titulo} ⚡`),
+    ),
     el("p", {}, "Quando errar, conte como pensou: a gente te ajuda a entender!"),
     DEMO ? null : el("label", { for: "aluno", class: "tag" }, "Seu código"),
     DEMO ? null : input,
@@ -280,6 +284,7 @@ function reveal(q, alternativa, base) {
   const acertoInseguro = base.certeza !== CONFIDENT;
   state.pontos += state.missao.pontos_por_acerto;
   setScore(state.pontos);
+  celebrateScore(state.missao.pontos_por_acerto);
   complete({ ...base, acerto_inseguro: acertoInseguro }, acertoInseguro);
   showCorrect(q, acertoInseguro);
 }
@@ -288,13 +293,13 @@ function showCorrect(q, acertoInseguro) {
   const pontos = el("p", {}, `+${state.missao.pontos_por_acerto} pontos`);
   if (!acertoInseguro) {
     render(
-      el("div", { class: "feedback feedback--ok" }, el("h2", {}, "Mandou bem! 🎉"), pontos),
+      el("div", { class: "feedback feedback--ok celebrate" }, el("h2", {}, "Mandou bem! 🎉"), pontos),
       button("Continuar", next, "primary"),
     );
     return;
   }
   render(
-    el("div", { class: "feedback feedback--ok" }, el("h2", {}, "Você acertou! 🎉"), pontos),
+    el("div", { class: "feedback feedback--ok celebrate" }, el("h2", {}, "Você acertou! 🎉"), pontos),
     el("h2", {}, "Ficou em dúvida? Veja por que está certo:"),
     el("p", {}, q.explicacao_acerto),
     listenToExplanation(q.explicacao_acerto),
