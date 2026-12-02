@@ -2,22 +2,21 @@
 
 Grafo das [issues do GitHub](https://github.com/DanielTrindade/math-quest/issues), montado a partir do campo **"Depende de"** de cada descrição. A seta vai da issue que precisa terminar antes para a que espera por ela. A cor mostra o responsável (assignee no GitHub).
 
-Atualizado em **02/12/2026**. Fechadas: #1, #2, #3, #5, #7, #10, #11, #18, #19, #21, #23, #24, #25 e #31.
+Atualizado em **02/12/2026**, depois do merge do PR #53. Fechadas: #1, #2, #3, #5, #7, #10, #11, #18, #19, #20, #21, #22, #23, #24, #25 e #31.
 
 ## Prioridade até a entrega (03/12)
 
-As bloqueantes técnicas (#1 Vercel, #2 planilha e #3 Groq) estão fechadas. O que falta é a sessão com os alunos e o que vem depois dela. A única bloqueante sem responsável é a #4 (revisão das 60 questões e 12 figuras com a Ana), e ela trava o roteiro (#13) e a sessão (#14).
+As bloqueantes técnicas (#1 Vercel, #2 planilha e #3 Groq) estão fechadas. O que falta é a sessão com os alunos e o que vem depois dela. A única bloqueante sem responsável é a #4 (revisão das 60 questões e 12 figuras com a Ana), e ela trava o roteiro (#13) e a sessão (#14). A página de revisão já existe (`revisao.html`, #22): falta a revisão em si.
 
 | Ordem | Issue | Responsável | Destrava |
 |---|---|---|---|
-| 1 | #4 Revisão com a Ana | sem responsável | #13, #14 |
-| 1 | #22 Página de revisão para a Ana | uriel460 | facilita a #4 |
+| 1 | #4 Revisão com a Ana (usar `revisao.html`) | sem responsável | #13, #14 |
 | 2 | #12 Autorização e cartões (PR #43) | Cristiano1711 | #14 |
 | 2 | #13 Roteiro e teste piloto (PR #44) | Cristiano1711 | #14 |
 | 2 | #6 Teste em celulares · #8 Teste sem internet | Cristiano1711 | sessão sem surpresas; #6 destrava #9 |
 | 3 | #14 Aplicar a sessão | sem responsável | #15 |
 | 4 | #15 Análise · #16 Slides e ensaio | sem responsável | pitch de 03/12 |
-| depois | #17, #20 | uriel460 | — |
+| depois | #17 | uriel460 | — |
 
 | Cor | Significado |
 |---|---|
@@ -53,7 +52,7 @@ flowchart LR
   I14["#14 Aplicar a sessão<br/>sem responsável"]:::none
   I15["#15 Análise e decisão<br/>sem responsável"]:::none
   I16["#16 Slides e ensaio do pitch<br/>sem responsável"]:::none
-  I22["#22 Página de revisão p/ Ana<br/>⚡ prioridade · uriel460"]:::uriel
+  I22["#22 Página de revisão p/ Ana<br/>fechada · uriel460"]:::closed
   I31["#31 Questões por ano e missões<br/>fechada · sem responsável"]:::closed
 
   I1 --> I2
@@ -86,7 +85,7 @@ flowchart LR
     I17["#17 Resumo final com IA<br/>uriel460"]:::uriel
     I18["#18 Essa explicação ajudou?<br/>fechada · Cristiano1711"]:::closed
     I19["#19 Leitura em voz alta<br/>fechada · Cristiano1711"]:::closed
-    I20["#20 Tempo de resposta<br/>uriel460"]:::uriel
+    I20["#20 Tempo de resposta<br/>fechada · uriel460"]:::closed
     I21["#21 Checks nos PRs<br/>fechada · DanielTrindade"]:::closed
     I23["#23 Status do envio à planilha<br/>fechada · Cristiano1711"]:::closed
     I24["#24 Modo demonstração<br/>fechada · Cristiano1711"]:::closed
