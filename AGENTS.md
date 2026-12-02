@@ -171,7 +171,7 @@ Os tipos de erro estão descritos em [docs/questoes.md](docs/questoes.md).
 | tipo | campos |
 |---|---|
 | `inicio` | id, registrado_em, sessao, aluno, missao (id da missão, ex.: `6-1`), ano |
-| `resposta` | id, registrado_em, sessao, aluno, questao_id, habilidade, contexto, alternativa_id, correta, erro_alternativa, como_pensou, certeza, acerto_inseguro, feedback_fonte (`ia`/`reserva`), feedback_texto, ano, missao, explicacao_ajudou (`sim`/`nao`/vazio), ouviu (`true`/vazio) |
+| `resposta` | id, registrado_em, sessao, aluno, questao_id, habilidade, contexto, alternativa_id, correta, erro_alternativa, como_pensou, certeza, acerto_inseguro, feedback_fonte (`ia`/`reserva`), feedback_texto, ano, missao, explicacao_ajudou (`sim`/`nao`/vazio), ouviu (`true`/vazio), tempo_resposta_ms (da questão aparecer até o clique na alternativa, sem contar o tempo com a tela escondida) |
 | `avaliacao` | id, registrado_em, sessao, aluno, pontos, nota (1–5), outra_missao, comentario, ano, missao |
 
 Mudou um campo? Atualize `js/app.js`, `apps-script/Code.gs` e esta tabela **no mesmo PR**. Campo novo entra no fim da lista de colunas, para não desalinhar abas que já existem na planilha.
