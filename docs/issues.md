@@ -4,7 +4,7 @@ As issues estão no GitHub: https://github.com/DanielTrindade/math-quest/issues 
 
 Issues sem responsável: cada integrante pega a próxima livre, respeitando as dependências. Cada seção abaixo vira uma issue no GitHub com o mesmo título e as mesmas labels.
 
-**Linha do tempo:** 29–30/11 preparar · 01/12 ou 02/12 aplicar · 02–03/12 slides · 03/12 entrega · 04/12 pitch.
+**Linha do tempo** (prazo adiado em 02/12): até a sessão, revisão com a Ana e preparação · sessão antes de 10/12 · análise logo depois · slides por último · 10/12 entrega · 11/12 pitch.
 
 Labels: `infra`, `ia`, `conteudo`, `front`, `dados`, `sessao`, `pitch`, `bloqueante`.
 
@@ -182,6 +182,6 @@ Estrutura obrigatória da Atividade 4:
 - [ ] 4. Aprendizado e decisão
 - [ ] Slide de metodologia com a nota de uso de IA (ver [escopo.md](escopo.md#registro-de-uso-de-ia))
 - [ ] Ensaio cronometrado: 10 minutos exatos
-- [ ] Envio até 03/12
+- [ ] Envio até 10/12
 
 Depende de: 15.

@@ -10,7 +10,7 @@ Este repositório contém **apenas o MVP da Atividade 4**: uma "Missão Relâmpa
 
 > Quando o aluno erra, perguntar **como ele pensou** e **qual o grau de certeza** revela o tipo de erro e permite devolver uma explicação específica, coisa que os apps atuais ("certo/errado") não fazem.
 
-O MVP é aplicado presencialmente com 5 a 10 alunos do projeto social da Ana, numa sessão de 40 a 50 minutos, antes de 03/12/2026. Os resultados viram o pitch de 10 minutos (entrega 03/12, apresentação 04/12).
+O MVP é aplicado presencialmente com 5 a 10 alunos do projeto social da Ana, numa sessão de 40 a 50 minutos, antes de 10/12/2026. Os resultados viram o pitch de 10 minutos (entrega 10/12, apresentação 11/12; antes eram 03/12 e 04/12).
 
 Detalhes: [docs/escopo.md](docs/escopo.md) (o que é e o que não é, hipóteses e métricas).
 
