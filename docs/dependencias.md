@@ -4,7 +4,9 @@ Grafo das [issues do GitHub](https://github.com/DanielTrindade/math-quest/issues
 
 Atualizado em **02/12/2026**, depois do merge do PR #53. Fechadas: #1, #2, #3, #5, #7, #10, #11, #18, #19, #20, #21, #22, #23, #24, #25 e #31.
 
-## Prioridade até a entrega (03/12)
+## Prioridade até a entrega (10/12)
+
+A entrega foi adiada de 03/12 para 10/12, e o pitch de 04/12 para 11/12. Os slides (#16) ficam por último, depois da sessão e da análise.
 
 As bloqueantes técnicas (#1 Vercel, #2 planilha e #3 Groq) estão fechadas. O que falta é a sessão com os alunos e o que vem depois dela. A única bloqueante sem responsável é a #4 (revisão das 60 questões e 12 figuras com a Ana), e ela trava o roteiro (#13) e a sessão (#14). A página de revisão já existe (`revisao.html`, #22): falta a revisão em si.
 
@@ -15,7 +17,7 @@ As bloqueantes técnicas (#1 Vercel, #2 planilha e #3 Groq) estão fechadas. O q
 | 2 | #13 Roteiro e teste piloto (PR #44) | Cristiano1711 | #14 |
 | 2 | #6 Teste em celulares · #8 Teste sem internet | Cristiano1711 | sessão sem surpresas; #6 destrava #9 |
 | 3 | #14 Aplicar a sessão | sem responsável | #15 |
-| 4 | #15 Análise · #16 Slides e ensaio | sem responsável | pitch de 03/12 |
+| 4 | #15 Análise · #16 Slides e ensaio | sem responsável | pitch de 11/12 |
 | depois | #17 | uriel460 | — |
 
 | Cor | Significado |

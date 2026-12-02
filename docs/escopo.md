@@ -70,7 +70,7 @@ Métricas extras, sem critério de decisão:
 
 ## Aplicação
 
-- 5 a 10 alunos do projeto social da Ana, com ela presente, numa sessão de 40 a 50 minutos, até 01/12 ou 02/12.
+- 5 a 10 alunos do projeto social da Ana, com ela presente, numa sessão de 40 a 50 minutos, antes da entrega de 10/12 (prazo adiado em 02/12; antes era até 01/12 ou 02/12).
 - Celulares dos alunos; notebooks do projeto como plano B. Levar 1 hotspot.
 - Antes: autorização dos responsáveis, cartões com os códigos `A01…A10` e a Ana revisando as questões e explicações.
 - Depois: conversa de 10 minutos com a Ana sobre o painel (H5).
