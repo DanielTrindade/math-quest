@@ -41,4 +41,4 @@ Testado em 02/12/2026 no navegador, com a rede simulada (`fetch` falhando e `nav
 - **Registros:** `inicio` e `resposta` ficam na fila do `localStorage` (`mathquest:fila`) e nada é enviado enquanto estiver offline.
 - **Volta da conexão:** o evento `online` reenvia a fila. Se `/api/registro` responde erro (502), a fila é mantida inteira; quando responde OK, ela esvazia e todos os eventos seguem num único envio. Na tela final, o selo mostra "✓ Respostas enviadas" ou quantas respostas ainda aguardam.
 
-Não coberto por esse teste: a gravação real na planilha após reconectar. Isso depende do `SHEETS_WEBHOOK_URL` configurado e precisa ser conferido no ambiente de produção (aba `resposta`).
+Em produção (02/12/2026, código de teste `A99`, 6º ano): com a rede simulada fora, a resposta ficou na fila com `feedback_fonte` = `reserva`; ao voltar, `/api/registro` respondeu 200 e as linhas apareceram nas abas `inicio` e `resposta` da planilha.
