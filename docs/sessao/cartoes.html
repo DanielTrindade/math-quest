@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartões de código · MathQuest</title>
+  <style>
+    @page { size: A4; margin: 10mm; }
+    body { font-family: system-ui, Arial, sans-serif; color: #000; max-width: 190mm; margin: 0 auto; }
+    main { display: grid; grid-template-columns: 1fr 1fr; }
+    section { height: 54mm; box-sizing: border-box; border: 1px dashed #666; padding: 4mm; text-align: center; break-inside: avoid; }
+    p { margin: 1mm 0; font-size: 10pt; }
+    .codigo { font-size: 34pt; font-weight: 900; line-height: 1.1; }
+    .link { margin-top: 3mm; border-bottom: 1px solid #000; text-align: left; }
+  </style>
+</head>
+<body>
+  <main></main>
+  <script>
+    for (let i = 1; i <= 10; i += 1) {
+      const card = document.createElement("section");
+      [["", "MathQuest · seu código é"], ["codigo", "A" + String(i).padStart(2, "0")],
+        ["", "Guarde este cartão. Não escreva seu nome nele."], ["link", "Endereço:"]].forEach(([classe, texto]) => {
+        const p = document.createElement("p");
+        p.className = classe;
+        p.textContent = texto;
+        card.append(p);
+      });
+      document.querySelector("main").append(card);
+    }
+  </script>
+</body>
+</html>
