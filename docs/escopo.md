@@ -48,7 +48,7 @@ Esta justificativa deve ser apresentada à professora da disciplina.
 
 ## Hipóteses e critérios de decisão
 
-Definidos **antes** da aplicação. O pitch compara o esperado com o real.
+Definidos **antes** da aplicação. O pitch compara o esperado com o real, preenchido em [resultados.md](resultados.md).
 
 | Hipótese | Métrica (de onde sai) | Seguir em frente se |
 |---|---|---|
@@ -109,3 +109,4 @@ Ideias registradas para não inflar o escopo agora:
 | 02/12/2026 | Claude | Página de revisão das questões para a especialista (`revisao.html`, #22) | equipe (pendente) |
 | 02/12/2026 | Claude | Registro do tempo de resposta por questão e seção de tempo na aba `metricas` (#20) | equipe (pendente) |
 | 02/12/2026 | Claude | Acabamento visual: comemoração no acerto, tela inicial com a marca e conferência de contraste AA (#9) | equipe (pendente) |
+| 02/12/2026 | Claude | Modelo da análise dos resultados e da decisão (`docs/resultados.md`, #15) | equipe (pendente) |

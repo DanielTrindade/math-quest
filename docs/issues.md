@@ -166,7 +166,7 @@ Depende de: 2, 3, 4, 12 e 13.
 ## 15. Análise dos resultados e decisão
 `pitch`
 
-- [ ] Tabela esperado × real para H1 a H6
+- [ ] Tabela esperado × real para H1 a H6 (modelo em [resultados.md](resultados.md))
 - [ ] Síntese das falas qualitativas (se usar IA, anonimizar e registrar no uso de IA)
 - [ ] Decisão: perseverar ou pivotar, com justificativa
 
