@@ -4,7 +4,7 @@ Modelo para preencher logo depois da sessão (#14). Os critérios vêm de [escop
 
 ## Situação em 09/12/2026: sessão não realizada
 
-Nenhum aluno usou o MVP antes da entrega. A rede pública já estava de férias, as escolas particulares estavam em recuperação, e a sessão numa turma da rede pública, cuja professora tinha cedido a aula, não pôde ser feita. Com base zero, H1 a H6 ficam **inconclusivas**, e pela regra abaixo a decisão é **perseverar com ressalva**: manter a ideia e aplicar no início do ano letivo. O pitch (`docs/pitch/`) usa os dados que existem sem alunos: o teste em lote da IA ([teste-feedback.md](teste-feedback.md)) e o teste do modo sem internet (README). A especialista está revisando as questões e vai mandar os ajustes por Word ou no papel, porque a página de revisão não deixou digitar nem selecionar no aparelho dela.
+Nenhum aluno usou o MVP antes da entrega. A rede pública já estava de férias, as escolas particulares estavam em recuperação, e a sessão numa turma da rede pública, cuja professora tinha cedido a aula, não pôde ser feita. Com base zero, H1 a H6 ficam **inconclusivas**, e pela regra abaixo a decisão é **perseverar com ressalva**: manter a ideia e aplicar no início do ano letivo. O pitch (`docs/pitch/`) usa os dados que existem sem alunos: o teste em lote da IA ([teste-feedback.md](teste-feedback.md)) e o teste do modo sem internet (README). A especialista está revisando as questões e vai mandar os ajustes antes da aplicação.
 
 As tabelas abaixo continuam valendo para a sessão adiada.
 
