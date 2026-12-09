@@ -2,6 +2,12 @@
 
 Modelo para preencher logo depois da sessão (#14). Os critérios vêm de [escopo.md](escopo.md#hipóteses-e-critérios-de-decisão) e foram definidos **antes** da aplicação: não mude critério depois de ver os números. Este arquivo vira os slides 3 (métricas e resultados) e 4 (aprendizado e decisão) do pitch (#16).
 
+## Situação em 09/12/2026: sessão não realizada
+
+Nenhum aluno usou o MVP antes da entrega. A rede pública já estava de férias, as escolas particulares estavam em recuperação, e a sessão numa turma da rede pública, cuja professora tinha cedido a aula, não pôde ser feita. Com base zero, H1 a H6 ficam **inconclusivas**, e pela regra abaixo a decisão é **perseverar com ressalva**: manter a ideia e aplicar no início do ano letivo. O pitch (`docs/pitch/`) usa os dados que existem sem alunos: o teste em lote da IA ([teste-feedback.md](teste-feedback.md)) e o teste do modo sem internet (README). A especialista está revisando as questões e vai mandar os ajustes por Word ou no papel, porque a página de revisão não deixou digitar nem selecionar no aparelho dela.
+
+As tabelas abaixo continuam valendo para a sessão adiada.
+
 ## Como preencher
 
 1. Antes de sair do local da sessão, confira na planilha se cada código `Axx` tem linhas em `inicio`, `resposta` e `avaliacao` (#14).

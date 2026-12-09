@@ -110,4 +110,4 @@ Ideias registradas para não inflar o escopo agora:
 | 02/12/2026 | Claude | Registro do tempo de resposta por questão e seção de tempo na aba `metricas` (#20) | equipe (pendente) |
 | 02/12/2026 | Claude | Acabamento visual: comemoração no acerto, tela inicial com a marca e conferência de contraste AA (#9) | equipe (pendente) |
 | 02/12/2026 | Claude | Modelo da análise dos resultados e da decisão (`docs/resultados.md`, #15) | equipe (pendente) |
-| 09/12/2026 | Claude | Rascunho dos slides do pitch (#16), com capturas reais do MVP e números da sessão a preencher | equipe (pendente) |
+| 09/12/2026 | Claude | Rascunho dos slides do pitch (#16), com capturas reais do MVP, adaptado à sessão que não aconteceu | equipe (pendente) |
